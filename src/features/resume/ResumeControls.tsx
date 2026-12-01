@@ -11,7 +11,7 @@ const CARD = "bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex fl
 const CARD_HEAD = "flex items-center justify-between pb-2 border-b border-slate-200";
 const CARD_TITLE = "text-base font-semibold text-slate-800";
 const INPUT =
-  "w-full px-3.5 py-2.5 bg-slate-50/50 text-slate-800 rounded-xl text-xs border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-300/40 focus:border-blue-300 transition-all";
+  "w-full px-3.5 py-2.5 bg-slate-50/50 text-slate-800 rounded-xl text-xs border border-slate-200 focus-visible:outline-none! focus:ring-2 focus:ring-blue-300/40 focus:border-blue-300 transition-all";
 const LINK_BUTTON =
   "self-start text-blue-600 hover:text-blue-800 hover:underline text-xs font-semibold flex items-center gap-1 pt-1 cursor-pointer";
 const ITEM = "p-3.5 rounded-xl bg-slate-50/50 border border-slate-200 flex flex-col gap-2.5";
@@ -249,7 +249,7 @@ export function ResumeControls({
           aria-label={text.fields[key].label}
           placeholder={text.fields[key].placeholder}
           onChange={(e) => draft.setField(key, e.target.value)}
-          className="w-full bg-transparent text-slate-800 placeholder-slate-400 text-xs focus:outline-none"
+          className="w-full bg-transparent text-slate-800 placeholder-slate-400 text-xs focus-visible:outline-none!"
         />
       </div>
       <Switch

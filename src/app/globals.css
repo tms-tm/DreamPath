@@ -170,6 +170,13 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
+/* Text fields have their own border, so the focus outline sits on it instead of ringing it twice. */
+input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]):focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline-offset: -1px;
+}
+
 /* Mobile minimum touch targets */
 @media (max-width: 640px) {
   button,
