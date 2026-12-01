@@ -4,6 +4,7 @@ import React from 'react';
 import { useRouter } from 'next/navigation';
 import { ArrowRight, Clock, Compass, Sparkles } from 'lucide-react';
 import { Badge, Button, Card } from '@/components/ui';
+import { CAREERS } from '@/content/careers';
 import { OnboardingShell } from '@/features/onboarding/OnboardingShell';
 import { useOnboardingDraft } from '@/features/onboarding/useOnboardingDraft';
 
@@ -54,7 +55,7 @@ export function InviteView() {
           <div className="p-3.5 rounded-xl bg-surface-container-low border border-hairline text-xs space-y-1">
             <Compass className="w-4 h-4 text-secondary" aria-hidden="true" />
             <p className="font-bold text-on-surface">Top 3 Matches</p>
-            <p className="text-on-surface-variant">Tailored to 5 MY careers</p>
+            <p className="text-on-surface-variant">Tailored to {CAREERS.length} MY careers</p>
           </div>
           <div className="p-3.5 rounded-xl bg-surface-container-low border border-hairline text-xs space-y-1">
             <Sparkles className="w-4 h-4 text-tertiary" aria-hidden="true" />
