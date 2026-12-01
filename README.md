@@ -22,6 +22,12 @@ A bilingual (English & Bahasa Malaysia) career exploration web app for Malaysian
    ```
 4. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
+## User Testing
+
+- Put the app online: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
+- Run sessions: [docs/TESTING-PROTOCOL.md](docs/TESTING-PROTOCOL.md)
+- Record results: [docs/USER-TESTING-REPORT.md](docs/USER-TESTING-REPORT.md)
+
 ## Scripts
 
 | Script         | Command                | Description                                                 |

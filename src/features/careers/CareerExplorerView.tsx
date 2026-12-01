@@ -4,13 +4,12 @@ import React from "react";
 import Link from "next/link";
 import { BookOpen, GraduationCap, Play, Sparkles, TrendingUp, Wallet } from "lucide-react";
 import { Badge, Button, Card, PageHeader } from "@/components/ui";
-import { CAREERS, DEFAULT_CAREER_ID, getCareerById, resolveCareerId } from "@/content/careers";
+import { CAREERS, getCareerById, resolveCareerId } from "@/content/careers";
 import type { CareerContent } from "@/content/schemas";
 import { useProfileStore } from "@/features/profile/useProfileStore";
 import { useProgressionStore } from "@/features/progression/useProgressionStore";
-import { useSettingsStore } from "@/features/settings/useSettingsStore";
 import { getDictionary, type UiDictionary } from "@/lib/i18n";
-import { useHydrated } from "@/lib/useHydrated";
+import { useLocale } from "@/lib/useLocale";
 
 interface CareerSectionProps {
   info: CareerContent["i18n"]["en"];
@@ -104,17 +103,11 @@ function ChipList({
 }
 
 export function CareerExplorerView() {
-  const { profile, setActiveCareer: setProgressionCareer } = useProgressionStore();
-  const { setActiveCareer: setProfileCareer } = useProfileStore();
-  const { locale: savedLocale } = useSettingsStore();
-  const hydrated = useHydrated();
-
-  // Saved choices live in the browser, so the first render matches the server's defaults.
-  const locale = hydrated ? savedLocale : "en";
+  const setProgressionCareer = useProgressionStore((state) => state.setActiveCareer);
+  const { activeCareerId, setActiveCareer: setProfileCareer } = useProfileStore();
+  const locale = useLocale();
   const dict = getDictionary(locale);
-  const activeCareer = getCareerById(
-    hydrated ? resolveCareerId(profile.activeCareerId) : DEFAULT_CAREER_ID
-  )!;
+  const activeCareer = getCareerById(resolveCareerId(activeCareerId))!;
   const activeInfo = activeCareer.i18n[locale];
 
   const handleSwitch = (careerId: string) => {
@@ -150,7 +143,7 @@ export function CareerExplorerView() {
             <p className="text-xs text-on-surface-variant mt-1">{activeInfo.description}</p>
           </div>
           <Link
-            href={locale === "ms" ? "/simulation?lang=ms" : "/simulation"}
+            href="/simulation"
             className="px-5 py-2.5 rounded-xl bg-primary-container hover:bg-primary-fixed-dim text-on-primary-fixed text-xs font-bold transition-all inline-flex items-center gap-2 shrink-0"
           >
             <Play className="w-4 h-4" aria-hidden="true" />

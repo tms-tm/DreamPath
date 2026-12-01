@@ -89,7 +89,7 @@ export const ms: UiDictionary = {
     stopReading: "Henti Bacaan",
     markComplete: "Tanda Selesai (+30 XP)",
     completedBadge: "Selesai",
-    replayNotice: "Sudah selesai — ulang tayang untuk latihan memberi 0 XP.",
+    replayNotice: "Sudah selesai. Ulang untuk latihan tidak memberi XP.",
     nextQuestion: "Soalan Seterusnya",
     finishQuiz: "Lihat Keputusan",
     retake: "Ambil Semula Kuiz",

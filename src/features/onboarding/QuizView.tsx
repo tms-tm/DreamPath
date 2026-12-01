@@ -1,20 +1,26 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { Button, Card, ProgressBar } from "@/components/ui";
+import { copy } from "@/content/i18n/sections/onboarding";
 import { ONBOARDING_QUIZ } from "@/content/onboarding-quiz";
-import { pickLocalized, type Locale } from "@/lib/i18n";
+import { pickLocalized } from "@/lib/i18n";
+import { useLocale } from "@/lib/useLocale";
 import { OnboardingShell } from "@/features/onboarding/OnboardingShell";
 import { useOnboardingDraft } from "@/features/onboarding/useOnboardingDraft";
 
 export function QuizView() {
   const router = useRouter();
-  const { quizAnswers, setQuizAnswer } = useOnboardingDraft();
-
-  const [questionIndex, setQuestionIndex] = useState(0);
-  const [locale] = useState<Locale>("en");
+  const {
+    quizAnswers,
+    quizIndex: questionIndex,
+    setQuizAnswer,
+    setQuizIndex,
+  } = useOnboardingDraft();
+  const locale = useLocale();
+  const t = copy[locale].quiz;
 
   const questions = ONBOARDING_QUIZ.questions;
   const currentQuestion = questions[questionIndex];
@@ -25,20 +31,21 @@ export function QuizView() {
 
   const handleOptionKeyDown = (e: React.KeyboardEvent, idx: number) => {
     const options = currentQuestion.options;
-    if (e.key === "ArrowDown" || e.key === "ArrowRight") {
-      e.preventDefault();
-      const next = options[(idx + 1) % options.length];
-      setQuizAnswer(currentQuestion.id, next.id);
-    } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
-      e.preventDefault();
-      const prev = options[(idx - 1 + options.length) % options.length];
-      setQuizAnswer(currentQuestion.id, prev.id);
-    }
+    const forward = e.key === "ArrowDown" || e.key === "ArrowRight";
+    const backward = e.key === "ArrowUp" || e.key === "ArrowLeft";
+    if (!forward && !backward) return;
+
+    e.preventDefault();
+    const nextIdx = (idx + (forward ? 1 : -1) + options.length) % options.length;
+    setQuizAnswer(currentQuestion.id, options[nextIdx].id);
+    // Move focus with the selection, so the next arrow press continues from there.
+    const sibling = e.currentTarget.parentElement?.children[nextIdx];
+    if (sibling instanceof HTMLElement) sibling.focus();
   };
 
   const handleNext = () => {
     if (questionIndex < questions.length - 1) {
-      setQuestionIndex((prev) => prev + 1);
+      setQuizIndex(questionIndex + 1);
     } else {
       router.push("/onboarding/results");
     }
@@ -46,7 +53,7 @@ export function QuizView() {
 
   const handleBack = () => {
     if (questionIndex > 0) {
-      setQuestionIndex((prev) => prev - 1);
+      setQuizIndex(questionIndex - 1);
     } else {
       router.push("/onboarding/invite");
     }
@@ -55,16 +62,16 @@ export function QuizView() {
   return (
     <OnboardingShell
       step={4}
-      title="Personality & Interests Quiz"
-      subtitle={`Question ${questionIndex + 1} of ${questions.length}`}
+      title={t.title}
+      subtitle={t.questionOf(questionIndex + 1, questions.length)}
     >
       <Card className="space-y-6">
         <div className="space-y-2">
           <div className="flex items-center justify-between text-xs font-semibold text-on-surface-variant">
-            <span>Progress</span>
+            <span>{t.progress}</span>
             <span>{progressPercent}%</span>
           </div>
-          <ProgressBar value={progressPercent} label="Onboarding quiz progress" />
+          <ProgressBar value={progressPercent} label={t.progressLabel} />
         </div>
 
         <h2 className="text-lg font-bold text-on-surface">
@@ -102,10 +109,10 @@ export function QuizView() {
         <div className="flex items-center justify-between pt-2">
           <Button variant="secondary" onClick={handleBack}>
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            <span>Back</span>
+            <span>{t.back}</span>
           </Button>
           <Button disabled={!selectedOptionId} onClick={handleNext}>
-            <span>{questionIndex < questions.length - 1 ? "Next" : "See My Matches"}</span>
+            <span>{questionIndex < questions.length - 1 ? t.next : t.seeMatches}</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Button>
         </div>

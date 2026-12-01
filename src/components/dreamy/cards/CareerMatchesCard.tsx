@@ -4,10 +4,11 @@ import React from "react";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { Badge } from "@/components/ui";
 import { CAREERS } from "@/content/careers";
+import { copy as dreamyCopy } from "@/content/i18n/sections/dreamy";
 import { DREAMY_KB } from "@/content/dreamy-kb";
 import { useProfileStore } from "@/features/profile/useProfileStore";
 import { useProgressionStore } from "@/features/progression/useProgressionStore";
-import { useSettingsStore } from "@/features/settings/useSettingsStore";
+import { useLocale } from "@/lib/useLocale";
 
 interface CareerMatchesCardProps {
   onSelectRoute?: (careerId: string) => void;
@@ -16,7 +17,7 @@ interface CareerMatchesCardProps {
 export function CareerMatchesCard({ onSelectRoute }: CareerMatchesCardProps) {
   const { skills } = useProgressionStore();
   const { activeCareerId } = useProfileStore();
-  const { locale } = useSettingsStore();
+  const locale = useLocale();
 
   // Score each career by how developed the user's competency is in its core skills
   const scored = CAREERS.map((career) => {
@@ -42,23 +43,7 @@ export function CareerMatchesCard({ onSelectRoute }: CareerMatchesCardProps) {
   // Sort descending by score, take top 3
   const top3 = [...scored].sort((a, b) => b.score - a.score).slice(0, 3);
 
-  const t = {
-    en: {
-      header: "Your top 3 career matches",
-      badge: "Based on your Practice skills",
-      skillsLabel: (matched: number, total: number) => `${matched} of ${total} skills developed`,
-      seeRoute: "See pathway",
-      activeTrack: "Active Track",
-    },
-    ms: {
-      header: "3 padanan kerjaya terbaik anda",
-      badge: "Berdasarkan kemahiran Latihan anda",
-      skillsLabel: (matched: number, total: number) =>
-        `${matched} daripada ${total} kemahiran dipelajari`,
-      seeRoute: "Lihat laluan",
-      activeTrack: "Laluan Aktif",
-    },
-  }[locale];
+  const t = dreamyCopy[locale].matches;
 
   return (
     <div className="bg-surface-container-lowest border border-hairline rounded-2xl p-5 shadow-soft space-y-4 max-w-full">

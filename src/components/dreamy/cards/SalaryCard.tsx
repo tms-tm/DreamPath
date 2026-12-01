@@ -4,8 +4,9 @@ import React from "react";
 import { Wallet } from "lucide-react";
 import { Badge, Button } from "@/components/ui";
 import { CAREERS, DEFAULT_CAREER_ID, getCareerById } from "@/content/careers";
+import { copy as dreamyCopy } from "@/content/i18n/sections/dreamy";
 import { DREAMY_KB, getDreamyCareer } from "@/content/dreamy-kb";
-import { useSettingsStore } from "@/features/settings/useSettingsStore";
+import { useLocale } from "@/lib/useLocale";
 
 interface SalaryCardProps {
   careerKey?: string;
@@ -13,7 +14,7 @@ interface SalaryCardProps {
 }
 
 export function SalaryCard({ careerKey = DEFAULT_CAREER_ID, onCompareCareer }: SalaryCardProps) {
-  const { locale } = useSettingsStore();
+  const locale = useLocale();
 
   const activeCareer = getCareerById(careerKey) ?? getCareerById(DEFAULT_CAREER_ID)!;
   const dreamyEntry = getDreamyCareer(activeCareer.id) ?? DREAMY_KB[DEFAULT_CAREER_ID];
@@ -28,36 +29,7 @@ export function SalaryCard({ careerKey = DEFAULT_CAREER_ID, onCompareCareer }: S
   const thousands = (n: number) => (n / 1000).toLocaleString("en-MY", { maximumFractionDigits: 1 });
   const rmShort = ([a, b]: [number, number]) => `RM ${thousands(a)}k – ${thousands(b)}k`;
 
-  const t = {
-    en: {
-      title: (name: string) => `Starting salary: ${name}`,
-      badge: "Fresh graduate",
-      perMonth: "per month, estimated base pay",
-      demand: "Job market",
-      entry: "Entry Level",
-      entryYears: "0–2 years",
-      mid: "Mid Level",
-      midYears: "3–5 years",
-      senior: "Senior Level",
-      seniorYears: "6+ years",
-      compareLabel: "Compare with another track:",
-      sourcePrefix: "Source:",
-    },
-    ms: {
-      title: (name: string) => `Gaji permulaan: ${name}`,
-      badge: "Graduan baharu",
-      perMonth: "sebulan, anggaran gaji asas",
-      demand: "Pasaran kerja",
-      entry: "Peringkat Permulaan",
-      entryYears: "0–2 tahun",
-      mid: "Peringkat Pertengahan",
-      midYears: "3–5 tahun",
-      senior: "Peringkat Kanan",
-      seniorYears: "6+ tahun",
-      compareLabel: "Bandingkan dengan laluan lain:",
-      sourcePrefix: "Sumber:",
-    },
-  }[locale];
+  const t = dreamyCopy[locale].salary;
 
   const ranges = [
     {
@@ -141,7 +113,7 @@ export function SalaryCard({ careerKey = DEFAULT_CAREER_ID, onCompareCareer }: S
       {/* Source Citation */}
       <div className="pt-2 text-[11px] text-outline flex items-center justify-between flex-wrap gap-2 border-t border-hairline">
         <span>
-          {t.sourcePrefix} {dreamyEntry.i18n[locale].salarySource}
+          {t.source} {dreamyEntry.i18n[locale].salarySource}
         </span>
       </div>
 
@@ -149,7 +121,7 @@ export function SalaryCard({ careerKey = DEFAULT_CAREER_ID, onCompareCareer }: S
       {onCompareCareer && (
         <div className="space-y-2 pt-1 border-t border-hairline">
           <span className="text-[11px] font-bold text-on-surface-variant uppercase tracking-wider block">
-            {t.compareLabel}
+            {t.compare}
           </span>
           <div className="flex flex-wrap gap-1.5">
             {otherCareers.map((c) => (
@@ -158,7 +130,7 @@ export function SalaryCard({ careerKey = DEFAULT_CAREER_ID, onCompareCareer }: S
                 size="sm"
                 variant="secondary"
                 onClick={() => onCompareCareer(c.id)}
-                className="text-xs py-1 px-2.5 h-auto"
+                className="text-xs py-1 px-2.5 h-auto min-h-[36px] whitespace-normal text-left"
               >
                 {c.i18n[locale].title}
               </Button>

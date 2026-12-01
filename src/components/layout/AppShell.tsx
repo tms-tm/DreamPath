@@ -1,16 +1,25 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { Header } from "@/components/layout/Header";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { AskDreamyOverlay } from "@/components/dreamy/AskDreamyOverlay";
+import { useSettingsStore } from "@/features/settings/useSettingsStore";
+import { useLocale } from "@/lib/useLocale";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isAskDreamy = pathname === "/ask-dreamy";
   const isOnboarding = pathname?.startsWith("/onboarding");
+  const locale = useLocale();
+  const reduceMotion = useSettingsStore((state) => state.reduceMotion);
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+    document.documentElement.dataset.reduceMotion = String(reduceMotion);
+  }, [locale, reduceMotion]);
 
   if (isOnboarding) {
     return (

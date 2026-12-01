@@ -1,0 +1,82 @@
+"use client";
+
+import React from "react";
+import { Compass, Globe, Music, Volume2, Wind } from "lucide-react";
+import { LanguageToggle } from "@/components/layout/LanguageToggle";
+import { Badge, Card, PageHeader } from "@/components/ui";
+import { copy as settingsCopy } from "@/content/i18n/sections/settings";
+import { copy as sharedCopy } from "@/content/i18n/sections/shared";
+import { useProfileStore } from "@/features/profile/useProfileStore";
+import { useProgressionStore } from "@/features/progression/useProgressionStore";
+import { AccountCard } from "@/features/settings/AccountCard";
+import { SettingRow, Switch } from "@/features/settings/SettingRow";
+import { useSettingsStore } from "@/features/settings/useSettingsStore";
+import { useLocale } from "@/lib/useLocale";
+
+export function SettingsView() {
+  const locale = useLocale();
+  const t = settingsCopy[locale];
+  const shared = sharedCopy[locale];
+  const currentLevel = useProgressionStore((state) => state.profile.currentLevel);
+  const educationLevel = useProfileStore((state) => state.educationLevel);
+  const { readAloudEnabled, soundEffectsEnabled, reduceMotion, setSettings } = useSettingsStore();
+
+  return (
+    <div className="max-w-4xl w-full mx-auto py-2 space-y-6 animate-fade-in pb-16">
+      <PageHeader title={t.title} subtitle={t.subtitle} />
+
+      <Card className="space-y-4">
+        <h2 className="text-base font-bold text-on-surface">{t.stageTitle}</h2>
+        <div className="flex items-center gap-3.5 py-1">
+          <div className="w-9 h-9 rounded-lg bg-primary-container text-on-primary-fixed flex items-center justify-center shrink-0">
+            <Compass className="w-5 h-5" aria-hidden="true" />
+          </div>
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-sm font-bold text-on-surface">{t.tier}</span>
+              <Badge variant="sky">
+                {shared.level} {currentLevel}
+              </Badge>
+            </div>
+            <p className="text-xs text-on-surface-variant mt-0.5">
+              {shared.formLevels[educationLevel]} · {t.ages}
+            </p>
+          </div>
+        </div>
+      </Card>
+
+      <Card className="space-y-3">
+        <h2 className="text-base font-bold text-on-surface">{t.accessibilityTitle}</h2>
+
+        <div className="divide-y divide-hairline">
+          <SettingRow Icon={Globe} label={t.language} hint={t.languageHint}>
+            <LanguageToggle />
+          </SettingRow>
+          <SettingRow Icon={Volume2} label={t.readAloud} hint={t.readAloudHint}>
+            <Switch
+              label={t.readAloud}
+              checked={readAloudEnabled}
+              onChange={(checked) => setSettings({ readAloudEnabled: checked })}
+            />
+          </SettingRow>
+          <SettingRow Icon={Music} label={t.soundEffects} hint={t.soundEffectsHint}>
+            <Switch
+              label={t.soundEffects}
+              checked={soundEffectsEnabled}
+              onChange={(checked) => setSettings({ soundEffectsEnabled: checked })}
+            />
+          </SettingRow>
+          <SettingRow Icon={Wind} label={t.reduceMotion} hint={t.reduceMotionHint}>
+            <Switch
+              label={t.reduceMotion}
+              checked={reduceMotion}
+              onChange={(checked) => setSettings({ reduceMotion: checked })}
+            />
+          </SettingRow>
+        </div>
+      </Card>
+
+      <AccountCard />
+    </div>
+  );
+}

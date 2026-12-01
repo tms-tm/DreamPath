@@ -1,32 +1,31 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { ArrowLeft, CheckCircle2, RotateCcw, Star, XCircle } from "lucide-react";
+import { CheckCircle2, RotateCcw, Star, XCircle } from "lucide-react";
 import { Badge, Button, Card, PageHeader, ProgressBar } from "@/components/ui";
-import { QUIZZES, getQuizById, getQuizzesByCareer } from "@/content/quizzes";
-import { getDictionary, pickLocalized, type Locale } from "@/lib/i18n";
-import { useProgressionStore } from "@/features/progression/useProgressionStore";
+import { copy } from "@/content/i18n/sections/practice";
+import { copy as sharedCopy } from "@/content/i18n/sections/shared";
+import { QUIZZES, getQuizzesByCareer } from "@/content/quizzes";
+import type { Locale, QuizContent } from "@/content/schemas";
+import { PlayerEmptyState, PlayerToolbar } from "@/features/practice/PlayerChrome";
+import { PracticeLoading } from "@/features/practice/PracticeLoading";
+import { ReadAloudButton } from "@/features/practice/ReadAloudButton";
 import { scoreQuizSubmission, type QuizScoreResult } from "@/features/practice/logic";
+import { playSuccessSound } from "@/features/practice/playSuccessSound";
+import { useActivityPlayer } from "@/features/practice/useActivityPlayer";
+import { useProgressionStore } from "@/features/progression/useProgressionStore";
+import { getDictionary, pickLocalized } from "@/lib/i18n";
 
-export function QuizPlayer() {
-  const searchParams = useSearchParams();
-  const { profile, completedActivityIds, completeActivity } = useProgressionStore();
+interface QuizSessionProps {
+  quiz: QuizContent;
+  locale: Locale;
+  backHref: string;
+}
 
-  const locale: Locale = searchParams.get("lang") === "ms" ? "ms" : "en";
+function QuizSession({ quiz, locale, backHref }: QuizSessionProps) {
+  const { completedActivityIds, completeActivity } = useProgressionStore();
   const dict = getDictionary(locale);
-
-  const requestedCareer = searchParams.get("career") || profile.activeCareerId;
-  const requestedId = searchParams.get("id");
-
-  const availableQuizzes = useMemo(() => {
-    const byCareer = getQuizzesByCareer(requestedCareer);
-    return byCareer.length > 0 ? byCareer : QUIZZES;
-  }, [requestedCareer]);
-
-  const [selectedId, setSelectedId] = useState<string | null>(requestedId);
-  const quiz = (selectedId ? getQuizById(selectedId) : undefined) ?? availableQuizzes[0];
 
   const [questionIndex, setQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -34,33 +33,12 @@ export function QuizPlayer() {
     (QuizScoreResult & { awardedXp: number }) | null
   >(null);
 
-  if (!quiz) {
-    return (
-      <div className="max-w-3xl mx-auto py-8 space-y-6">
-        <PageHeader title={dict.practice.quizTitle} />
-        <Card className="text-center py-10 space-y-4">
-          <p className="text-sm text-on-surface-variant">{dict.practice.emptyState}</p>
-          <Link href="/modes" className="text-sm font-bold text-primary hover:underline">
-            {dict.practice.backToModes}
-          </Link>
-        </Card>
-      </div>
-    );
-  }
-
   const quizMeta = pickLocalized(quiz.i18n, locale);
   const currentQuestion = quiz.questions[questionIndex];
   const questionI18n = pickLocalized(currentQuestion.i18n, locale);
   const pickedLabel = answers[currentQuestion.id];
   const isAnswered = Boolean(pickedLabel);
   const isAlreadyCompleted = completedActivityIds.includes(quiz.id);
-
-  const handleSelectQuiz = (nextQuizId: string) => {
-    setSelectedId(nextQuizId);
-    setQuestionIndex(0);
-    setAnswers({});
-    setSubmittedResult(null);
-  };
 
   const handlePickOption = (label: string) => {
     if (isAnswered) return;
@@ -81,6 +59,7 @@ export function QuizPlayer() {
       missionCountDelta: 1,
     });
     setSubmittedResult({ ...score, awardedXp: completion.awardedXp });
+    playSuccessSound();
   };
 
   const handleRetake = () => {
@@ -92,33 +71,13 @@ export function QuizPlayer() {
   const pickedOption = questionI18n.options.find((o) => o.label === pickedLabel);
   const isCurrentCorrect = pickedLabel === currentQuestion.correctLabel;
 
+  const spokenText = [
+    questionI18n.question,
+    ...questionI18n.options.map((option) => `${option.label}. ${option.text}`),
+  ].join(". ");
+
   return (
-    <div className="max-w-3xl mx-auto py-4 space-y-6 animate-fade-in">
-      <div className="flex items-center justify-between gap-3">
-        <Link
-          href="/modes"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-on-surface-variant hover:text-on-surface"
-        >
-          <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-          <span>{dict.practice.backToModes}</span>
-        </Link>
-
-        {availableQuizzes.length > 1 && (
-          <div className="flex flex-wrap gap-2">
-            {availableQuizzes.map((item) => (
-              <Button
-                key={item.id}
-                size="sm"
-                variant={item.id === quiz.id ? "primary" : "secondary"}
-                onClick={() => handleSelectQuiz(item.id)}
-              >
-                {pickLocalized(item.i18n, locale).title}
-              </Button>
-            ))}
-          </div>
-        )}
-      </div>
-
+    <>
       <PageHeader
         eyebrow={dict.practice.quizTitle}
         title={quizMeta.title}
@@ -143,16 +102,17 @@ export function QuizPlayer() {
               <span>
                 {dict.practice.questionProgress} {questionIndex + 1} / {quiz.questions.length}
               </span>
-              <Badge variant="neutral">{currentQuestion.skillId}</Badge>
+              <Badge variant="neutral">{sharedCopy[locale].skills[currentQuestion.skillId]}</Badge>
             </div>
             <ProgressBar
               value={questionIndex + 1}
               max={quiz.questions.length}
-              label="Quiz progress"
+              label={copy[locale].quizProgressLabel}
             />
           </div>
 
           <h2 className="text-lg font-bold text-on-surface">{questionI18n.question}</h2>
+          <ReadAloudButton text={spokenText} locale={locale} />
 
           <div className="grid gap-3">
             {questionI18n.options.map((opt) => {
@@ -252,7 +212,7 @@ export function QuizPlayer() {
               <span>{dict.practice.retake}</span>
             </Button>
             <Link
-              href="/modes"
+              href={backHref}
               className="px-4 py-2.5 rounded-xl border border-hairline bg-surface-container-lowest hover:bg-surface-container-low text-sm font-semibold text-on-surface"
             >
               {dict.practice.backToModes}
@@ -260,6 +220,44 @@ export function QuizPlayer() {
           </div>
         </Card>
       )}
+    </>
+  );
+}
+
+export function QuizPlayer() {
+  const { hydrated, locale, localHref, activities, activity, select } = useActivityPlayer(
+    getQuizzesByCareer,
+    QUIZZES
+  );
+
+  if (!hydrated) return <PracticeLoading screen="quiz" locale={locale} />;
+
+  if (!activity) {
+    return (
+      <PlayerEmptyState
+        locale={locale}
+        backHref={localHref("/modes")}
+        title={getDictionary(locale).practice.quizTitle}
+      />
+    );
+  }
+
+  return (
+    <div className="max-w-3xl mx-auto py-4 space-y-6 animate-fade-in">
+      <PlayerToolbar
+        locale={locale}
+        backHref={localHref("/modes")}
+        pickerLabel={copy[locale].picker.quiz}
+        activities={activities}
+        selectedId={activity.id}
+        onSelect={select}
+      />
+      <QuizSession
+        key={activity.id}
+        quiz={activity}
+        locale={locale}
+        backHref={localHref("/modes")}
+      />
     </div>
   );
 }

@@ -5,20 +5,27 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Compass, Home, Layers, Settings, Sparkles, Trophy, User } from "lucide-react";
 import { Card } from "@/components/ui";
+import { copy as sharedCopy } from "@/content/i18n/sections/shared";
+import { copy as shellCopy } from "@/content/i18n/sections/shell";
+import { useProfileStore } from "@/features/profile/useProfileStore";
 import { useProgressionStore } from "@/features/progression/useProgressionStore";
-import { EDUCATION_TIERS } from "@/types/career";
+import { getDictionary } from "@/lib/i18n";
+import { useLocale } from "@/lib/useLocale";
 
 export function Sidebar() {
   const pathname = usePathname();
-  const { profile } = useProgressionStore();
-  const tier = EDUCATION_TIERS[profile.educationTier] || EDUCATION_TIERS.nebula;
+  const currentLevel = useProgressionStore((state) => state.profile.currentLevel);
+  const { nickname, avatarChar } = useProfileStore();
+  const locale = useLocale();
+  const nav = getDictionary(locale).nav;
+  const t = shellCopy[locale];
 
   const navLinks = [
-    { label: "Home", href: "/", Icon: Home },
-    { label: "Explore Careers", href: "/paths", Icon: Compass },
-    { label: "Practice", href: "/modes", Icon: Layers },
-    { label: "Leaderboard", href: "/leaderboard", Icon: Trophy },
-    { label: "Profile", href: "/profile", Icon: User },
+    { label: nav.home, href: "/", Icon: Home },
+    { label: nav.exploreCareers, href: "/paths", Icon: Compass },
+    { label: nav.practice, href: "/modes", Icon: Layers },
+    { label: nav.leaderboard, href: "/leaderboard", Icon: Trophy },
+    { label: nav.profile, href: "/profile", Icon: User },
   ];
 
   return (
@@ -34,18 +41,18 @@ export function Sidebar() {
         <Card padding="sm" className="my-4 p-3">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-primary-fixed flex items-center justify-center text-on-primary-fixed font-bold text-sm shrink-0">
-              {profile.avatarChar || "D"}
+              {avatarChar || "D"}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-bold text-on-surface truncate">{profile.name}</p>
+              <p className="text-sm font-bold text-on-surface truncate">{nickname}</p>
               <p className="text-[11px] text-on-surface-variant truncate">
-                {tier.name} Tier · Lv. {profile.currentLevel}
+                {t.tier} · {sharedCopy[locale].level} {currentLevel}
               </p>
             </div>
           </div>
         </Card>
 
-        <nav className="flex flex-col gap-1" aria-label="Main navigation">
+        <nav className="flex flex-col gap-1" aria-label={t.mainNavigation}>
           {navLinks.map(({ label, href, Icon }) => {
             const isActive = pathname === href || (href !== "/" && pathname.startsWith(href));
             return (
@@ -76,7 +83,7 @@ export function Sidebar() {
           }`}
         >
           <Settings className="w-5 h-5 shrink-0" aria-hidden="true" />
-          <span>Settings</span>
+          <span>{nav.settings}</span>
         </Link>
       </div>
     </aside>

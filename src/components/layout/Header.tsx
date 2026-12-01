@@ -4,27 +4,33 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Bell, ChevronDown, Volume2, VolumeX } from "lucide-react";
+import { LanguageToggle } from "@/components/layout/LanguageToggle";
 import { Button } from "@/components/ui";
-import { useProgressionStore } from "@/features/progression/useProgressionStore";
-import { useProfileStore } from "@/features/profile/useProfileStore";
-import { useSettingsStore } from "@/features/settings/useSettingsStore";
 import { CAREERS, getCareerById, resolveCareerId } from "@/content/careers";
-import { useHydrated } from "@/lib/useHydrated";
+import { copy as shellCopy } from "@/content/i18n/sections/shell";
+import { useUnreadNotificationCount } from "@/features/notifications/useNotifications";
+import { useProfileStore } from "@/features/profile/useProfileStore";
+import { useProgressionStore } from "@/features/progression/useProgressionStore";
+import { useSettingsStore } from "@/features/settings/useSettingsStore";
+import { getDictionary } from "@/lib/i18n";
+import { useLocale } from "@/lib/useLocale";
 import { speakText, stopSpeaking } from "@/utils/sound";
 
 export function Header() {
   const pathname = usePathname();
-  const { setActiveCareer: setProgressionCareer } = useProgressionStore();
+  const setProgressionCareer = useProgressionStore((state) => state.setActiveCareer);
   const { nickname, avatarChar, activeCareerId, setActiveCareer } = useProfileStore();
-  const { locale: savedLocale, readAloudEnabled, setSettings } = useSettingsStore();
-  const locale = useHydrated() ? savedLocale : "en";
+  const { readAloudEnabled, setSettings } = useSettingsStore();
+  const unreadCount = useUnreadNotificationCount();
+  const locale = useLocale();
+  const t = shellCopy[locale];
   const activeCareer = getCareerById(resolveCareerId(activeCareerId))!;
 
   const handleAudioToggle = () => {
     const nextVal = !readAloudEnabled;
     setSettings({ readAloudEnabled: nextVal });
     if (nextVal) {
-      speakText(`Voice assistance enabled for ${nickname}.`);
+      speakText(t.voiceEnabled(nickname), locale);
     } else {
       stopSpeaking();
     }
@@ -38,22 +44,24 @@ export function Header() {
   const isProfile = pathname === "/profile";
 
   return (
-    <header className="h-16 px-6 sm:px-8 flex items-center justify-between bg-surface/90 backdrop-blur-md sticky top-0 z-40 select-none border-b border-hairline/60">
+    <header className="h-16 px-3 sm:px-8 flex items-center justify-between gap-2 bg-surface/90 backdrop-blur-md sticky top-0 z-40 select-none border-b border-hairline/60">
       <div className="flex items-center gap-3.5 min-w-0 flex-1">
         {isProfile ? (
-          <h1 className="text-xl font-bold tracking-tight text-on-surface">Profile</h1>
+          <p className="text-xl font-bold tracking-tight text-on-surface truncate">
+            {getDictionary(locale).nav.profile}
+          </p>
         ) : (
           <>
-            <h1 className="hidden sm:block text-lg font-bold tracking-tight text-on-surface truncate">
-              Good evening, {nickname}
-            </h1>
+            <p className="hidden lg:block text-lg font-bold tracking-tight text-on-surface truncate">
+              {t.greeting(nickname)}
+            </p>
 
-            <div className="relative min-w-0">
+            <div className="relative min-w-0 flex-1 max-w-64">
               <select
                 value={activeCareer.id}
                 onChange={(e) => handleCareerChange(e.target.value)}
-                aria-label="Active career track"
-                className="appearance-none w-full max-w-64 truncate inline-flex items-center gap-1.5 pl-3 pr-8 py-1 rounded-full border border-hairline bg-surface-container-lowest text-xs font-semibold text-on-surface hover:border-outline transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary/30"
+                aria-label={t.activeCareer}
+                className="appearance-none w-full truncate pl-3 pr-8 py-1.5 rounded-full border border-hairline bg-surface-container-lowest text-xs font-semibold text-on-surface hover:border-outline transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary/30"
               >
                 {CAREERS.map((career) => (
                   <option key={career.id} value={career.id}>
@@ -70,14 +78,16 @@ export function Header() {
         )}
       </div>
 
-      <div className="flex items-center gap-2.5 shrink-0">
+      <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <LanguageToggle />
+
         <Button
           variant={readAloudEnabled ? "primary" : "secondary"}
           size="sm"
           onClick={handleAudioToggle}
-          title={readAloudEnabled ? "Voice Assist On" : "Voice Assist Off"}
-          aria-label={readAloudEnabled ? "Disable voice assist" : "Enable voice assist"}
-          className="w-9 h-9 p-0 rounded-full"
+          title={readAloudEnabled ? t.voiceOn : t.voiceOff}
+          aria-label={readAloudEnabled ? t.disableVoice : t.enableVoice}
+          className="hidden sm:inline-flex w-9 h-9 p-0 rounded-full"
         >
           {readAloudEnabled ? (
             <Volume2 className="w-4 h-4" aria-hidden="true" />
@@ -88,17 +98,19 @@ export function Header() {
 
         <Link
           href="/notifications"
-          aria-label="Notifications"
+          aria-label={unreadCount > 0 ? t.unreadNotifications(unreadCount) : t.notifications}
           className="relative w-9 h-9 rounded-full border border-hairline bg-surface-container-lowest hover:bg-surface-container-low flex items-center justify-center text-on-surface-variant transition-colors"
         >
           <Bell className="w-4 h-4" aria-hidden="true" />
-          <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error ring-2 ring-surface-container-lowest" />
+          {unreadCount > 0 && (
+            <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error ring-2 ring-surface-container-lowest" />
+          )}
         </Link>
 
         <Link
           href="/profile"
-          aria-label="Open profile"
-          className="w-9 h-9 rounded-full bg-primary-fixed flex items-center justify-center shrink-0 ml-1 text-on-primary-fixed font-bold text-sm shadow-soft hover:opacity-90 transition-opacity"
+          aria-label={t.openProfile}
+          className="w-9 h-9 rounded-full bg-primary-fixed flex items-center justify-center shrink-0 text-on-primary-fixed font-bold text-sm shadow-soft hover:opacity-90 transition-opacity"
         >
           {avatarChar || "D"}
         </Link>

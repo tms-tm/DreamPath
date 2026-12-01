@@ -8,3 +8,8 @@ _(No currently blocked tickets — T-04 through T-12 resolved and verified.)_
 - **What was tried:**
   1. Checked for `vercel` CLI (`vercel whoami`), which is not installed.
   2. Verified `npm run build` passes locally (`next build` 13/13 static pages), but live Vercel deployment and environment variable configuration require manual Vercel account authentication / dashboard linking.
+
+## T-32: Online setup for user testing
+
+- **Waiting for:** the owner's Supabase project and Vercel account. No keys are stored in the workspace.
+- **Next step:** follow `docs/DEPLOYMENT.md`. Until then, accounts, cloud sync and account deletion are untested.

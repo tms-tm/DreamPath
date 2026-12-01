@@ -434,6 +434,22 @@
 
 ---
 
+### T-32: User-Testing Readiness
+
+- **Concern:** Make every screen work in English and Bahasa Malaysia, make Resume Builder and Notifications function, fix shared-device problems, and prepare the online setup and testing documents.
+- **Files:** `src/app/**`, `src/components/**`, `src/features/**`, `src/content/i18n/**`, `src/content/resume-personas.ts`, `src/lib/useLocale.ts`, `src/utils/sound.ts`, `tests/**`, `package.json`, `SPEC.md`, `TICKETS.md`, `docs/**`
+- **Blocked by:** T-31
+- **Change type:** `behaviour change`
+- **Acceptance criteria:**
+  - [x] Every screen follows the saved language.
+  - [x] Resume Builder prints from typed input and saves none of it; Notifications come from the student's own progress.
+  - [x] `format:check`, `lint`, `typecheck`, `test` and `build` pass.
+  - [ ] `docs/DEPLOYMENT.md` completed on a live Supabase and Vercel project (owner access needed).
+  - [ ] Owner and Bahasa Malaysia review of content and screen copy.
+  - [ ] Testing sessions run and recorded in `docs/USER-TESTING-REPORT.md`.
+
+---
+
 ## Deferred / Post-MVP
 
 Per the Cut Order in `docs/INTERVIEW-NOTES.md`, the following stretch/polish items are deferred until after `T-21`–`T-31` are complete:
@@ -441,5 +457,4 @@ Per the Cut Order in `docs/INTERVIEW-NOTES.md`, the following stretch/polish ite
 - **Cut #1 — Warm Dark Mode:** `.dark` palette in `globals.css` and Settings toggle (old `T-86`).
 - **Cut #2 — Ask Dreamy Gemini Follow-Ups:** Server-side `POST /api/dreamy` via Firebase AI Logic with minor-safe guardrails and zero PII (old `T-85`).
 - **Cut #3 & #4 — Core Content Expansion Beyond `3/3/3`:** Expanding `software-engineer`, `junior-lawyer`, and `future-doctor` from `3/3/3` to `6/6/6` and `10/10/10` (old `T-51`–`T-68`).
-- **Cut #5 & #6 — `/resume-builder` & `/notifications`:** Restyling to `DESIGN.md` tokens or cleanly removing both routes and the Header bell link (old `T-89`).
 - **Polish — Confetti & Micro-Interactions / Copy Pass:** `CelebrationBurst` (`framer-motion` + `canvas-confetti` respecting `reduceMotion`, old `T-87`) and final Standard Technical English / BM copy pass (old `T-88`).

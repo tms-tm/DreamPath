@@ -4,6 +4,8 @@ import React, { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { copy as dreamyCopy } from "@/content/i18n/sections/dreamy";
+import { useLocale } from "@/lib/useLocale";
 
 export interface DreamyMascotProps {
   mood?: "idle" | "listening" | "happy" | "thinking" | "surprised";
@@ -29,6 +31,7 @@ export function DreamyMascot({
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [hasWebGlError, setHasWebGlError] = useState(false);
+  const locale = useLocale();
 
   // Store active animation flags in refs for 60fps frame-rate-independent loops without React re-renders
   const moodRef = useRef(mood);
@@ -599,7 +602,7 @@ export function DreamyMascot({
 
   const canvasDims =
     size === "sm"
-      ? "w-[130px] h-[160px]"
+      ? "w-[72px] h-[88px] sm:w-[130px] sm:h-[160px]"
       : size === "lg"
         ? "w-[220px] h-[260px]"
         : "w-[170px] sm:w-[190px] h-[200px] sm:h-[220px]";
@@ -608,6 +611,7 @@ export function DreamyMascot({
     <div
       ref={containerRef}
       className={`relative select-none flex flex-col items-center ${className}`}
+      onClick={onTap}
     >
       {!hasWebGlError ? (
         <canvas
@@ -617,8 +621,8 @@ export function DreamyMascot({
       ) : (
         <img
           src="https://lh3.googleusercontent.com/aida-public/AB6AXuCApHTOEso7S_JubzZh0y8FbAV0RbvATwViv1SXSJ8CwfAv0XYEs54GWpXHRDjH84_U0chGcrNGyCM2qdPUpH1-6gWIdNeb1tJeI_1jzMqLJkWRmyLWav4QszZqNHcptOt_p_geJZsS0AsvbQjU9epb9Y2ncnCIUSB2EF3UYKT40h18Zwc5tdY479xjk_AX9Kcgu62-gsc2bMKnNTZkSZxT98T3quOTuq7jY2JAzpLb1GchvYqKgtSx"
-          alt="Dreamy mascot"
-          className="w-[110px] h-auto object-contain drop-shadow-lg pointer-events-none select-none"
+          alt={dreamyCopy[locale].mascotAlt}
+          className="w-[64px] sm:w-[110px] h-auto object-contain drop-shadow-lg pointer-events-none select-none"
         />
       )}
     </div>

@@ -1,5 +1,11 @@
 import { getCareerById, resolveCareerId } from "@/content/careers";
-import { computeSimulatedSalary, type SkillProgress } from "@/features/progression/math";
+import { getDataOwner, setDataOwner } from "@/features/auth/dataOwner";
+import {
+  computeLevel,
+  computeSimulatedSalary,
+  type SkillProgress,
+} from "@/features/progression/math";
+import { mergeProgress, type SavedProgress } from "@/features/progression/mergeProgress";
 import { createSupabaseBrowserClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import type { SkillId } from "@/types/career";
 import type { EducationLevel } from "@/features/profile/useProfileStore";
@@ -33,7 +39,7 @@ export async function syncProfileToSupabase(fields: {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return;
+  if (!user || user.id !== getDataOwner()) return;
 
   await supabase.from("profiles").update(fields).eq("id", user.id);
 }
@@ -55,7 +61,7 @@ export async function syncProgressToSupabase(payload: {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return;
+  if (!user || user.id !== getDataOwner()) return;
 
   await supabase.from("user_progress").upsert(
     {
@@ -84,12 +90,41 @@ export async function syncProgressToSupabase(payload: {
   }
 }
 
-export async function hydrateFromSupabase(userId: string): Promise<void> {
-  if (!isSupabaseConfigured()) return;
-  const supabase = createSupabaseBrowserClient();
-  if (!supabase) return;
+/** Accounts already loaded, or loading, since the page opened. */
+const loads = new Map<string, Promise<boolean>>();
 
-  const [{ data: profileRow }, { data: progressRow }, { data: skillRows }] = await Promise.all([
+/**
+ * Loads an account into the stores, once per page load. Returns false, changing nothing, when the
+ * account cannot be read completely. Until it succeeds nothing is saved to that account.
+ */
+export function hydrateFromSupabase(
+  userId: string,
+  options: { keepLocale?: boolean } = {}
+): Promise<boolean> {
+  const earlier = loads.get(userId);
+  if (earlier && (getDataOwner() === userId || getDataOwner() === null)) return earlier;
+
+  const load = loadAccount(userId, options.keepLocale ?? false)
+    .catch(() => false)
+    .then((loaded) => {
+      if (!loaded) loads.delete(userId);
+      return loaded;
+    });
+  loads.set(userId, load);
+  return load;
+}
+
+/** Forgets earlier loads, so the next sign-in reads the account again. */
+export function resetAccountLoads(): void {
+  loads.clear();
+}
+
+async function loadAccount(userId: string, keepLocale: boolean): Promise<boolean> {
+  if (!isSupabaseConfigured()) return false;
+  const supabase = createSupabaseBrowserClient();
+  if (!supabase) return false;
+
+  const [profileResult, progressResult, skillsResult] = await Promise.all([
     supabase
       .from("profiles")
       .select(
@@ -107,67 +142,114 @@ export async function hydrateFromSupabase(userId: string): Promise<void> {
     supabase.from("user_skills").select("skill_id, xp, competency").eq("id", userId),
   ]);
 
-  const [{ useProfileStore }, { useSettingsStore }, { useProgressionStore }] = await Promise.all([
-    import("@/features/profile/useProfileStore"),
-    import("@/features/settings/useSettingsStore"),
-    import("@/features/progression/useProgressionStore"),
-  ]);
+  const profileRow = profileResult.data;
+  const progressRow = progressResult.data;
+  // A failed read must never look like an empty account, or blank values would be saved over it.
+  if (profileResult.error || progressResult.error || skillsResult.error) return false;
+  if (!profileRow || !progressRow) return false;
 
-  const nextCareerId = resolveCareerId(profileRow?.active_career_id);
-  const nextNickname = profileRow?.username ?? "Student";
-  const nextAvatar = profileRow?.avatar_char ?? (nextNickname.charAt(0).toUpperCase() || "D");
+  const [{ useProfileStore }, { useSettingsStore }, { useProgressionStore }, { useReadStore }] =
+    await Promise.all([
+      import("@/features/profile/useProfileStore"),
+      import("@/features/settings/useSettingsStore"),
+      import("@/features/progression/useProgressionStore"),
+      import("@/features/notifications/useNotifications"),
+    ]);
 
-  if (profileRow) {
-    useProfileStore.setState({
-      nickname: nextNickname,
-      avatarChar: nextAvatar,
-      educationLevel: (profileRow.education_level as EducationLevel) ?? "Form 2",
-      favouriteSubjects: Array.isArray(profileRow.favourite_subjects)
-        ? profileRow.favourite_subjects
-        : ["Mathematics", "Computing & Tech"],
-      activeCareerId: nextCareerId,
-      leaderboardOptIn: Boolean(profileRow.leaderboard_opt_in),
-    });
-
-    if (profileRow.locale === "en" || profileRow.locale === "ms") {
-      useSettingsStore.setState({ locale: profileRow.locale });
-    }
+  const sameStudent = getDataOwner() === userId;
+  if (!sameStudent) {
+    // Whatever is in this browser belongs to someone else, or to nobody.
+    useProfileStore.setState(useProfileStore.getInitialState(), true);
+    useProgressionStore.setState(useProgressionStore.getInitialState(), true);
+    useReadStore.setState(useReadStore.getInitialState(), true);
   }
 
-  const nextSkills: Record<SkillId, SkillProgress> = { ...DEFAULT_SKILLS };
-  for (const row of skillRows ?? []) {
+  const careerId = resolveCareerId(profileRow.active_career_id);
+  const nickname = profileRow.username ?? "Student";
+  const avatarChar = profileRow.avatar_char ?? (nickname.charAt(0).toUpperCase() || "D");
+
+  useProfileStore.setState({
+    nickname,
+    avatarChar,
+    educationLevel: (profileRow.education_level as EducationLevel) ?? "Form 2",
+    favouriteSubjects: Array.isArray(profileRow.favourite_subjects)
+      ? profileRow.favourite_subjects
+      : ["Mathematics", "Computing & Tech"],
+    activeCareerId: careerId,
+    leaderboardOptIn: Boolean(profileRow.leaderboard_opt_in),
+  });
+
+  const remoteSkills: Record<SkillId, SkillProgress> = { ...DEFAULT_SKILLS };
+  for (const row of skillsResult.data ?? []) {
     const sid = row.skill_id as SkillId;
-    if (sid in nextSkills) {
-      nextSkills[sid] = { xp: row.xp ?? 0, competency: row.competency ?? 0 };
+    if (sid in remoteSkills) {
+      remoteSkills[sid] = { xp: row.xp ?? 0, competency: row.competency ?? 0 };
     }
   }
 
-  if (progressRow) {
-    const totalXp = progressRow.total_xp ?? 0;
-    const simulatedSalary = computeSimulatedSalary(
-      getBaseSalary(nextCareerId),
-      totalXp,
-      nextSkills
-    );
-    useProgressionStore.setState((prev) => ({
-      totalXp,
-      simulatedSalary,
-      skills: nextSkills,
-      completedQuests: Array.isArray(progressRow.completed_quests)
-        ? progressRow.completed_quests
-        : [],
-      completedActivityIds: Array.isArray(progressRow.completed_activity_ids)
-        ? progressRow.completed_activity_ids
-        : [],
-      profile: {
-        ...prev.profile,
-        name: nextNickname,
-        avatarChar: nextAvatar,
-        activeCareerId: nextCareerId,
-        currentLevel: progressRow.current_level ?? 1,
-        streakDays: progressRow.streak_days ?? 0,
-        missionsCompleted: progressRow.missions_completed ?? 0,
-      },
-    }));
+  const remote: SavedProgress = {
+    totalXp: progressRow.total_xp ?? 0,
+    skills: remoteSkills,
+    completedQuests: Array.isArray(progressRow.completed_quests)
+      ? progressRow.completed_quests
+      : [],
+    completedActivityIds: Array.isArray(progressRow.completed_activity_ids)
+      ? progressRow.completed_activity_ids
+      : [],
+    missionsCompleted: progressRow.missions_completed ?? 0,
+    streakDays: progressRow.streak_days ?? 0,
+  };
+
+  const local = useProgressionStore.getState();
+  const next = sameStudent
+    ? mergeProgress(
+        {
+          totalXp: local.totalXp,
+          skills: local.skills,
+          completedQuests: local.completedQuests,
+          completedActivityIds: local.completedActivityIds,
+          missionsCompleted: local.profile.missionsCompleted,
+          streakDays: local.profile.streakDays,
+        },
+        remote
+      )
+    : remote;
+  const simulatedSalary = computeSimulatedSalary(
+    getBaseSalary(careerId),
+    next.totalXp,
+    next.skills
+  );
+  const currentLevel = computeLevel(next.totalXp);
+
+  useProgressionStore.setState((prev) => ({
+    totalXp: next.totalXp,
+    simulatedSalary,
+    skills: next.skills,
+    completedQuests: next.completedQuests,
+    completedActivityIds: next.completedActivityIds,
+    profile: {
+      ...prev.profile,
+      name: nickname,
+      avatarChar,
+      activeCareerId: careerId,
+      currentLevel,
+      streakDays: next.streakDays,
+      missionsCompleted: next.missionsCompleted,
+    },
+  }));
+  setDataOwner(userId);
+
+  if (keepLocale) {
+    // The student has just chosen a language on screen; keep it and save it to the account.
+    void syncProfileToSupabase({ locale: useSettingsStore.getState().locale });
+  } else if (profileRow.locale === "en" || profileRow.locale === "ms") {
+    useSettingsStore.setState({ locale: profileRow.locale });
   }
+
+  // Send up anything earned on this device that never reached the account.
+  if (sameStudent && JSON.stringify(next) !== JSON.stringify(remote)) {
+    void syncProgressToSupabase({ ...next, simulatedSalary, currentLevel });
+  }
+
+  return true;
 }

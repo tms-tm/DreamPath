@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit",
     "format:check": "prettier --check .",
     "test": "vitest run",
-    "seed": "node supabase/seed.ts"
+    "seed": "node --env-file-if-exists=.env.local supabase/seed.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

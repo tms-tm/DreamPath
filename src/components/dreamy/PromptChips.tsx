@@ -1,26 +1,10 @@
 "use client";
 
 import React from "react";
+import { copy as dreamyCopy } from "@/content/i18n/sections/dreamy";
 import type { Locale } from "@/content/schemas";
 import type { DreamyPromptKind } from "@/features/dreamy/replies";
 import { cn } from "@/lib/utils";
-
-const CHIP_LABELS: Record<Locale, Record<DreamyPromptKind, string>> = {
-  en: {
-    matches: "Career matches",
-    route: "Course pathway",
-    salary: "Starting salary",
-    demand: "Job demand",
-    skills: "Top skills",
-  },
-  ms: {
-    matches: "Padanan kerjaya",
-    route: "Laluan kursus",
-    salary: "Gaji permulaan",
-    demand: "Permintaan kerja",
-    skills: "Kemahiran utama",
-  },
-};
 
 const CHIP_ORDER: DreamyPromptKind[] = ["matches", "route", "salary", "demand", "skills"];
 
@@ -44,7 +28,7 @@ export function PromptChips({ locale, onSelect, chipClassName }: PromptChipsProp
             chipClassName
           )}
         >
-          {CHIP_LABELS[locale][kind]}
+          {dreamyCopy[locale].chips[kind]}
         </button>
       ))}
     </>

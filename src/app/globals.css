@@ -197,71 +197,6 @@ textarea:focus-visible {
   background: var(--outline-variant);
 }
 
-/* Material symbol font configuration */
-.material-symbols-outlined {
-  font-family: "Material Symbols Outlined";
-  font-weight: normal;
-  font-style: normal;
-  font-size: 24px;
-  line-height: 1;
-  letter-spacing: normal;
-  text-transform: none;
-  display: inline-block;
-  white-space: nowrap;
-  word-wrap: normal;
-  direction: ltr;
-  -webkit-font-feature-settings: "liga";
-  -webkit-font-smoothing: antialiased;
-}
-
-/* Custom styling for sleek range sliders matching Stitch */
-input[type="range"].custom-slider {
-  -webkit-appearance: none;
-  appearance: none;
-  background: transparent;
-  cursor: pointer;
-  height: 20px;
-}
-input[type="range"].custom-slider:focus {
-  outline: none;
-}
-input[type="range"].custom-slider::-webkit-slider-runnable-track {
-  height: 6px;
-  border-radius: 9999px;
-  background: var(--track-bg, var(--surface-container-high));
-}
-input[type="range"].custom-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  height: 18px;
-  width: 18px;
-  border-radius: 50%;
-  background: var(--surface-container-lowest);
-  border: 2.5px solid var(--primary);
-  box-shadow: var(--shadow-soft);
-  margin-top: -6px;
-  transition:
-    transform 0.1s ease,
-    box-shadow 0.1s ease;
-}
-input[type="range"].custom-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.15);
-  box-shadow: var(--shadow-card);
-}
-input[type="range"].custom-slider::-moz-range-track {
-  height: 6px;
-  border-radius: 9999px;
-  background: var(--track-bg, var(--surface-container-high));
-}
-input[type="range"].custom-slider::-moz-range-thumb {
-  height: 18px;
-  width: 18px;
-  border-radius: 50%;
-  background: var(--surface-container-lowest);
-  border: 2.5px solid var(--primary);
-  box-shadow: var(--shadow-soft);
-}
-
 /* Subtle orbit float animation */
 @keyframes subtleFloat {
   0%,
@@ -310,4 +245,30 @@ input[type="range"].custom-slider::-moz-range-thumb {
 
 .animate-dreamy-pop {
   animation: dreamyPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Resume Builder: print the resume sheet only */
+@media print {
+  body.resume-open * {
+    visibility: hidden;
+  }
+  body.resume-open .resume-print,
+  body.resume-open .resume-print * {
+    visibility: visible;
+  }
+  body.resume-open .resume-print {
+    position: absolute;
+    inset: 0 0 auto 0;
+    border: 0;
+    padding: 0;
+  }
+}
+
+/* Settings → Reduce motion */
+html[data-reduce-motion="true"] *,
+html[data-reduce-motion="true"] *::before,
+html[data-reduce-motion="true"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
 }

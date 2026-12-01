@@ -179,3 +179,11 @@ export function scoreQuizSubmission(
     skillImpacts,
   };
 }
+
+/** The activity with this id, or the first one when the id is missing or from another career. */
+export function selectActivity<T extends { id: string }>(
+  activities: T[],
+  activityId: string | null
+): T | undefined {
+  return activities.find((activity) => activity.id === activityId) ?? activities[0];
+}

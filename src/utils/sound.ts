@@ -1,11 +1,12 @@
 // Safe Speech Synthesis with browser support check
-export function speakText(text: string) {
+export function speakText(text: string, locale: "en" | "ms" = "en") {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) {
     return;
   }
   try {
     window.speechSynthesis.cancel(); // Stop prior audio
     const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = locale === "ms" ? "ms-MY" : "en-MY";
     utterance.rate = 0.95; // Gentle pace for students
     utterance.pitch = 1.05;
     window.speechSynthesis.speak(utterance);

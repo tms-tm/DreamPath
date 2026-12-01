@@ -4,8 +4,9 @@ import React, { useState } from "react";
 import { Check, GraduationCap } from "lucide-react";
 import { Badge } from "@/components/ui";
 import { DEFAULT_CAREER_ID, getCareerById } from "@/content/careers";
+import { copy as dreamyCopy } from "@/content/i18n/sections/dreamy";
 import { DREAMY_KB, getDreamyCareer } from "@/content/dreamy-kb";
-import { useSettingsStore } from "@/features/settings/useSettingsStore";
+import { useLocale } from "@/lib/useLocale";
 
 interface CourseRouteCardProps {
   careerKey?: string;
@@ -16,7 +17,7 @@ export function CourseRouteCard({
   careerKey = DEFAULT_CAREER_ID,
   initialUni,
 }: CourseRouteCardProps) {
-  const { locale } = useSettingsStore();
+  const locale = useLocale();
 
   const activeCareer = getCareerById(careerKey) ?? getCareerById(DEFAULT_CAREER_ID)!;
   const dreamyEntry = getDreamyCareer(activeCareer.id) ?? DREAMY_KB[DEFAULT_CAREER_ID];
@@ -30,34 +31,7 @@ export function CourseRouteCard({
 
   const selectedRoute = routes.find((r) => r.uniKey === selectedUniKey) ?? routes[0];
 
-  const t = {
-    en: {
-      title: (name: string) => `Pathway: ${name}`,
-      subjects: "Key SPM subjects",
-      allDegrees: "Degree options",
-      preUOptions: "Pre-U options",
-      public: "Public University",
-      private: "Private University",
-      spmTitle: "From SPM, you'll usually need:",
-      pathwayTitle: "Study Pathway",
-      step1: "Step 1: Pre-U / Foundation",
-      step2: "Step 2: University Degree",
-      duration: "Duration:",
-    },
-    ms: {
-      title: (name: string) => `Laluan: ${name}`,
-      subjects: "Subjek SPM utama",
-      allDegrees: "Pilihan ijazah",
-      preUOptions: "Pilihan Pra-U",
-      public: "Universiti Awam",
-      private: "Universiti Swasta",
-      spmTitle: "Kelayakan lazim lepasan SPM:",
-      pathwayTitle: "Laluan Pengajian",
-      step1: "Langkah 1: Pra-U / Asasi / Diploma",
-      step2: "Langkah 2: Ijazah Sarjana Muda",
-      duration: "Tempoh:",
-    },
-  }[locale];
+  const t = dreamyCopy[locale].route;
 
   if (!selectedRoute) return null;
 
@@ -67,7 +41,7 @@ export function CourseRouteCard({
       <div className="flex items-center justify-between flex-wrap gap-2 pb-2 border-b border-hairline">
         <h3 className="text-base font-bold text-on-surface">{t.title(info.title)}</h3>
         <Badge variant={selectedRoute.uniType === "public" ? "sky" : "sage"}>
-          {selectedRoute.uniType === "public" ? t.public : t.private}
+          {selectedRoute.uniType === "public" ? t.publicUni : t.privateUni}
         </Badge>
       </div>
 
@@ -94,7 +68,7 @@ export function CourseRouteCard({
           ))}
         </div>
         <h4 className="text-xs font-bold text-on-surface-variant uppercase tracking-wider pt-1">
-          {t.allDegrees}
+          {t.degrees}
         </h4>
         <p className="text-xs sm:text-sm text-on-surface">{info.degreePathway}</p>
       </div>
