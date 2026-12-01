@@ -196,7 +196,10 @@ describe("content schemas & bilingual parity", () => {
 
   it("validates DREAMY_KB covers every career with Estimated (MY) salary & bilingual routes", () => {
     const parsed = DreamyKBSchema.safeParse(DREAMY_KB);
-    expect(parsed.success, `Dreamy KB failed schema validation: ${JSON.stringify(parsed.error)}`).toBe(true);
+    expect(
+      parsed.success,
+      `Dreamy KB failed schema validation: ${JSON.stringify(parsed.error)}`
+    ).toBe(true);
 
     expect(Object.keys(DREAMY_KB)).toEqual(CAREERS.map((c) => c.id));
 

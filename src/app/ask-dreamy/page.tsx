@@ -1,31 +1,31 @@
-'use client';
+"use client";
 
-import React, { useState, useRef, useEffect } from 'react';
-import Link from 'next/link';
-import { ArrowLeft, Sparkles } from 'lucide-react';
-import { DreamyMascot } from '@/components/dreamy/DreamyMascot';
-import { PromptChips } from '@/components/dreamy/PromptChips';
-import { DreamyBackdrop } from '@/components/dreamy/DreamyBackdrop';
-import { CareerMatchesCard } from '@/components/dreamy/cards/CareerMatchesCard';
-import { CourseRouteCard } from '@/components/dreamy/cards/CourseRouteCard';
-import { SalaryCard } from '@/components/dreamy/cards/SalaryCard';
-import { DEFAULT_CAREER_ID } from '@/content/careers';
-import { detectIntent } from '@/features/dreamy/intentMatcher';
+import React, { useState, useRef, useEffect } from "react";
+import Link from "next/link";
+import { ArrowLeft, Sparkles } from "lucide-react";
+import { DreamyMascot } from "@/components/dreamy/DreamyMascot";
+import { PromptChips } from "@/components/dreamy/PromptChips";
+import { DreamyBackdrop } from "@/components/dreamy/DreamyBackdrop";
+import { CareerMatchesCard } from "@/components/dreamy/cards/CareerMatchesCard";
+import { CourseRouteCard } from "@/components/dreamy/cards/CourseRouteCard";
+import { SalaryCard } from "@/components/dreamy/cards/SalaryCard";
+import { DEFAULT_CAREER_ID } from "@/content/careers";
+import { detectIntent } from "@/features/dreamy/intentMatcher";
 import {
   buildDreamyPrompt,
   buildDreamyReply,
   dreamyThinkingLabel,
   type DreamyPromptKind,
-} from '@/features/dreamy/replies';
-import { useProfileStore } from '@/features/profile/useProfileStore';
-import { useSettingsStore } from '@/features/settings/useSettingsStore';
-import { useHydrated } from '@/lib/useHydrated';
+} from "@/features/dreamy/replies";
+import { useProfileStore } from "@/features/profile/useProfileStore";
+import { useSettingsStore } from "@/features/settings/useSettingsStore";
+import { useHydrated } from "@/lib/useHydrated";
 
 interface ChatMessage {
   id: string;
-  sender: 'user' | 'dreamy';
+  sender: "user" | "dreamy";
   text?: string;
-  cardType?: 'matches' | 'route' | 'salary';
+  cardType?: "matches" | "route" | "salary";
   careerKey?: string;
   uniKey?: string;
 }
@@ -36,17 +36,17 @@ export default function AskDreamyPage() {
 
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
-      id: 'msg-0',
-      sender: 'dreamy',
+      id: "msg-0",
+      sender: "dreamy",
     },
   ]);
   const hydrated = useHydrated();
-  const [inputText, setInputText] = useState('');
+  const [inputText, setInputText] = useState("");
   const [isThinking, setIsThinking] = useState(false);
-  const [thinkingLabel, setThinkingLabel] = useState('thinking...');
+  const [thinkingLabel, setThinkingLabel] = useState("thinking...");
   const [mascotMood, setMascotMood] = useState<
-    'idle' | 'listening' | 'happy' | 'thinking' | 'surprised'
-  >('idle');
+    "idle" | "listening" | "happy" | "thinking" | "surprised"
+  >("idle");
   const [currentCareer, setCurrentCareer] = useState<string>(activeCareerId || DEFAULT_CAREER_ID);
 
   const chatBottomRef = useRef<HTMLDivElement>(null);
@@ -55,25 +55,26 @@ export default function AskDreamyPage() {
   const t = {
     en: {
       initialGreeting: `Hi ${nickname}! I'm Dreamy. I can match careers to your skills, show you the routes from SPM to university, and tell you what a job pays when you start. What would you like to explore first?`,
-      placeholder: 'Ask Dreamy a question...',
-      status: 'Career counsellor • online',
-      disclaimer: 'Dreamy can make mistakes. Double-check with your teacher or counsellor.',
-      newChat: 'New Chat',
-      backHome: 'Back to Dashboard',
+      placeholder: "Ask Dreamy a question...",
+      status: "Career counsellor • online",
+      disclaimer: "Dreamy can make mistakes. Double-check with your teacher or counsellor.",
+      newChat: "New Chat",
+      backHome: "Back to Dashboard",
     },
     ms: {
       initialGreeting: `Hai ${nickname}! Saya Dreamy. Saya boleh padankan kerjaya dengan kemahiran anda, tunjukkan laluan dari SPM ke universiti, dan beritahu anggaran gaji permulaan. Apa yang anda ingin terokai dahulu?`,
-      placeholder: 'Tanya Dreamy sebarang soalan...',
-      status: 'Kaunselor kerjaya • dalam talian',
-      disclaimer: 'Dreamy boleh melakukan kesilapan. Sahkan maklumat dengan guru atau kaunselor anda.',
-      newChat: 'Perbualan Baharu',
-      backHome: 'Kembali ke Papan Pemuka',
+      placeholder: "Tanya Dreamy sebarang soalan...",
+      status: "Kaunselor kerjaya • dalam talian",
+      disclaimer:
+        "Dreamy boleh melakukan kesilapan. Sahkan maklumat dengan guru atau kaunselor anda.",
+      newChat: "Perbualan Baharu",
+      backHome: "Kembali ke Papan Pemuka",
     },
   }[locale];
 
   const scrollToBottom = () => {
     setTimeout(() => {
-      chatBottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+      chatBottomRef.current?.scrollIntoView({ behavior: "smooth" });
     }, 80);
   };
 
@@ -85,13 +86,13 @@ export default function AskDreamyPage() {
     const query = (textToSend || inputText).trim();
     if (!query || isThinking) return;
 
-    setInputText('');
+    setInputText("");
     const userMsgId = `user-${Date.now()}`;
     setMessages((prev) => [
       ...prev,
       {
         id: userMsgId,
-        sender: 'user',
+        sender: "user",
         text: query,
       },
     ]);
@@ -102,29 +103,29 @@ export default function AskDreamyPage() {
     }
 
     setIsThinking(true);
-    setMascotMood('thinking');
+    setMascotMood("thinking");
     setThinkingLabel(dreamyThinkingLabel(intent.type, locale));
 
     setTimeout(() => {
       setIsThinking(false);
-      setMascotMood('happy');
-      setTimeout(() => setMascotMood('idle'), 2000);
+      setMascotMood("happy");
+      setTimeout(() => setMascotMood("idle"), 2000);
 
       const botMsgId = `dreamy-${Date.now()}`;
       const reply = buildDreamyReply(intent, locale, nickname);
-      setMessages((prev) => [...prev, { id: botMsgId, sender: 'dreamy', ...reply }]);
+      setMessages((prev) => [...prev, { id: botMsgId, sender: "dreamy", ...reply }]);
     }, 600);
   };
 
   const handleResetChat = () => {
     setMessages([
       {
-        id: 'msg-0',
-        sender: 'dreamy',
+        id: "msg-0",
+        sender: "dreamy",
       },
     ]);
-    setMascotMood('happy');
-    setTimeout(() => setMascotMood('idle'), 1800);
+    setMascotMood("happy");
+    setTimeout(() => setMascotMood("idle"), 1800);
   };
 
   const askAbout = (kind: DreamyPromptKind, careerId: string) => {
@@ -133,8 +134,8 @@ export default function AskDreamyPage() {
   };
 
   const askAboutCurrent = (kind: DreamyPromptKind) => askAbout(kind, currentCareer);
-  const showRoute = (careerId: string) => askAbout('route', careerId);
-  const compareSalary = (careerId: string) => askAbout('salary', careerId);
+  const showRoute = (careerId: string) => askAbout("route", careerId);
+  const compareSalary = (careerId: string) => askAbout("salary", careerId);
 
   return (
     <div className="relative min-h-[92vh] bg-surface overflow-x-hidden flex flex-col justify-between rounded-3xl select-none animate-fade-in border border-hairline">
@@ -146,8 +147,8 @@ export default function AskDreamyPage() {
         <DreamyMascot
           mood={mascotMood}
           onTap={() => {
-            setMascotMood('happy');
-            setTimeout(() => setMascotMood('idle'), 1800);
+            setMascotMood("happy");
+            setTimeout(() => setMascotMood("idle"), 1800);
           }}
         />
       </div>
@@ -196,7 +197,7 @@ export default function AskDreamyPage() {
           {/* Message Thread */}
           <div className="mt-6 space-y-6 pb-8">
             {messages.map((msg) => {
-              if (msg.sender === 'user') {
+              if (msg.sender === "user") {
                 return (
                   <div key={msg.id} className="flex justify-end animate-fade-in">
                     <div className="max-w-[85%] bg-primary-container text-on-primary-fixed font-medium px-4 py-3 rounded-2xl rounded-tr-xs text-sm sm:text-base shadow-soft">
@@ -219,28 +220,28 @@ export default function AskDreamyPage() {
                     <span className="text-sm font-bold text-on-surface">Dreamy</span>
                   </div>
 
-                  {(msg.text || (msg.id === 'msg-0' && hydrated)) && (
+                  {(msg.text || (msg.id === "msg-0" && hydrated)) && (
                     <div className="text-on-surface text-sm sm:text-base leading-relaxed pl-8 whitespace-pre-line">
                       {msg.text || t.initialGreeting}
                     </div>
                   )}
 
-                  {msg.cardType === 'matches' && (
+                  {msg.cardType === "matches" && (
                     <div className="pl-0 sm:pl-8 pt-1">
                       <CareerMatchesCard onSelectRoute={showRoute} />
                     </div>
                   )}
 
-                  {msg.cardType === 'route' && (
+                  {msg.cardType === "route" && (
                     <div className="pl-0 sm:pl-8 pt-1">
                       <CourseRouteCard
                         careerKey={msg.careerKey || currentCareer}
-                        initialUni={msg.uniKey || 'um'}
+                        initialUni={msg.uniKey || "um"}
                       />
                     </div>
                   )}
 
-                  {msg.cardType === 'salary' && (
+                  {msg.cardType === "salary" && (
                     <div className="pl-0 sm:pl-8 pt-1">
                       <SalaryCard
                         careerKey={msg.careerKey || currentCareer}
@@ -258,7 +259,7 @@ export default function AskDreamyPage() {
                   progress_activity
                 </span>
                 <span>
-                  {locale === 'ms' ? 'Dreamy sedang' : 'Dreamy is'} {thinkingLabel}
+                  {locale === "ms" ? "Dreamy sedang" : "Dreamy is"} {thinkingLabel}
                 </span>
               </div>
             )}
@@ -303,9 +304,7 @@ export default function AskDreamyPage() {
             </button>
           </form>
 
-          <p className="text-center text-[10px] text-on-surface-variant mt-1.5">
-            {t.disclaimer}
-          </p>
+          <p className="text-center text-[10px] text-on-surface-variant mt-1.5">{t.disclaimer}</p>
         </div>
       </main>
     </div>

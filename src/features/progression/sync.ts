@@ -1,13 +1,13 @@
-import { getCareerById, resolveCareerId } from '@/content/careers';
-import { computeSimulatedSalary, type SkillProgress } from '@/features/progression/math';
-import { createSupabaseBrowserClient, isSupabaseConfigured } from '@/lib/supabase/client';
-import type { SkillId } from '@/types/career';
-import type { EducationLevel } from '@/features/profile/useProfileStore';
+import { getCareerById, resolveCareerId } from "@/content/careers";
+import { computeSimulatedSalary, type SkillProgress } from "@/features/progression/math";
+import { createSupabaseBrowserClient, isSupabaseConfigured } from "@/lib/supabase/client";
+import type { SkillId } from "@/types/career";
+import type { EducationLevel } from "@/features/profile/useProfileStore";
 
 const DEFAULT_SKILLS: Record<SkillId, SkillProgress> = {
-  'html-css': { xp: 0, competency: 0 },
+  "html-css": { xp: 0, competency: 0 },
   javascript: { xp: 0, competency: 0 },
-  'problem-solving': { xp: 0, competency: 0 },
+  "problem-solving": { xp: 0, competency: 0 },
   communication: { xp: 0, competency: 0 },
   accessibility: { xp: 0, competency: 0 },
 };
@@ -24,7 +24,7 @@ export async function syncProfileToSupabase(fields: {
   active_career_id?: string;
   consent_accepted_at?: string | null;
   leaderboard_opt_in?: boolean;
-  locale?: 'en' | 'ms';
+  locale?: "en" | "ms";
 }): Promise<void> {
   if (!isSupabaseConfigured()) return;
   const supabase = createSupabaseBrowserClient();
@@ -35,7 +35,7 @@ export async function syncProfileToSupabase(fields: {
   } = await supabase.auth.getUser();
   if (!user) return;
 
-  await supabase.from('profiles').update(fields).eq('id', user.id);
+  await supabase.from("profiles").update(fields).eq("id", user.id);
 }
 
 export async function syncProgressToSupabase(payload: {
@@ -57,7 +57,7 @@ export async function syncProgressToSupabase(payload: {
   } = await supabase.auth.getUser();
   if (!user) return;
 
-  await supabase.from('user_progress').upsert(
+  await supabase.from("user_progress").upsert(
     {
       id: user.id,
       total_xp: payload.totalXp,
@@ -69,7 +69,7 @@ export async function syncProgressToSupabase(payload: {
       completed_activity_ids: payload.completedActivityIds,
       updated_at: new Date().toISOString(),
     },
-    { onConflict: 'id' }
+    { onConflict: "id" }
   );
 
   const skillRows = (Object.keys(payload.skills) as SkillId[]).map((skillId) => ({
@@ -80,7 +80,7 @@ export async function syncProgressToSupabase(payload: {
   }));
 
   if (skillRows.length > 0) {
-    await supabase.from('user_skills').upsert(skillRows, { onConflict: 'id,skill_id' });
+    await supabase.from("user_skills").upsert(skillRows, { onConflict: "id,skill_id" });
   }
 }
 
@@ -91,45 +91,45 @@ export async function hydrateFromSupabase(userId: string): Promise<void> {
 
   const [{ data: profileRow }, { data: progressRow }, { data: skillRows }] = await Promise.all([
     supabase
-      .from('profiles')
+      .from("profiles")
       .select(
-        'username, avatar_char, education_level, favourite_subjects, active_career_id, leaderboard_opt_in, locale'
+        "username, avatar_char, education_level, favourite_subjects, active_career_id, leaderboard_opt_in, locale"
       )
-      .eq('id', userId)
+      .eq("id", userId)
       .maybeSingle(),
     supabase
-      .from('user_progress')
+      .from("user_progress")
       .select(
-        'total_xp, simulated_salary, current_level, streak_days, missions_completed, completed_quests, completed_activity_ids'
+        "total_xp, simulated_salary, current_level, streak_days, missions_completed, completed_quests, completed_activity_ids"
       )
-      .eq('id', userId)
+      .eq("id", userId)
       .maybeSingle(),
-    supabase.from('user_skills').select('skill_id, xp, competency').eq('id', userId),
+    supabase.from("user_skills").select("skill_id, xp, competency").eq("id", userId),
   ]);
 
   const [{ useProfileStore }, { useSettingsStore }, { useProgressionStore }] = await Promise.all([
-    import('@/features/profile/useProfileStore'),
-    import('@/features/settings/useSettingsStore'),
-    import('@/features/progression/useProgressionStore'),
+    import("@/features/profile/useProfileStore"),
+    import("@/features/settings/useSettingsStore"),
+    import("@/features/progression/useProgressionStore"),
   ]);
 
   const nextCareerId = resolveCareerId(profileRow?.active_career_id);
-  const nextNickname = profileRow?.username ?? 'Student';
-  const nextAvatar = profileRow?.avatar_char ?? (nextNickname.charAt(0).toUpperCase() || 'D');
+  const nextNickname = profileRow?.username ?? "Student";
+  const nextAvatar = profileRow?.avatar_char ?? (nextNickname.charAt(0).toUpperCase() || "D");
 
   if (profileRow) {
     useProfileStore.setState({
       nickname: nextNickname,
       avatarChar: nextAvatar,
-      educationLevel: (profileRow.education_level as EducationLevel) ?? 'Form 2',
+      educationLevel: (profileRow.education_level as EducationLevel) ?? "Form 2",
       favouriteSubjects: Array.isArray(profileRow.favourite_subjects)
         ? profileRow.favourite_subjects
-        : ['Mathematics', 'Computing & Tech'],
+        : ["Mathematics", "Computing & Tech"],
       activeCareerId: nextCareerId,
       leaderboardOptIn: Boolean(profileRow.leaderboard_opt_in),
     });
 
-    if (profileRow.locale === 'en' || profileRow.locale === 'ms') {
+    if (profileRow.locale === "en" || profileRow.locale === "ms") {
       useSettingsStore.setState({ locale: profileRow.locale });
     }
   }
@@ -144,7 +144,11 @@ export async function hydrateFromSupabase(userId: string): Promise<void> {
 
   if (progressRow) {
     const totalXp = progressRow.total_xp ?? 0;
-    const simulatedSalary = computeSimulatedSalary(getBaseSalary(nextCareerId), totalXp, nextSkills);
+    const simulatedSalary = computeSimulatedSalary(
+      getBaseSalary(nextCareerId),
+      totalXp,
+      nextSkills
+    );
     useProgressionStore.setState((prev) => ({
       totalXp,
       simulatedSalary,

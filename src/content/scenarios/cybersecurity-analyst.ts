@@ -14,7 +14,8 @@ export const CYBERSECURITY_ANALYST_SCENARIOS: ScenarioContent[] = [
       ms: {
         title: "Amaran Log Masuk Pukul 3 Pagi",
         categoryBadge: "Tindak Balas Insiden · Keselamatan Siber",
-        description: "Akaun kelab sekolah anda menunjukkan log masuk dari tempat asing pada pukul 3 pagi.",
+        description:
+          "Akaun kelab sekolah anda menunjukkan log masuk dari tempat asing pada pukul 3 pagi.",
       },
     },
     nodes: [
@@ -40,9 +41,7 @@ export const CYBERSECURITY_ANALYST_SCENARIOS: ScenarioContent[] = [
             choiceId: "cyber-case-1-bad",
             nextNodeId: "cyber-case-1-fail",
             isCorrect: false,
-            skillImpacts: [
-              { skillId: "problem-solving", xp: 10, competencyDelta: 1 },
-            ],
+            skillImpacts: [{ skillId: "problem-solving", xp: 10, competencyDelta: 1 }],
             i18n: {
               en: {
                 label: "Delete the alert and wait to see if it happens again",
@@ -50,7 +49,8 @@ export const CYBERSECURITY_ANALYST_SCENARIOS: ScenarioContent[] = [
               },
               ms: {
                 label: "Padam amaran dan tunggu sama ada ia berulang",
-                explanation: "Mengabaikan amaran memberi penceroboh lebih masa untuk menimbulkan kerosakan.",
+                explanation:
+                  "Mengabaikan amaran memberi penceroboh lebih masa untuk menimbulkan kerosakan.",
               },
             },
           },
@@ -64,12 +64,16 @@ export const CYBERSECURITY_ANALYST_SCENARIOS: ScenarioContent[] = [
             ],
             i18n: {
               en: {
-                label: "Sign out other sessions, reset the password, turn on MFA, and report what happened",
-                explanation: "Containing access quickly and reporting it protects the account and helps others learn.",
+                label:
+                  "Sign out other sessions, reset the password, turn on MFA, and report what happened",
+                explanation:
+                  "Containing access quickly and reporting it protects the account and helps others learn.",
               },
               ms: {
-                label: "Log keluar sesi lain, tetapkan semula kata laluan, aktifkan MFA, dan laporkan kejadian",
-                explanation: "Menyekat akses dengan cepat dan melaporkannya melindungi akaun serta membantu orang lain belajar.",
+                label:
+                  "Log keluar sesi lain, tetapkan semula kata laluan, aktifkan MFA, dan laporkan kejadian",
+                explanation:
+                  "Menyekat akses dengan cepat dan melaporkannya melindungi akaun serta membantu orang lain belajar.",
               },
             },
           },

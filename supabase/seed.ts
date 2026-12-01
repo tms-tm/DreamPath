@@ -1,11 +1,11 @@
-import { createClient } from '@supabase/supabase-js';
+import { createClient } from "@supabase/supabase-js";
 
 interface SeedUser {
   email: string;
   password: string;
   username: string;
   avatarChar: string;
-  educationLevel: 'Form 1' | 'Form 2' | 'Form 3';
+  educationLevel: "Form 1" | "Form 2" | "Form 3";
   favouriteSubjects: string[];
   activeCareerId: string;
   totalXp: number;
@@ -14,160 +14,160 @@ interface SeedUser {
   isDemoSeed: boolean;
 }
 
-const DEMO_PASSWORD = process.env.NEXT_PUBLIC_DEMO_PASSWORD || 'DemoStudent123!';
+const DEMO_PASSWORD = process.env.NEXT_PUBLIC_DEMO_PASSWORD || "DemoStudent123!";
 
 const SEED_USERS: SeedUser[] = [
   {
-    email: process.env.NEXT_PUBLIC_DEMO_EMAIL || 'demo.student@dreampath.example',
+    email: process.env.NEXT_PUBLIC_DEMO_EMAIL || "demo.student@dreampath.example",
     password: DEMO_PASSWORD,
-    username: 'Demo Student',
-    avatarChar: 'D',
-    educationLevel: 'Form 2',
-    favouriteSubjects: ['Mathematics', 'Computing & Tech'],
-    activeCareerId: 'software-cloud-engineer',
+    username: "Demo Student",
+    avatarChar: "D",
+    educationLevel: "Form 2",
+    favouriteSubjects: ["Mathematics", "Computing & Tech"],
+    activeCareerId: "software-cloud-engineer",
     totalXp: 0,
     simulatedSalary: 1260,
     leaderboardOptIn: false,
     isDemoSeed: false,
   },
   {
-    email: 'tester.form1@dreampath.example',
+    email: "tester.form1@dreampath.example",
     password: DEMO_PASSWORD,
-    username: 'Student A (F1)',
-    avatarChar: 'A',
-    educationLevel: 'Form 1',
-    favouriteSubjects: ['Science', 'Languages'],
-    activeCareerId: 'healthcare-nursing',
+    username: "Student A (F1)",
+    avatarChar: "A",
+    educationLevel: "Form 1",
+    favouriteSubjects: ["Science", "Languages"],
+    activeCareerId: "healthcare-nursing",
     totalXp: 0,
     simulatedSalary: 840,
     leaderboardOptIn: false,
     isDemoSeed: false,
   },
   {
-    email: 'tester.form2@dreampath.example',
+    email: "tester.form2@dreampath.example",
     password: DEMO_PASSWORD,
-    username: 'Student B (F2)',
-    avatarChar: 'B',
-    educationLevel: 'Form 2',
-    favouriteSubjects: ['Mathematics', 'Computing & Tech'],
-    activeCareerId: 'software-cloud-engineer',
+    username: "Student B (F2)",
+    avatarChar: "B",
+    educationLevel: "Form 2",
+    favouriteSubjects: ["Mathematics", "Computing & Tech"],
+    activeCareerId: "software-cloud-engineer",
     totalXp: 0,
     simulatedSalary: 1260,
     leaderboardOptIn: false,
     isDemoSeed: false,
   },
   {
-    email: 'tester.form3@dreampath.example',
+    email: "tester.form3@dreampath.example",
     password: DEMO_PASSWORD,
-    username: 'Student C (F3)',
-    avatarChar: 'C',
-    educationLevel: 'Form 3',
-    favouriteSubjects: ['Art & Design', 'Business & Economics'],
-    activeCareerId: 'data-analytics-bi',
+    username: "Student C (F3)",
+    avatarChar: "C",
+    educationLevel: "Form 3",
+    favouriteSubjects: ["Art & Design", "Business & Economics"],
+    activeCareerId: "data-analytics-bi",
     totalXp: 0,
     simulatedSalary: 1050,
     leaderboardOptIn: false,
     isDemoSeed: false,
   },
   {
-    email: 'seed.pixel_aiman@dreampath.example',
+    email: "seed.pixel_aiman@dreampath.example",
     password: DEMO_PASSWORD,
-    username: '@pixel_aiman',
-    avatarChar: 'A',
-    educationLevel: 'Form 3',
-    favouriteSubjects: ['Mathematics', 'Computing & Tech'],
-    activeCareerId: 'software-cloud-engineer',
+    username: "@pixel_aiman",
+    avatarChar: "A",
+    educationLevel: "Form 3",
+    favouriteSubjects: ["Mathematics", "Computing & Tech"],
+    activeCareerId: "software-cloud-engineer",
     totalXp: 1420,
     simulatedSalary: 2680,
     leaderboardOptIn: true,
     isDemoSeed: true,
   },
   {
-    email: 'seed.nurul_lex@dreampath.example',
+    email: "seed.nurul_lex@dreampath.example",
     password: DEMO_PASSWORD,
-    username: '@nurul_fin',
-    avatarChar: 'N',
-    educationLevel: 'Form 3',
-    favouriteSubjects: ['Languages', 'Business & Economics'],
-    activeCareerId: 'islamic-fintech-specialist',
+    username: "@nurul_fin",
+    avatarChar: "N",
+    educationLevel: "Form 3",
+    favouriteSubjects: ["Languages", "Business & Economics"],
+    activeCareerId: "islamic-fintech-specialist",
     totalXp: 1310,
     simulatedSalary: 2510,
     leaderboardOptIn: true,
     isDemoSeed: true,
   },
   {
-    email: 'seed.dr_farah@dreampath.example',
+    email: "seed.dr_farah@dreampath.example",
     password: DEMO_PASSWORD,
-    username: '@nurse_farah',
-    avatarChar: 'F',
-    educationLevel: 'Form 2',
-    favouriteSubjects: ['Science', 'Mathematics'],
-    activeCareerId: 'healthcare-nursing',
+    username: "@nurse_farah",
+    avatarChar: "F",
+    educationLevel: "Form 2",
+    favouriteSubjects: ["Science", "Mathematics"],
+    activeCareerId: "healthcare-nursing",
     totalXp: 1240,
     simulatedSalary: 2080,
     leaderboardOptIn: true,
     isDemoSeed: true,
   },
   {
-    email: 'seed.ux_mei@dreampath.example',
+    email: "seed.ux_mei@dreampath.example",
     password: DEMO_PASSWORD,
-    username: '@data_mei',
-    avatarChar: 'M',
-    educationLevel: 'Form 2',
-    favouriteSubjects: ['Art & Design', 'Computing & Tech'],
-    activeCareerId: 'data-analytics-bi',
+    username: "@data_mei",
+    avatarChar: "M",
+    educationLevel: "Form 2",
+    favouriteSubjects: ["Art & Design", "Computing & Tech"],
+    activeCareerId: "data-analytics-bi",
     totalXp: 1080,
     simulatedSalary: 2130,
     leaderboardOptIn: true,
     isDemoSeed: true,
   },
   {
-    email: 'seed.chef_danial@dreampath.example',
+    email: "seed.chef_danial@dreampath.example",
     password: DEMO_PASSWORD,
-    username: '@chain_danial',
-    avatarChar: 'D',
-    educationLevel: 'Form 1',
-    favouriteSubjects: ['Art & Design', 'Business & Economics'],
-    activeCareerId: 'supply-chain-logistics',
+    username: "@chain_danial",
+    avatarChar: "D",
+    educationLevel: "Form 1",
+    favouriteSubjects: ["Art & Design", "Business & Economics"],
+    activeCareerId: "supply-chain-logistics",
     totalXp: 960,
     simulatedSalary: 1950,
     leaderboardOptIn: true,
     isDemoSeed: true,
   },
   {
-    email: 'seed.coder_syafiq@dreampath.example',
+    email: "seed.coder_syafiq@dreampath.example",
     password: DEMO_PASSWORD,
-    username: '@cyber_syafiq',
-    avatarChar: 'S',
-    educationLevel: 'Form 2',
-    favouriteSubjects: ['Computing & Tech', 'Mathematics'],
-    activeCareerId: 'cybersecurity-analyst',
+    username: "@cyber_syafiq",
+    avatarChar: "S",
+    educationLevel: "Form 2",
+    favouriteSubjects: ["Computing & Tech", "Mathematics"],
+    activeCareerId: "cybersecurity-analyst",
     totalXp: 840,
     simulatedSalary: 1980,
     leaderboardOptIn: true,
     isDemoSeed: true,
   },
   {
-    email: 'seed.lex_kavita@dreampath.example',
+    email: "seed.lex_kavita@dreampath.example",
     password: DEMO_PASSWORD,
-    username: '@ai_kavita',
-    avatarChar: 'K',
-    educationLevel: 'Form 3',
-    favouriteSubjects: ['Languages', 'Science'],
-    activeCareerId: 'ai-data-scientist',
+    username: "@ai_kavita",
+    avatarChar: "K",
+    educationLevel: "Form 3",
+    favouriteSubjects: ["Languages", "Science"],
+    activeCareerId: "ai-data-scientist",
     totalXp: 760,
     simulatedSalary: 2200,
     leaderboardOptIn: true,
     isDemoSeed: true,
   },
   {
-    email: 'seed.med_hariz@dreampath.example',
+    email: "seed.med_hariz@dreampath.example",
     password: DEMO_PASSWORD,
-    username: '@chip_hariz',
-    avatarChar: 'H',
-    educationLevel: 'Form 1',
-    favouriteSubjects: ['Science', 'Languages'],
-    activeCareerId: 'semiconductor-engineer',
+    username: "@chip_hariz",
+    avatarChar: "H",
+    educationLevel: "Form 1",
+    favouriteSubjects: ["Science", "Languages"],
+    activeCareerId: "semiconductor-engineer",
     totalXp: 680,
     simulatedSalary: 2030,
     leaderboardOptIn: true,
@@ -176,11 +176,11 @@ const SEED_USERS: SeedUser[] = [
 ];
 
 const SKILL_IDS = [
-  'html-css',
-  'javascript',
-  'problem-solving',
-  'communication',
-  'accessibility',
+  "html-css",
+  "javascript",
+  "problem-solving",
+  "communication",
+  "accessibility",
 ] as const;
 
 async function main() {
@@ -189,7 +189,7 @@ async function main() {
 
   if (!url || !serviceRoleKey) {
     console.error(
-      'Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY. Set them in .env.local before running npm run seed.'
+      "Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY. Set them in .env.local before running npm run seed."
     );
     process.exit(1);
   }
@@ -227,7 +227,7 @@ async function main() {
       userId = created.user.id;
     }
 
-    const { error: profileError } = await admin.from('profiles').upsert(
+    const { error: profileError } = await admin.from("profiles").upsert(
       {
         id: userId,
         username: seed.username,
@@ -237,15 +237,15 @@ async function main() {
         active_career_id: seed.activeCareerId,
         consent_accepted_at: new Date().toISOString(),
         leaderboard_opt_in: seed.leaderboardOptIn,
-        locale: 'en',
+        locale: "en",
         is_demo_seed: seed.isDemoSeed,
       },
-      { onConflict: 'id' }
+      { onConflict: "id" }
     );
     if (profileError) throw profileError;
 
     const currentLevel = Math.max(1, Math.floor(seed.totalXp / 300) + 1);
-    const { error: progressError } = await admin.from('user_progress').upsert(
+    const { error: progressError } = await admin.from("user_progress").upsert(
       {
         id: userId,
         total_xp: seed.totalXp,
@@ -257,7 +257,7 @@ async function main() {
         completed_activity_ids: [],
         updated_at: new Date().toISOString(),
       },
-      { onConflict: 'id' }
+      { onConflict: "id" }
     );
     if (progressError) throw progressError;
 
@@ -268,8 +268,8 @@ async function main() {
       competency: 0,
     }));
     const { error: skillsError } = await admin
-      .from('user_skills')
-      .upsert(skillRows, { onConflict: 'id,skill_id' });
+      .from("user_skills")
+      .upsert(skillRows, { onConflict: "id,skill_id" });
     if (skillsError) throw skillsError;
   }
 
@@ -277,6 +277,6 @@ async function main() {
 }
 
 main().catch((err) => {
-  console.error('Seed failed:', err);
+  console.error("Seed failed:", err);
   process.exit(1);
 });

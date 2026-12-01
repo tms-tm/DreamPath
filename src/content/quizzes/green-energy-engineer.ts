@@ -214,7 +214,8 @@ export const GREEN_ENERGY_ENGINEER_QUIZZES: QuizContent[] = [
             ],
           },
           ms: {
-            question: "Sebuah syarikat mahu melaporkan pelepasan karbon. Apakah yang paling penting?",
+            question:
+              "Sebuah syarikat mahu melaporkan pelepasan karbon. Apakah yang paling penting?",
             options: [
               {
                 label: "A",

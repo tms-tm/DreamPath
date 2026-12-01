@@ -11,7 +11,8 @@ export const SUPPLY_CHAIN_LOGISTICS_QUIZZES: QuizContent[] = [
       },
       ms: {
         title: "Asas Rantaian Bekalan",
-        description: "Uji inventori, masa menunggu, pengurusan kelewatan, sistem ERP, dan pusingan stok.",
+        description:
+          "Uji inventori, masa menunggu, pengurusan kelewatan, sistem ERP, dan pusingan stok.",
       },
     },
     questions: [
@@ -66,7 +67,8 @@ export const SUPPLY_CHAIN_LOGISTICS_QUIZZES: QuizContent[] = [
         correctLabel: "D",
         i18n: {
           en: {
-            question: "A shop sells 20 bottles a day and restocking takes 3 days. How many bottles are needed to last the wait?",
+            question:
+              "A shop sells 20 bottles a day and restocking takes 3 days. How many bottles are needed to last the wait?",
             options: [
               { label: "A", text: "3", explanation: "This is the number of days." },
               { label: "B", text: "20", explanation: "This covers one day only." },
@@ -75,7 +77,8 @@ export const SUPPLY_CHAIN_LOGISTICS_QUIZZES: QuizContent[] = [
             ],
           },
           ms: {
-            question: "Kedai menjual 20 botol sehari dan penambahan stok mengambil 3 hari. Berapa botol diperlukan sepanjang menunggu?",
+            question:
+              "Kedai menjual 20 botol sehari dan penambahan stok mengambil 3 hari. Berapa botol diperlukan sepanjang menunggu?",
             options: [
               { label: "A", text: "3", explanation: "Ini bilangan hari." },
               { label: "B", text: "20", explanation: "Ini cukup untuk sehari sahaja." },

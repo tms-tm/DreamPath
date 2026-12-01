@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { createSupabaseBrowserClient, isSupabaseConfigured } from '@/lib/supabase/client';
-import { hydrateFromSupabase } from '@/features/progression/sync';
+import { useEffect, useState } from "react";
+import { createSupabaseBrowserClient, isSupabaseConfigured } from "@/lib/supabase/client";
+import { hydrateFromSupabase } from "@/features/progression/sync";
 
 export interface SessionState {
   userId: string | null;

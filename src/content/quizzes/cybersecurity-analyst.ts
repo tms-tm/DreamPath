@@ -7,11 +7,13 @@ export const CYBERSECURITY_ANALYST_QUIZZES: QuizContent[] = [
     i18n: {
       en: {
         title: "Staying Safe Online",
-        description: "Test passphrases, phishing, login protection, updates, and ethical reporting.",
+        description:
+          "Test passphrases, phishing, login protection, updates, and ethical reporting.",
       },
       ms: {
         title: "Kekal Selamat Dalam Talian",
-        description: "Uji frasa laluan, pancingan data, perlindungan log masuk, kemas kini, dan pelaporan beretika.",
+        description:
+          "Uji frasa laluan, pancingan data, perlindungan log masuk, kemas kini, dan pelaporan beretika.",
       },
     },
     questions: [
@@ -74,7 +76,8 @@ export const CYBERSECURITY_ANALYST_QUIZZES: QuizContent[] = [
         correctLabel: "C",
         i18n: {
           en: {
-            question: "A message says your account closes in 5 minutes unless you send your password. What should you do?",
+            question:
+              "A message says your account closes in 5 minutes unless you send your password. What should you do?",
             options: [
               {
                 label: "A",
@@ -95,7 +98,8 @@ export const CYBERSECURITY_ANALYST_QUIZZES: QuizContent[] = [
             ],
           },
           ms: {
-            question: "Satu mesej mengatakan akaun anda ditutup dalam 5 minit jika kata laluan tidak dihantar. Apakah tindakan anda?",
+            question:
+              "Satu mesej mengatakan akaun anda ditutup dalam 5 minit jika kata laluan tidak dihantar. Apakah tindakan anda?",
             options: [
               {
                 label: "A",
@@ -110,7 +114,8 @@ export const CYBERSECURITY_ANALYST_QUIZZES: QuizContent[] = [
               {
                 label: "C",
                 text: "Jangan balas; semak melalui aplikasi atau laman rasmi dan laporkan",
-                explanation: "Semakan rasmi mengelakkan penipuan dan memberi amaran kepada orang lain.",
+                explanation:
+                  "Semakan rasmi mengelakkan penipuan dan memberi amaran kepada orang lain.",
               },
               {
                 label: "D",

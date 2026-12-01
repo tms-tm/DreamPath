@@ -1,23 +1,23 @@
-'use client';
+"use client";
 
-import React from 'react';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { Bell, ChevronDown, Volume2, VolumeX } from 'lucide-react';
-import { Button } from '@/components/ui';
-import { useProgressionStore } from '@/features/progression/useProgressionStore';
-import { useProfileStore } from '@/features/profile/useProfileStore';
-import { useSettingsStore } from '@/features/settings/useSettingsStore';
-import { CAREERS, getCareerById, resolveCareerId } from '@/content/careers';
-import { useHydrated } from '@/lib/useHydrated';
-import { speakText, stopSpeaking } from '@/utils/sound';
+import React from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Bell, ChevronDown, Volume2, VolumeX } from "lucide-react";
+import { Button } from "@/components/ui";
+import { useProgressionStore } from "@/features/progression/useProgressionStore";
+import { useProfileStore } from "@/features/profile/useProfileStore";
+import { useSettingsStore } from "@/features/settings/useSettingsStore";
+import { CAREERS, getCareerById, resolveCareerId } from "@/content/careers";
+import { useHydrated } from "@/lib/useHydrated";
+import { speakText, stopSpeaking } from "@/utils/sound";
 
 export function Header() {
   const pathname = usePathname();
   const { setActiveCareer: setProgressionCareer } = useProgressionStore();
   const { nickname, avatarChar, activeCareerId, setActiveCareer } = useProfileStore();
   const { locale: savedLocale, readAloudEnabled, setSettings } = useSettingsStore();
-  const locale = useHydrated() ? savedLocale : 'en';
+  const locale = useHydrated() ? savedLocale : "en";
   const activeCareer = getCareerById(resolveCareerId(activeCareerId))!;
 
   const handleAudioToggle = () => {
@@ -35,7 +35,7 @@ export function Header() {
     setProgressionCareer(careerId);
   };
 
-  const isProfile = pathname === '/profile';
+  const isProfile = pathname === "/profile";
 
   return (
     <header className="h-16 px-6 sm:px-8 flex items-center justify-between bg-surface/90 backdrop-blur-md sticky top-0 z-40 select-none border-b border-hairline/60">
@@ -72,11 +72,11 @@ export function Header() {
 
       <div className="flex items-center gap-2.5 shrink-0">
         <Button
-          variant={readAloudEnabled ? 'primary' : 'secondary'}
+          variant={readAloudEnabled ? "primary" : "secondary"}
           size="sm"
           onClick={handleAudioToggle}
-          title={readAloudEnabled ? 'Voice Assist On' : 'Voice Assist Off'}
-          aria-label={readAloudEnabled ? 'Disable voice assist' : 'Enable voice assist'}
+          title={readAloudEnabled ? "Voice Assist On" : "Voice Assist Off"}
+          aria-label={readAloudEnabled ? "Disable voice assist" : "Enable voice assist"}
           className="w-9 h-9 p-0 rounded-full"
         >
           {readAloudEnabled ? (
@@ -100,7 +100,7 @@ export function Header() {
           aria-label="Open profile"
           className="w-9 h-9 rounded-full bg-primary-fixed flex items-center justify-center shrink-0 ml-1 text-on-primary-fixed font-bold text-sm shadow-soft hover:opacity-90 transition-opacity"
         >
-          {avatarChar || 'D'}
+          {avatarChar || "D"}
         </Link>
       </div>
     </header>

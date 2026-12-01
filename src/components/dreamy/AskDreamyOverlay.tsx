@@ -1,32 +1,32 @@
-'use client';
+"use client";
 
-import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { DreamyMascot } from '@/components/dreamy/DreamyMascot';
-import { PromptChips } from '@/components/dreamy/PromptChips';
-import { CareerMatchesCard } from '@/components/dreamy/cards/CareerMatchesCard';
-import { CourseRouteCard } from '@/components/dreamy/cards/CourseRouteCard';
-import { SalaryCard } from '@/components/dreamy/cards/SalaryCard';
-import { DEFAULT_CAREER_ID } from '@/content/careers';
-import { detectIntent } from '@/features/dreamy/intentMatcher';
+import React, { useState, useRef, useEffect, useCallback } from "react";
+import { DreamyMascot } from "@/components/dreamy/DreamyMascot";
+import { PromptChips } from "@/components/dreamy/PromptChips";
+import { CareerMatchesCard } from "@/components/dreamy/cards/CareerMatchesCard";
+import { CourseRouteCard } from "@/components/dreamy/cards/CourseRouteCard";
+import { SalaryCard } from "@/components/dreamy/cards/SalaryCard";
+import { DEFAULT_CAREER_ID } from "@/content/careers";
+import { detectIntent } from "@/features/dreamy/intentMatcher";
 import {
   buildDreamyPrompt,
   buildDreamyReply,
   dreamyThinkingLabel,
   type DreamyPromptKind,
-} from '@/features/dreamy/replies';
-import { useProfileStore } from '@/features/profile/useProfileStore';
-import { useSettingsStore } from '@/features/settings/useSettingsStore';
+} from "@/features/dreamy/replies";
+import { useProfileStore } from "@/features/profile/useProfileStore";
+import { useSettingsStore } from "@/features/settings/useSettingsStore";
 
 interface ChatMessage {
   id: string;
-  sender: 'user' | 'dreamy';
+  sender: "user" | "dreamy";
   text?: string;
-  cardType?: 'matches' | 'route' | 'salary';
+  cardType?: "matches" | "route" | "salary";
   careerKey?: string;
   uniKey?: string;
 }
 
-const STORAGE_KEY = 'dreampath_dreamy_pos';
+const STORAGE_KEY = "dreampath_dreamy_pos";
 
 export function AskDreamyOverlay() {
   const { nickname, activeCareerId } = useProfileStore();
@@ -35,16 +35,16 @@ export function AskDreamyOverlay() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
-      id: 'msg-0',
-      sender: 'dreamy',
+      id: "msg-0",
+      sender: "dreamy",
     },
   ]);
-  const [inputText, setInputText] = useState('');
+  const [inputText, setInputText] = useState("");
   const [isThinking, setIsThinking] = useState(false);
-  const [thinkingLabel, setThinkingLabel] = useState('thinking...');
+  const [thinkingLabel, setThinkingLabel] = useState("thinking...");
   const [mascotMood, setMascotMood] = useState<
-    'idle' | 'listening' | 'happy' | 'thinking' | 'surprised'
-  >('idle');
+    "idle" | "listening" | "happy" | "thinking" | "surprised"
+  >("idle");
   const [currentCareer, setCurrentCareer] = useState<string>(activeCareerId || DEFAULT_CAREER_ID);
 
   // Interactive Mascot State
@@ -57,7 +57,7 @@ export function AskDreamyOverlay() {
   const [entranceCount, setEntranceCount] = useState(1);
 
   // Ambient speech bubble state
-  const [bubbleText, setBubbleText] = useState('');
+  const [bubbleText, setBubbleText] = useState("");
   const [showAmbientBubble, setShowAmbientBubble] = useState(false);
   const bubbleTimerRef = useRef<NodeJS.Timeout | null>(null);
   const ambientIntervalRef = useRef<NodeJS.Timeout | null>(null);
@@ -86,31 +86,32 @@ export function AskDreamyOverlay() {
       initialGreeting: `Hi ${nickname}! I'm Dreamy. I can match careers to your skills, show you the routes from SPM to university, and tell you what a job pays when you start. What would you like to explore?`,
       ambientTips: [
         `Hi ${nickname}! I'm Dreamy.`,
-        'Want your top 3 matches?',
-        'Ask me what a job pays.',
-        'I can map your route from SPM.',
-        'You can drag me anywhere.',
+        "Want your top 3 matches?",
+        "Ask me what a job pays.",
+        "I can map your route from SPM.",
+        "You can drag me anywhere.",
       ],
-      placeholder: 'Ask Dreamy a question...',
-      status: 'Career counsellor • online',
-      disclaimer: 'Dreamy can make mistakes. Double-check with your teacher or counsellor.',
-      newChat: 'New Chat',
-      close: 'Close Dreamy',
+      placeholder: "Ask Dreamy a question...",
+      status: "Career counsellor • online",
+      disclaimer: "Dreamy can make mistakes. Double-check with your teacher or counsellor.",
+      newChat: "New Chat",
+      close: "Close Dreamy",
     },
     ms: {
       initialGreeting: `Hai ${nickname}! Saya Dreamy. Saya boleh padankan kerjaya dengan kemahiran anda, tunjukkan laluan dari SPM ke universiti, dan beritahu anggaran gaji permulaan. Apa yang anda ingin terokai?`,
       ambientTips: [
         `Hai ${nickname}! Saya Dreamy.`,
-        'Ingin tahu 3 padanan anda?',
-        'Tanya anggaran gaji kerjaya.',
-        'Saya boleh petakan laluan SPM.',
-        'Anda boleh seret saya ke mana-mana.',
+        "Ingin tahu 3 padanan anda?",
+        "Tanya anggaran gaji kerjaya.",
+        "Saya boleh petakan laluan SPM.",
+        "Anda boleh seret saya ke mana-mana.",
       ],
-      placeholder: 'Tanya Dreamy sebarang soalan...',
-      status: 'Kaunselor kerjaya • dalam talian',
-      disclaimer: 'Dreamy boleh melakukan kesilapan. Sahkan maklumat dengan guru atau kaunselor anda.',
-      newChat: 'Perbualan Baharu',
-      close: 'Tutup Dreamy',
+      placeholder: "Tanya Dreamy sebarang soalan...",
+      status: "Kaunselor kerjaya • dalam talian",
+      disclaimer:
+        "Dreamy boleh melakukan kesilapan. Sahkan maklumat dengan guru atau kaunselor anda.",
+      newChat: "Perbualan Baharu",
+      close: "Tutup Dreamy",
     },
   }[locale];
 
@@ -120,10 +121,10 @@ export function AskDreamyOverlay() {
     setBubbleText(text);
     setShowAmbientBubble(true);
     setIsWaving(true);
-    setMascotMood('happy');
+    setMascotMood("happy");
     setTimeout(() => {
       setIsWaving(false);
-      setMascotMood('idle');
+      setMascotMood("idle");
     }, 1600);
 
     bubbleTimerRef.current = setTimeout(() => {
@@ -165,13 +166,11 @@ export function AskDreamyOverlay() {
   }, [isOpen, say, hush, t.ambientTips]);
 
   const place = useCallback((x: number, y: number) => {
-    if (typeof window === 'undefined') return;
+    if (typeof window === "undefined") return;
     const w = wrapperRef.current?.offsetWidth || 140;
     const h = wrapperRef.current?.offsetHeight || 180;
     const isPhone = window.innerWidth < 768;
-    const m = isPhone
-      ? { l: 12, r: 16, t: 48, b: 84 }
-      : { l: 24, r: 36, t: 36, b: 24 };
+    const m = isPhone ? { l: 12, r: 16, t: 48, b: 84 } : { l: 24, r: 36, t: 36, b: 24 };
 
     const clampedX = Math.max(m.l, Math.min(window.innerWidth - w - m.r, x));
     const clampedY = Math.max(m.t, Math.min(window.innerHeight - h - m.b, y));
@@ -183,7 +182,7 @@ export function AskDreamyOverlay() {
   }, []);
 
   const savePosition = useCallback(() => {
-    if (typeof window === 'undefined') return;
+    if (typeof window === "undefined") return;
     try {
       localStorage.setItem(
         STORAGE_KEY,
@@ -203,7 +202,7 @@ export function AskDreamyOverlay() {
     let initialY = window.innerHeight - 200 - (isPhone ? 80 : 28);
 
     try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '');
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "");
       if (saved && isFinite(saved.rx) && isFinite(saved.by)) {
         initialX = window.innerWidth - saved.rx;
         initialY = window.innerHeight - saved.by;
@@ -218,10 +217,10 @@ export function AskDreamyOverlay() {
     const handleResize = () => {
       place(posRef.current.x, posRef.current.y);
     };
-    window.addEventListener('resize', handleResize);
+    window.addEventListener("resize", handleResize);
     return () => {
       cancelAnimationFrame(readyFrame);
-      window.removeEventListener('resize', handleResize);
+      window.removeEventListener("resize", handleResize);
     };
   }, [place]);
 
@@ -267,7 +266,7 @@ export function AskDreamyOverlay() {
       drag.hasDragged = true;
       setIsDragging(true);
       hush();
-      setMascotMood('surprised');
+      setMascotMood("surprised");
     }
 
     tiltTargetRef.current = Math.max(-22, Math.min(22, (e.clientX - drag.lastX) * 1.6));
@@ -292,14 +291,14 @@ export function AskDreamyOverlay() {
       savePosition();
       setIsHopping(true);
       setTimeout(() => setIsHopping(false), 520);
-      setMascotMood('idle');
+      setMascotMood("idle");
     } else {
       hush();
       setIsPopping(true);
       setTimeout(() => setIsPopping(false), 300);
-      setMascotMood('happy');
+      setMascotMood("happy");
       setIsOpen(true);
-      setTimeout(() => setMascotMood('idle'), 2000);
+      setTimeout(() => setMascotMood("idle"), 2000);
     }
   };
 
@@ -311,7 +310,7 @@ export function AskDreamyOverlay() {
   useEffect(() => {
     if (isOpen) {
       setTimeout(() => {
-        chatBottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+        chatBottomRef.current?.scrollIntoView({ behavior: "smooth" });
       }, 80);
       setTimeout(() => inputRef.current?.focus(), 150);
     }
@@ -321,13 +320,13 @@ export function AskDreamyOverlay() {
     const query = (textToSend || inputText).trim();
     if (!query || isThinking) return;
 
-    setInputText('');
+    setInputText("");
     const userMsgId = `user-${Date.now()}`;
     setMessages((prev) => [
       ...prev,
       {
         id: userMsgId,
-        sender: 'user',
+        sender: "user",
         text: query,
       },
     ]);
@@ -338,30 +337,30 @@ export function AskDreamyOverlay() {
     }
 
     setIsThinking(true);
-    setMascotMood('thinking');
+    setMascotMood("thinking");
     setThinkingLabel(dreamyThinkingLabel(intent.type, locale));
 
     setTimeout(() => {
       setIsThinking(false);
-      setMascotMood('happy');
-      setTimeout(() => setMascotMood('idle'), 2000);
+      setMascotMood("happy");
+      setTimeout(() => setMascotMood("idle"), 2000);
 
       const botMsgId = `dreamy-${Date.now()}`;
       const reply = buildDreamyReply(intent, locale, nickname);
-      setMessages((prev) => [...prev, { id: botMsgId, sender: 'dreamy', ...reply }]);
+      setMessages((prev) => [...prev, { id: botMsgId, sender: "dreamy", ...reply }]);
     }, 600);
   };
 
   const handleResetChat = () => {
     setMessages([
       {
-        id: 'msg-0',
-        sender: 'dreamy',
+        id: "msg-0",
+        sender: "dreamy",
         text: t.initialGreeting,
       },
     ]);
-    setMascotMood('happy');
-    setTimeout(() => setMascotMood('idle'), 1800);
+    setMascotMood("happy");
+    setTimeout(() => setMascotMood("idle"), 1800);
   };
 
   const askAbout = (kind: DreamyPromptKind, careerId: string) => {
@@ -370,8 +369,8 @@ export function AskDreamyOverlay() {
   };
 
   const askAboutCurrent = (kind: DreamyPromptKind) => askAbout(kind, currentCareer);
-  const showRoute = (careerId: string) => askAbout('route', careerId);
-  const compareSalary = (careerId: string) => askAbout('salary', careerId);
+  const showRoute = (careerId: string) => askAbout("route", careerId);
+  const compareSalary = (careerId: string) => askAbout("salary", careerId);
 
   return (
     <>
@@ -385,7 +384,7 @@ export function AskDreamyOverlay() {
           onPointerCancel={handlePointerUp}
           className="fixed top-0 left-0 z-50 pointer-events-auto cursor-grab active:cursor-grabbing select-none touch-none will-change-transform flex flex-col items-center"
           style={{
-            visibility: isReady ? 'visible' : 'hidden',
+            visibility: isReady ? "visible" : "hidden",
           }}
           title="Drag Dreamy or click to chat!"
         >
@@ -405,8 +404,8 @@ export function AskDreamyOverlay() {
 
           <div
             className={`transition-transform duration-75 ${
-              isHopping ? 'animate-dreamy-hop' : ''
-            } ${isPopping ? 'animate-dreamy-pop' : ''}`}
+              isHopping ? "animate-dreamy-hop" : ""
+            } ${isPopping ? "animate-dreamy-pop" : ""}`}
           >
             <DreamyMascot
               size="sm"
@@ -469,7 +468,7 @@ export function AskDreamyOverlay() {
           {/* Chat Messages Body */}
           <div className="flex-1 overflow-y-auto p-4 space-y-4">
             {messages.map((msg) => {
-              if (msg.sender === 'user') {
+              if (msg.sender === "user") {
                 return (
                   <div key={msg.id} className="flex justify-end animate-fade-in">
                     <div className="max-w-[85%] bg-primary-container text-on-primary-fixed font-medium px-4 py-2.5 rounded-2xl rounded-tr-xs text-sm shadow-soft">
@@ -493,29 +492,29 @@ export function AskDreamyOverlay() {
                     <span className="text-xs font-bold text-on-surface">Dreamy</span>
                   </div>
 
-                  {(msg.text || (msg.id === 'msg-0' ? t.initialGreeting : '')) && (
+                  {(msg.text || (msg.id === "msg-0" ? t.initialGreeting : "")) && (
                     <div className="text-on-surface text-sm leading-relaxed pl-6 whitespace-pre-line">
                       {msg.text || t.initialGreeting}
                     </div>
                   )}
 
                   {/* Cards */}
-                  {msg.cardType === 'matches' && (
+                  {msg.cardType === "matches" && (
                     <div className="pt-1">
                       <CareerMatchesCard onSelectRoute={showRoute} />
                     </div>
                   )}
 
-                  {msg.cardType === 'route' && (
+                  {msg.cardType === "route" && (
                     <div className="pt-1">
                       <CourseRouteCard
                         careerKey={msg.careerKey || currentCareer}
-                        initialUni={msg.uniKey || 'um'}
+                        initialUni={msg.uniKey || "um"}
                       />
                     </div>
                   )}
 
-                  {msg.cardType === 'salary' && (
+                  {msg.cardType === "salary" && (
                     <div className="pt-1">
                       <SalaryCard
                         careerKey={msg.careerKey || currentCareer}
@@ -534,7 +533,7 @@ export function AskDreamyOverlay() {
                   progress_activity
                 </span>
                 <span>
-                  {locale === 'ms' ? 'Dreamy sedang' : 'Dreamy is'} {thinkingLabel}
+                  {locale === "ms" ? "Dreamy sedang" : "Dreamy is"} {thinkingLabel}
                 </span>
               </div>
             )}
@@ -580,9 +579,7 @@ export function AskDreamyOverlay() {
               </button>
             </form>
 
-            <p className="text-center text-[10px] text-on-surface-variant mt-1.5">
-              {t.disclaimer}
-            </p>
+            <p className="text-center text-[10px] text-on-surface-variant mt-1.5">{t.disclaimer}</p>
           </div>
         </div>
       )}

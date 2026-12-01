@@ -77,11 +77,7 @@ describe("Ask Dreamy intent matching", () => {
   it.each<[string, string, string]>([
     ["Which Matrikulasi programme for nursing?", "route", "healthcare-nursing"],
     ["Is there financial aid for nursing students?", "help", "healthcare-nursing"],
-    [
-      "What SPM subjects do I need for a future in nursing?",
-      "route",
-      "healthcare-nursing",
-    ],
+    ["What SPM subjects do I need for a future in nursing?", "route", "healthcare-nursing"],
     ["Which course suits a nurse?", "route", "healthcare-nursing"],
     ["What career path after SPM for cybersecurity?", "route", "cybersecurity-analyst"],
     ["Gaji jurutera awam", "salary", "construction-project-manager"],
@@ -115,34 +111,40 @@ describe("Ask Dreamy intent matching", () => {
 });
 
 describe("Ask Dreamy replies", () => {
-  const reply = (type: "salary" | "route" | "demand" | "skills", careerId: string, locale: "en" | "ms") =>
-    buildDreamyReply({ type, careerId }, locale, "Aiman");
+  const reply = (
+    type: "salary" | "route" | "demand" | "skills",
+    careerId: string,
+    locale: "en" | "ms"
+  ) => buildDreamyReply({ type, careerId }, locale, "Aiman");
 
-  it.each(CAREERS.map((c) => [c.id, c] as const))("answers all four questions for %s", (id, career) => {
-    for (const locale of LOCALES) {
-      const text = career.i18n[locale];
+  it.each(CAREERS.map((c) => [c.id, c] as const))(
+    "answers all four questions for %s",
+    (id, career) => {
+      for (const locale of LOCALES) {
+        const text = career.i18n[locale];
 
-      const salary = reply("salary", id, locale);
-      expect(salary.text).toContain(text.salaryRange);
-      expect(salary.text).toContain("Estimated (MY)");
-      expect(salary.text).toContain(text.salarySource);
-      expect(salary.cardType).toBe("salary");
+        const salary = reply("salary", id, locale);
+        expect(salary.text).toContain(text.salaryRange);
+        expect(salary.text).toContain("Estimated (MY)");
+        expect(salary.text).toContain(text.salarySource);
+        expect(salary.cardType).toBe("salary");
 
-      const demand = reply("demand", id, locale);
-      expect(demand.text).toContain(text.marketDemand);
-      expect(demand.text).toContain(text.growthTrend);
+        const demand = reply("demand", id, locale);
+        expect(demand.text).toContain(text.marketDemand);
+        expect(demand.text).toContain(text.growthTrend);
 
-      const skills = reply("skills", id, locale);
-      for (const skill of text.topSkills) expect(skills.text).toContain(skill);
+        const skills = reply("skills", id, locale);
+        for (const skill of text.topSkills) expect(skills.text).toContain(skill);
 
-      const route = reply("route", id, locale);
-      for (const subject of text.spmSubjects) expect(route.text).toContain(subject);
-      for (const path of text.preUPaths) expect(route.text).toContain(path);
-      expect(route.text).toContain(text.degreePathway);
-      expect(route.cardType).toBe("route");
-      expect(route.careerKey).toBe(id);
+        const route = reply("route", id, locale);
+        for (const subject of text.spmSubjects) expect(route.text).toContain(subject);
+        for (const path of text.preUPaths) expect(route.text).toContain(path);
+        expect(route.text).toContain(text.degreePathway);
+        expect(route.cardType).toBe("route");
+        expect(route.careerKey).toBe(id);
+      }
     }
-  });
+  );
 
   it("greets by nickname in the chosen language", () => {
     const greet = { type: "greet" as const, careerId: "healthcare-nursing" };

@@ -1,24 +1,24 @@
-'use client';
+"use client";
 
-import React, { useMemo, useState } from 'react';
-import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
-import { ArrowLeft, CheckCircle2, RotateCcw, Star, XCircle } from 'lucide-react';
-import { Badge, Button, Card, PageHeader, ProgressBar } from '@/components/ui';
-import { QUIZZES, getQuizById, getQuizzesByCareer } from '@/content/quizzes';
-import { getDictionary, pickLocalized, type Locale } from '@/lib/i18n';
-import { useProgressionStore } from '@/features/progression/useProgressionStore';
-import { scoreQuizSubmission, type QuizScoreResult } from '@/features/practice/logic';
+import React, { useMemo, useState } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { ArrowLeft, CheckCircle2, RotateCcw, Star, XCircle } from "lucide-react";
+import { Badge, Button, Card, PageHeader, ProgressBar } from "@/components/ui";
+import { QUIZZES, getQuizById, getQuizzesByCareer } from "@/content/quizzes";
+import { getDictionary, pickLocalized, type Locale } from "@/lib/i18n";
+import { useProgressionStore } from "@/features/progression/useProgressionStore";
+import { scoreQuizSubmission, type QuizScoreResult } from "@/features/practice/logic";
 
 export function QuizPlayer() {
   const searchParams = useSearchParams();
   const { profile, completedActivityIds, completeActivity } = useProgressionStore();
 
-  const locale: Locale = searchParams.get('lang') === 'ms' ? 'ms' : 'en';
+  const locale: Locale = searchParams.get("lang") === "ms" ? "ms" : "en";
   const dict = getDictionary(locale);
 
-  const requestedCareer = searchParams.get('career') || profile.activeCareerId;
-  const requestedId = searchParams.get('id');
+  const requestedCareer = searchParams.get("career") || profile.activeCareerId;
+  const requestedId = searchParams.get("id");
 
   const availableQuizzes = useMemo(() => {
     const byCareer = getQuizzesByCareer(requestedCareer);
@@ -109,7 +109,7 @@ export function QuizPlayer() {
               <Button
                 key={item.id}
                 size="sm"
-                variant={item.id === quiz.id ? 'primary' : 'secondary'}
+                variant={item.id === quiz.id ? "primary" : "secondary"}
                 onClick={() => handleSelectQuiz(item.id)}
               >
                 {pickLocalized(item.i18n, locale).title}
@@ -159,13 +159,13 @@ export function QuizPlayer() {
               const isSelected = pickedLabel === opt.label;
               const isRightOption = opt.label === currentQuestion.correctLabel;
               let stateStyle =
-                'border-hairline bg-surface-container-lowest hover:bg-surface-container-low hover:border-primary';
+                "border-hairline bg-surface-container-lowest hover:bg-surface-container-low hover:border-primary";
 
               if (isAnswered) {
                 if (isRightOption) {
-                  stateStyle = 'border-secondary bg-secondary-container/50';
+                  stateStyle = "border-secondary bg-secondary-container/50";
                 } else if (isSelected) {
-                  stateStyle = 'border-error bg-error-container/50';
+                  stateStyle = "border-error bg-error-container/50";
                 }
               }
 
@@ -189,7 +189,10 @@ export function QuizPlayer() {
           {isAnswered && pickedOption && (
             <div className="p-4 rounded-xl bg-surface-container-low border border-hairline flex items-start gap-3">
               {isCurrentCorrect ? (
-                <CheckCircle2 className="w-5 h-5 text-secondary shrink-0 mt-0.5" aria-hidden="true" />
+                <CheckCircle2
+                  className="w-5 h-5 text-secondary shrink-0 mt-0.5"
+                  aria-hidden="true"
+                />
               ) : (
                 <XCircle className="w-5 h-5 text-error shrink-0 mt-0.5" aria-hidden="true" />
               )}
@@ -227,7 +230,7 @@ export function QuizPlayer() {
                 {submittedResult.stars}/3 {dict.practice.starsEarned}
               </span>
             </div>
-            <Badge variant={submittedResult.awardedXp > 0 ? 'sage' : 'neutral'}>
+            <Badge variant={submittedResult.awardedXp > 0 ? "sage" : "neutral"}>
               +{submittedResult.awardedXp} {dict.common.xpLabel}
             </Badge>
           </div>

@@ -1,4 +1,4 @@
-import { EntryView } from '@/features/onboarding/EntryView';
+import { EntryView } from "@/features/onboarding/EntryView";
 
 export default function OnboardingEntryPage() {
   return <EntryView />;

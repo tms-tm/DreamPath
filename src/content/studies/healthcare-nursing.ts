@@ -20,7 +20,8 @@ export const HEALTHCARE_NURSING_STUDIES: StudyLessonContent[] = [
             keyTerms: [
               {
                 term: "Vital Signs",
-                definition: "Basic body measurements such as temperature, pulse, breathing rate, and blood pressure.",
+                definition:
+                  "Basic body measurements such as temperature, pulse, breathing rate, and blood pressure.",
               },
               { term: "Pulse", definition: "The number of heartbeats felt in one minute." },
             ],
@@ -39,7 +40,8 @@ export const HEALTHCARE_NURSING_STUDIES: StudyLessonContent[] = [
             keyTerms: [
               {
                 term: "Tanda Vital",
-                definition: "Ukuran asas badan seperti suhu, nadi, kadar pernafasan, dan tekanan darah.",
+                definition:
+                  "Ukuran asas badan seperti suhu, nadi, kadar pernafasan, dan tekanan darah.",
               },
               {
                 term: "Nadi",
@@ -74,7 +76,8 @@ export const HEALTHCARE_NURSING_STUDIES: StudyLessonContent[] = [
               },
               {
                 term: "EHR",
-                definition: "Electronic Health Record: a patient's medical information stored digitally.",
+                definition:
+                  "Electronic Health Record: a patient's medical information stored digitally.",
               },
             ],
           },
@@ -96,7 +99,8 @@ export const HEALTHCARE_NURSING_STUDIES: StudyLessonContent[] = [
               },
               {
                 term: "EHR",
-                definition: "Rekod Kesihatan Elektronik: maklumat perubatan pesakit yang disimpan secara digital.",
+                definition:
+                  "Rekod Kesihatan Elektronik: maklumat perubatan pesakit yang disimpan secara digital.",
               },
             ],
           },

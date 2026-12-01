@@ -29,12 +29,8 @@ export function PageHeader({
     >
       <div className="space-y-1.5">
         {eyebrow && <Badge variant={eyebrowVariant}>{eyebrow}</Badge>}
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-on-surface">
-          {title}
-        </h1>
-        {subtitle && (
-          <p className="text-sm text-on-surface-variant max-w-2xl">{subtitle}</p>
-        )}
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-on-surface">{title}</h1>
+        {subtitle && <p className="text-sm text-on-surface-variant max-w-2xl">{subtitle}</p>}
       </div>
       {action && <div className="shrink-0">{action}</div>}
     </header>

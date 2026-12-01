@@ -1,30 +1,30 @@
-'use client';
+"use client";
 
-import React, { useEffect, useRef, useState } from 'react';
-import * as THREE from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import React, { useEffect, useRef, useState } from "react";
+import * as THREE from "three";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
 export interface DreamyMascotProps {
-  mood?: 'idle' | 'listening' | 'happy' | 'thinking' | 'surprised';
+  mood?: "idle" | "listening" | "happy" | "thinking" | "surprised";
   isDragging?: boolean;
   isWaving?: boolean;
   tiltDeg?: number;
   triggerEntrance?: number;
   onTap?: () => void;
   className?: string;
-  size?: 'sm' | 'md' | 'lg';
+  size?: "sm" | "md" | "lg";
 }
 
 export function DreamyMascot({
-  mood = 'idle',
+  mood = "idle",
   isDragging = false,
   isWaving = false,
   tiltDeg = 0,
   triggerEntrance = 0,
   onTap,
-  className = '',
-  size = 'md',
+  className = "",
+  size = "md",
 }: DreamyMascotProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -93,14 +93,14 @@ export function DreamyMascot({
 
       const handleResize = () => {
         if (!canvas) return;
-        const w = canvas.clientWidth || (size === 'sm' ? 140 : size === 'lg' ? 240 : 190);
-        const h = canvas.clientHeight || (size === 'sm' ? 170 : size === 'lg' ? 290 : 230);
+        const w = canvas.clientWidth || (size === "sm" ? 140 : size === "lg" ? 240 : 190);
+        const h = canvas.clientHeight || (size === "sm" ? 170 : size === "lg" ? 290 : 230);
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
       };
       handleResize();
-      window.addEventListener('resize', handleResize);
+      window.addEventListener("resize", handleResize);
 
       // Verbatim lights from DreamPath-Ask-Dreamy.html
       scene.add(new THREE.HemisphereLight(0xd9d2ff, 0x1a1040, 0.55));
@@ -115,11 +115,15 @@ export function DreamyMascot({
       light(0x4fd8ff, 1.2, 0.5, -4, 3); // cyan from below
 
       // ---------------------------------------------------------------- textures made in code
-      const paint = (w: number, h: number, fn: (g: CanvasRenderingContext2D, w: number, h: number) => void) => {
-        const c = document.createElement('canvas');
+      const paint = (
+        w: number,
+        h: number,
+        fn: (g: CanvasRenderingContext2D, w: number, h: number) => void
+      ) => {
+        const c = document.createElement("canvas");
         c.width = w;
         c.height = h;
-        const ctx = c.getContext('2d');
+        const ctx = c.getContext("2d");
         if (ctx) fn(ctx, w, h);
         const t = new THREE.CanvasTexture(c);
         t.colorSpace = THREE.SRGBColorSpace;
@@ -128,29 +132,29 @@ export function DreamyMascot({
 
       const planetTex = paint(256, 128, (g, w, h) => {
         const lg = g.createLinearGradient(0, 0, 0, h);
-        lg.addColorStop(0, '#FFD0E4');
-        lg.addColorStop(0.5, '#F6A9CB');
-        lg.addColorStop(1, '#D06A9C');
+        lg.addColorStop(0, "#FFD0E4");
+        lg.addColorStop(0.5, "#F6A9CB");
+        lg.addColorStop(1, "#D06A9C");
         g.fillStyle = lg;
         g.fillRect(0, 0, w, h);
         const band = (y: number, hh: number, color: string) => {
           g.fillStyle = color;
           g.fillRect(0, y * h, w, hh * h);
         };
-        band(0.4, 0.085, 'rgba(255,240,247,0.85)');
-        band(0.6, 0.07, 'rgba(190,90,140,0.45)');
-        band(0.24, 0.03, 'rgba(255,236,246,0.4)');
-        band(0.76, 0.03, 'rgba(170,76,128,0.3)');
+        band(0.4, 0.085, "rgba(255,240,247,0.85)");
+        band(0.6, 0.07, "rgba(190,90,140,0.45)");
+        band(0.24, 0.03, "rgba(255,236,246,0.4)");
+        band(0.76, 0.03, "rgba(170,76,128,0.3)");
       });
 
       const ringTex = paint(256, 4, (g, w, h) => {
         const lg = g.createLinearGradient(0, 0, w, 0);
         [
-          ['#A7F3D0', 0],
-          ['#FDE68A', 0.28],
-          ['#C4B5FD', 0.55],
-          ['#F9A8D4', 0.8],
-          ['#A7F3D0', 1],
+          ["#A7F3D0", 0],
+          ["#FDE68A", 0.28],
+          ["#C4B5FD", 0.55],
+          ["#F9A8D4", 0.8],
+          ["#A7F3D0", 1],
         ].forEach(([c, p]) => lg.addColorStop(Number(p), c as string));
         g.fillStyle = lg;
         g.fillRect(0, 0, w, h);
@@ -158,9 +162,9 @@ export function DreamyMascot({
 
       const glowTex = paint(64, 64, (g) => {
         const rg = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-        rg.addColorStop(0, 'rgba(255,255,255,1)');
-        rg.addColorStop(0.35, 'rgba(255,255,255,0.35)');
-        rg.addColorStop(1, 'rgba(255,255,255,0)');
+        rg.addColorStop(0, "rgba(255,255,255,1)");
+        rg.addColorStop(0.35, "rgba(255,255,255,0.35)");
+        rg.addColorStop(1, "rgba(255,255,255,0)");
         g.fillStyle = rg;
         g.fillRect(0, 0, 64, 64);
       });
@@ -181,7 +185,8 @@ export function DreamyMascot({
       };
 
       // ---------------------------------------------------------------- materials
-      const physical = (o: THREE.MeshPhysicalMaterialParameters) => new THREE.MeshPhysicalMaterial(o);
+      const physical = (o: THREE.MeshPhysicalMaterialParameters) =>
+        new THREE.MeshPhysicalMaterial(o);
       const lit = (color: number) => new THREE.MeshBasicMaterial({ color, toneMapped: false });
       const M = {
         pearl: physical({
@@ -240,16 +245,16 @@ export function DreamyMascot({
       };
 
       const materialFor = (name: string) => {
-        if (name.startsWith('VisorRim')) return M.rim;
-        if (name.startsWith('Visor')) return M.visor;
-        if (name.startsWith('PlanetRing')) return M.ring;
-        if (name.startsWith('Planet')) return M.planet;
-        if (name.startsWith('Moon')) return M.moons[+name.slice(4, 5) % 3];
+        if (name.startsWith("VisorRim")) return M.rim;
+        if (name.startsWith("Visor")) return M.visor;
+        if (name.startsWith("PlanetRing")) return M.ring;
+        if (name.startsWith("Planet")) return M.planet;
+        if (name.startsWith("Moon")) return M.moons[+name.slice(4, 5) % 3];
         if (/^(EarRing|JetGlow)/.test(name)) return M.cyan;
         if (/^(NeckGlow|WaistSeam|HaloRing)/.test(name)) return M.lilac;
-        if (name.startsWith('CoreRing')) return M.lavender;
-        if (name.startsWith('Core')) return M.core;
-        if (name.startsWith('Neck')) return M.joint;
+        if (name.startsWith("CoreRing")) return M.lavender;
+        if (name.startsWith("Core")) return M.core;
+        if (name.startsWith("Neck")) return M.joint;
         if (/^(EarCap|Head|Body|Arm)/.test(name)) return M.pearl;
         if (/^(Ear|Jet)/.test(name)) return M.lavender;
         return M.pearl;
@@ -258,7 +263,7 @@ export function DreamyMascot({
       // ---------------------------------------------------------------- load Blender model
       const loader = new GLTFLoader();
       loader.load(
-        '/models/dreamy.glb',
+        "/models/dreamy.glb",
         (gltf) => {
           const model = gltf.scene;
           const rig = new THREE.Group();
@@ -272,15 +277,15 @@ export function DreamyMascot({
           });
 
           const node = (n: string) => model.getObjectByName(n);
-          const head = node('HeadPivot') as THREE.Object3D;
-          const visor = node('Visor') as THREE.Mesh;
-          const armR = node('Shoulder1') as THREE.Object3D;
-          const armL = node('Shoulder-1') as THREE.Object3D;
-          const halo = node('HaloRing') as THREE.Object3D;
-          const pivot = node('PlanetPivot') as THREE.Object3D;
-          const planet = node('Planet') as THREE.Object3D;
-          const ring = node('PlanetRing') as THREE.Object3D;
-          const moons = [node('Moon0'), node('Moon1'), node('Moon2')];
+          const head = node("HeadPivot") as THREE.Object3D;
+          const visor = node("Visor") as THREE.Mesh;
+          const armR = node("Shoulder1") as THREE.Object3D;
+          const armL = node("Shoulder-1") as THREE.Object3D;
+          const halo = node("HaloRing") as THREE.Object3D;
+          const pivot = node("PlanetPivot") as THREE.Object3D;
+          const planet = node("Planet") as THREE.Object3D;
+          const ring = node("PlanetRing") as THREE.Object3D;
+          const moons = [node("Moon0"), node("Moon1"), node("Moon2")];
 
           if (pivot) {
             pivot.position.set(0.66, 2.9, 0);
@@ -289,7 +294,7 @@ export function DreamyMascot({
             pivot.add(planetGlow);
           }
 
-          const coreNode = node('Core');
+          const coreNode = node("Core");
           let coreGlow: THREE.Sprite | null = null;
           if (coreNode && coreNode.parent) {
             coreGlow = glow(0x8fe9ff, 0.55, 0.5);
@@ -299,7 +304,9 @@ export function DreamyMascot({
 
           // ---------------------------------------------------------------- face & eyes
           scene.updateMatrixWorld(true);
-          const headPos = head ? head.getWorldPosition(new THREE.Vector3()) : new THREE.Vector3(0, 1.4, 0);
+          const headPos = head
+            ? head.getWorldPosition(new THREE.Vector3())
+            : new THREE.Vector3(0, 1.4, 0);
           const FACE_Y = headPos.y + 0.57;
           const ray = new THREE.Raycaster();
           const fwd = new THREE.Vector3(0, 0, 1);
@@ -353,19 +360,28 @@ export function DreamyMascot({
           const eyeGlows: THREE.Sprite[] = [];
 
           for (const sx of [-1, 1]) {
-            const h = addPart('open', ball, sx * 0.24, 0.07, 0.064, 0.094, 0.02);
-            addPart('dot', ball, sx * 0.24, 0.07, 0.047, 0.047, 0.02);
-            addPart('arc', arc, sx * 0.24, 0.04, 1, 1, 0.6);
-            addPart('ring', hoop, sx * 0.24, 0.07, 1, 1, 0.6);
+            const h = addPart("open", ball, sx * 0.24, 0.07, 0.064, 0.094, 0.02);
+            addPart("dot", ball, sx * 0.24, 0.07, 0.047, 0.047, 0.02);
+            addPart("arc", arc, sx * 0.24, 0.04, 1, 1, 0.6);
+            addPart("ring", hoop, sx * 0.24, 0.07, 1, 1, 0.6);
             const g = glow(0x67e8f9, 0.42, 0.3);
             g.position.z = 0.03;
             h.add(g);
             eyeGlows.push(g);
           }
 
-          addPart('smile', new THREE.TorusGeometry(0.085, 0.018, 10, 28, Math.PI * 0.7), 0, -0.1, 1, 1, 0.6, Math.PI * 1.15);
-          addPart('flat', ball, 0, -0.16, 0.046, 0.015, 0.015);
-          addPart('o', new THREE.TorusGeometry(0.032, 0.014, 8, 24), 0, -0.16, 1, 1, 0.6);
+          addPart(
+            "smile",
+            new THREE.TorusGeometry(0.085, 0.018, 10, 28, Math.PI * 0.7),
+            0,
+            -0.1,
+            1,
+            1,
+            0.6,
+            Math.PI * 1.15
+          );
+          addPart("flat", ball, 0, -0.16, 0.046, 0.015, 0.015);
+          addPart("o", new THREE.TorusGeometry(0.032, 0.014, 8, 24), 0, -0.16, 1, 1, 0.6);
 
           const MOODS: Record<string, Record<string, number>> = {
             idle: { open: 1, smile: 0.8 },
@@ -379,7 +395,7 @@ export function DreamyMascot({
           let isBlinking = false;
           const scheduleBlink = () => {
             const currentMood = moodRef.current;
-            if (currentMood === 'idle' || currentMood === 'listening') {
+            if (currentMood === "idle" || currentMood === "listening") {
               isBlinking = true;
               setTimeout(() => {
                 isBlinking = false;
@@ -396,7 +412,7 @@ export function DreamyMascot({
             ptrX = e.clientX;
             ptrY = e.clientY;
           };
-          window.addEventListener('pointermove', onPointerMove, { passive: true });
+          window.addEventListener("pointermove", onPointerMove, { passive: true });
 
           // ---------------------------------------------------------------- intro 360° spin & overshoot
           let entranceProgress = 0; // 0 to 1
@@ -433,7 +449,7 @@ export function DreamyMascot({
             s.last = now;
 
             const activeMood = moodRef.current;
-            const thinking = activeMood === 'thinking';
+            const thinking = activeMood === "thinking";
             const dragging = isDraggingRef.current;
             const waving = isWavingRef.current;
 
@@ -442,7 +458,8 @@ export function DreamyMascot({
               entranceProgress = Math.min(1, entranceProgress + dt * 1.3);
               const c1 = 1.70158;
               const c2 = c1 + 1;
-              const p = 1 + c2 * Math.pow(entranceProgress - 1, 3) + c1 * Math.pow(entranceProgress - 1, 2);
+              const p =
+                1 + c2 * Math.pow(entranceProgress - 1, 3) + c1 * Math.pow(entranceProgress - 1, 2);
               const spinY = (1 - Math.min(1, Math.max(0, entranceProgress))) * Math.PI * 2;
               rig.rotation.y = spinY;
               rig.scale.setScalar(Math.max(0.1, Math.min(1.2, p)));
@@ -456,7 +473,7 @@ export function DreamyMascot({
             if (thinking) {
               ty = 0.4 + Math.sin(t * 2.4) * 0.06;
               tp = -0.4;
-            } else if (activeMood !== 'surprised' && canvas) {
+            } else if (activeMood !== "surprised" && canvas) {
               const r = canvas.getBoundingClientRect();
               headNdc.set(0, FACE_Y, 0).project(camera);
               const hx = r.left + (headNdc.x * 0.5 + 0.5) * r.width;
@@ -466,7 +483,7 @@ export function DreamyMascot({
             }
 
             function py_offset(py: number) {
-              if (activeMood === 'listening') return py;
+              if (activeMood === "listening") return py;
               return py;
             }
 
@@ -491,14 +508,19 @@ export function DreamyMascot({
 
             // Arms: react to waving, happy mood, and flail realistically when dragged
             s.wave = lerp(s.wave, waving ? 1 : 0, k * 1.6);
-            s.lift = lerp(s.lift, dragging ? 1 : activeMood === 'happy' ? 0.35 : 0, k * 1.4);
+            s.lift = lerp(s.lift, dragging ? 1 : activeMood === "happy" ? 0.35 : 0, k * 1.4);
             const sway = Math.sin(t * 1.7) * 0.05;
             if (armR) {
-              armR.rotation.z = lerp(0.26 + sway + s.lift * 0.9, 2.35 + Math.sin(t * 11) * 0.36, s.wave);
+              armR.rotation.z = lerp(
+                0.26 + sway + s.lift * 0.9,
+                2.35 + Math.sin(t * 11) * 0.36,
+                s.wave
+              );
               if (dragging) armR.rotation.z += Math.sin(t * 14 + 1) * 0.2;
             }
             if (armL) {
-              armL.rotation.z = -(0.26 - sway + s.lift * 0.9) - (dragging ? Math.sin(t * 14) * 0.2 : 0);
+              armL.rotation.z =
+                -(0.26 - sway + s.lift * 0.9) - (dragging ? Math.sin(t * 14) * 0.2 : 0);
             }
 
             // Face parts interpolation & eye blinking
@@ -508,14 +530,15 @@ export function DreamyMascot({
                 p.k = lerp(p.k, want[key] || 0, k * 2.4);
                 p.mesh.visible = p.k > 0.03;
                 p.mesh.scale.copy(p.base).multiplyScalar(p.k);
-                if (key === 'open' && isBlinking) {
+                if (key === "open" && isBlinking) {
                   p.mesh.scale.y *= 0.12;
                 }
               }
             }
 
             // Eye glow intensity reacts to blinking and mood
-            const eyeLight = activeMood === 'surprised' || activeMood === 'happy' ? 0.4 : isBlinking ? 0.08 : 0.3;
+            const eyeLight =
+              activeMood === "surprised" || activeMood === "happy" ? 0.4 : isBlinking ? 0.08 : 0.3;
             eyeGlows.forEach((g) => {
               g.material.opacity = lerp(g.material.opacity, eyeLight, k * 2);
             });
@@ -552,12 +575,12 @@ export function DreamyMascot({
           animId = requestAnimationFrame(renderFrame);
 
           return () => {
-            window.removeEventListener('pointermove', onPointerMove);
+            window.removeEventListener("pointermove", onPointerMove);
           };
         },
         undefined,
         (err) => {
-          console.warn('Failed to load dreamy.glb, using 2D avatar fallback:', err);
+          console.warn("Failed to load dreamy.glb, using 2D avatar fallback:", err);
           setHasWebGlError(true);
         }
       );
@@ -565,21 +588,21 @@ export function DreamyMascot({
       return () => {
         cancelAnimationFrame(animId);
         clearTimeout(blinkTimer);
-        window.removeEventListener('resize', handleResize);
+        window.removeEventListener("resize", handleResize);
         renderer.dispose();
       };
     } catch (e) {
-      console.warn('WebGL init failed, using fallback:', e);
+      console.warn("WebGL init failed, using fallback:", e);
       requestAnimationFrame(() => setHasWebGlError(true));
     }
   }, [size]);
 
   const canvasDims =
-    size === 'sm'
-      ? 'w-[130px] h-[160px]'
-      : size === 'lg'
-      ? 'w-[220px] h-[260px]'
-      : 'w-[170px] sm:w-[190px] h-[200px] sm:h-[220px]';
+    size === "sm"
+      ? "w-[130px] h-[160px]"
+      : size === "lg"
+        ? "w-[220px] h-[260px]"
+        : "w-[170px] sm:w-[190px] h-[200px] sm:h-[220px]";
 
   return (
     <div

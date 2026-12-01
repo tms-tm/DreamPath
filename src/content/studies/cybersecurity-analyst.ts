@@ -24,7 +24,8 @@ export const CYBERSECURITY_ANALYST_STUDIES: StudyLessonContent[] = [
               },
               {
                 term: "Multi-Factor Authentication",
-                definition: "A login that needs two or more proofs, such as a password and a phone code.",
+                definition:
+                  "A login that needs two or more proofs, such as a password and a phone code.",
               },
             ],
           },
@@ -46,7 +47,8 @@ export const CYBERSECURITY_ANALYST_STUDIES: StudyLessonContent[] = [
               },
               {
                 term: "Pengesahan Berbilang Faktor",
-                definition: "Log masuk yang memerlukan dua bukti atau lebih, seperti kata laluan dan kod telefon.",
+                definition:
+                  "Log masuk yang memerlukan dua bukti atau lebih, seperti kata laluan dan kod telefon.",
               },
             ],
           },

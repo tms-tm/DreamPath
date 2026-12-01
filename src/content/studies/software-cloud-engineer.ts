@@ -42,8 +42,14 @@ export const SOFTWARE_CLOUD_ENGINEER_STUDIES: StudyLessonContent[] = [
               "Pelayan menyemak data dengan selamat, memproses logik, dan membalas dengan HTML, CSS, JavaScript, atau JSON.",
             ],
             keyTerms: [
-              { term: "Pelanggan (Client)", definition: "Pelayar atau peranti yang meminta kandungan." },
-              { term: "Pelayan (Server)", definition: "Komputer yang menghoskan logik aplikasi dan pangkalan data." },
+              {
+                term: "Pelanggan (Client)",
+                definition: "Pelayar atau peranti yang meminta kandungan.",
+              },
+              {
+                term: "Pelayan (Server)",
+                definition: "Komputer yang menghoskan logik aplikasi dan pangkalan data.",
+              },
               { term: "API", definition: "Protokol tersusun untuk aplikasi bertukar-tukar data." },
             ],
           },
@@ -75,8 +81,15 @@ export const SOFTWARE_CLOUD_ENGINEER_STUDIES: StudyLessonContent[] = [
               "Software engineers break big features into small, testable pure functions so bugs are easy to spot.",
             ],
             keyTerms: [
-              { term: "Algorithm", definition: "A finite, unambiguous sequence of steps to solve a task." },
-              { term: "Pure Function", definition: "A function whose output depends only on its inputs with no hidden side effects." },
+              {
+                term: "Algorithm",
+                definition: "A finite, unambiguous sequence of steps to solve a task.",
+              },
+              {
+                term: "Pure Function",
+                definition:
+                  "A function whose output depends only on its inputs with no hidden side effects.",
+              },
             ],
           },
         ],
@@ -91,8 +104,15 @@ export const SOFTWARE_CLOUD_ENGINEER_STUDIES: StudyLessonContent[] = [
               "Jurutera perisian memecahkan ciri besar kepada fungsi kecil yang mudah diuji supaya pepijat mudah dikesan.",
             ],
             keyTerms: [
-              { term: "Algoritma", definition: "Urutan langkah yang jelas dan terhingga untuk menyelesaikan tugasan." },
-              { term: "Fungsi Tulen", definition: "Fungsi yang keluarannya hanya bergantung pada input tanpa kesan sampingan tersembunyi." },
+              {
+                term: "Algoritma",
+                definition: "Urutan langkah yang jelas dan terhingga untuk menyelesaikan tugasan.",
+              },
+              {
+                term: "Fungsi Tulen",
+                definition:
+                  "Fungsi yang keluarannya hanya bergantung pada input tanpa kesan sampingan tersembunyi.",
+              },
             ],
           },
         ],
@@ -116,8 +136,15 @@ export const SOFTWARE_CLOUD_ENGINEER_STUDIES: StudyLessonContent[] = [
               "Semantic HTML, keyboard focus rings, and readable color contrast ensure every Malaysian student can use your app.",
             ],
             keyTerms: [
-              { term: "Prepared Statement", definition: "A parameterized query that separates SQL code from user input." },
-              { term: "WCAG AA", definition: "International accessibility guidelines for readable contrast and keyboard support." },
+              {
+                term: "Prepared Statement",
+                definition: "A parameterized query that separates SQL code from user input.",
+              },
+              {
+                term: "WCAG AA",
+                definition:
+                  "International accessibility guidelines for readable contrast and keyboard support.",
+              },
             ],
           },
         ],
@@ -132,8 +159,15 @@ export const SOFTWARE_CLOUD_ENGINEER_STUDIES: StudyLessonContent[] = [
               "HTML semantik, garis fokus papan kekunci, dan kontras warna yang jelas memastikan setiap pelajar boleh menggunakan aplikasi anda.",
             ],
             keyTerms: [
-              { term: "Pernyataan Berparameter", definition: "Pertanyaan yang memisahkan kod SQL daripada input pengguna." },
-              { term: "WCAG AA", definition: "Garis panduan aksesibiliti antarabangsa untuk kontras dan sokongan papan kekunci." },
+              {
+                term: "Pernyataan Berparameter",
+                definition: "Pertanyaan yang memisahkan kod SQL daripada input pengguna.",
+              },
+              {
+                term: "WCAG AA",
+                definition:
+                  "Garis panduan aksesibiliti antarabangsa untuk kontras dan sokongan papan kekunci.",
+              },
             ],
           },
         ],

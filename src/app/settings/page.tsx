@@ -1,26 +1,17 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import {
-  Compass,
-  Globe,
-  LogOut,
-  Music,
-  ShieldCheck,
-  Trash2,
-  Volume2,
-  Wind,
-} from 'lucide-react';
-import { Badge, Button, Card, PageHeader } from '@/components/ui';
-import { signOutStudent } from '@/features/auth/authActions';
-import { useSession } from '@/features/auth/useSession';
-import { useProfileStore } from '@/features/profile/useProfileStore';
-import { useProgressionStore } from '@/features/progression/useProgressionStore';
-import { syncProfileToSupabase } from '@/features/progression/sync';
-import { DeleteAccountModal } from '@/features/settings/DeleteAccountModal';
-import { useSettingsStore } from '@/features/settings/useSettingsStore';
-import { EDUCATION_TIERS } from '@/types/career';
+import React, { useState } from "react";
+import { useRouter } from "next/navigation";
+import { Compass, Globe, LogOut, Music, ShieldCheck, Trash2, Volume2, Wind } from "lucide-react";
+import { Badge, Button, Card, PageHeader } from "@/components/ui";
+import { signOutStudent } from "@/features/auth/authActions";
+import { useSession } from "@/features/auth/useSession";
+import { useProfileStore } from "@/features/profile/useProfileStore";
+import { useProgressionStore } from "@/features/progression/useProgressionStore";
+import { syncProfileToSupabase } from "@/features/progression/sync";
+import { DeleteAccountModal } from "@/features/settings/DeleteAccountModal";
+import { useSettingsStore } from "@/features/settings/useSettingsStore";
+import { EDUCATION_TIERS } from "@/types/career";
 
 export default function SettingsPage() {
   const router = useRouter();
@@ -35,7 +26,7 @@ export default function SettingsPage() {
 
   const currentTier = EDUCATION_TIERS[profile.educationTier] || EDUCATION_TIERS.nebula;
 
-  const handleLocaleChange = (nextLocale: 'en' | 'ms') => {
+  const handleLocaleChange = (nextLocale: "en" | "ms") => {
     setLocale(nextLocale);
     void syncProfileToSupabase({ locale: nextLocale });
   };
@@ -43,7 +34,7 @@ export default function SettingsPage() {
   const handleSignOut = async () => {
     await signOutStudent();
     useProfileStore.getState().setIsOnboarded(false);
-    router.push('/onboarding');
+    router.push("/onboarding");
   };
 
   return (
@@ -76,9 +67,7 @@ export default function SettingsPage() {
 
       {/* Section 2: Language & Learning Preferences */}
       <Card className="space-y-3">
-        <h2 className="text-base font-bold text-on-surface">
-          Language &amp; Accessibility
-        </h2>
+        <h2 className="text-base font-bold text-on-surface">Language &amp; Accessibility</h2>
 
         <div className="divide-y divide-hairline">
           {/* Language switcher */}
@@ -97,15 +86,15 @@ export default function SettingsPage() {
             <div className="flex items-center gap-2">
               <Button
                 size="sm"
-                variant={locale === 'en' ? 'primary' : 'secondary'}
-                onClick={() => handleLocaleChange('en')}
+                variant={locale === "en" ? "primary" : "secondary"}
+                onClick={() => handleLocaleChange("en")}
               >
                 English
               </Button>
               <Button
                 size="sm"
-                variant={locale === 'ms' ? 'primary' : 'secondary'}
-                onClick={() => handleLocaleChange('ms')}
+                variant={locale === "ms" ? "primary" : "secondary"}
+                onClick={() => handleLocaleChange("ms")}
               >
                 Bahasa Malaysia
               </Button>
@@ -119,7 +108,9 @@ export default function SettingsPage() {
                 <Volume2 className="w-5 h-5" aria-hidden="true" />
               </div>
               <div>
-                <span className="text-sm font-medium text-on-surface block">Read questions aloud</span>
+                <span className="text-sm font-medium text-on-surface block">
+                  Read questions aloud
+                </span>
                 <span className="text-xs text-on-surface-variant block">
                   Audio narration for study lessons, quiz questions, and scenarios
                 </span>
@@ -203,9 +194,7 @@ export default function SettingsPage() {
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="text-sm font-medium text-on-surface">Student Identity</span>
-                    <Badge variant="sage">
-                      {isAuthenticated ? 'Cloud Synced' : 'Local Mode'}
-                    </Badge>
+                    <Badge variant="sage">{isAuthenticated ? "Cloud Synced" : "Local Mode"}</Badge>
                   </div>
                   <p className="text-xs text-on-surface-variant mt-0.5">
                     Minimal non-PII student profile &amp; privacy protection
@@ -217,7 +206,7 @@ export default function SettingsPage() {
                 size="sm"
                 onClick={() => setShowPersonalInfo(!showPersonalInfo)}
               >
-                {showPersonalInfo ? 'Hide' : 'View'}
+                {showPersonalInfo ? "Hide" : "View"}
               </Button>
             </div>
 

@@ -9,12 +9,14 @@ export const SEMICONDUCTOR_ENGINEER_SCENARIOS: ScenarioContent[] = [
       en: {
         title: "Trace the Failing Chip Batch",
         categoryBadge: "Process Troubleshooting · Semiconductor & Electrical",
-        description: "Test results show one production line has far more failed chips this morning.",
+        description:
+          "Test results show one production line has far more failed chips this morning.",
       },
       ms: {
         title: "Jejak Kelompok Cip Yang Gagal",
         categoryBadge: "Penyelesaian Masalah Proses · Semikonduktor & Elektrik",
-        description: "Keputusan ujian menunjukkan satu barisan pengeluaran mempunyai jauh lebih banyak cip gagal pagi ini.",
+        description:
+          "Keputusan ujian menunjukkan satu barisan pengeluaran mempunyai jauh lebih banyak cip gagal pagi ini.",
       },
     },
     nodes: [
@@ -32,7 +34,8 @@ export const SEMICONDUCTOR_ENGINEER_SCENARIOS: ScenarioContent[] = [
             prompt: "Pilih pendekatan anda.",
             npcName: "En. Ravi",
             npcRole: "Jurutera Proses Kanan",
-            npcDialogue: "Bilangan cip baik di Barisan 2 merosot selepas pertukaran syif. Di mana kita bermula?",
+            npcDialogue:
+              "Bilangan cip baik di Barisan 2 merosot selepas pertukaran syif. Di mana kita bermula?",
           },
         },
         choices: [
@@ -46,12 +49,16 @@ export const SEMICONDUCTOR_ENGINEER_SCENARIOS: ScenarioContent[] = [
             ],
             i18n: {
               en: {
-                label: "Compare process data before and after the change, then test one likely cause at a time",
-                explanation: "Evidence and step-by-step testing find the root cause without creating new faults.",
+                label:
+                  "Compare process data before and after the change, then test one likely cause at a time",
+                explanation:
+                  "Evidence and step-by-step testing find the root cause without creating new faults.",
               },
               ms: {
-                label: "Bandingkan data proses sebelum dan selepas pertukaran, kemudian uji satu punca pada satu masa",
-                explanation: "Bukti dan ujian berperingkat menemui punca utama tanpa menimbulkan kerosakan baharu.",
+                label:
+                  "Bandingkan data proses sebelum dan selepas pertukaran, kemudian uji satu punca pada satu masa",
+                explanation:
+                  "Bukti dan ujian berperingkat menemui punca utama tanpa menimbulkan kerosakan baharu.",
               },
             },
           },
@@ -59,9 +66,7 @@ export const SEMICONDUCTOR_ENGINEER_SCENARIOS: ScenarioContent[] = [
             choiceId: "semi-case-1-bad",
             nextNodeId: "semi-case-1-fail",
             isCorrect: false,
-            skillImpacts: [
-              { skillId: "problem-solving", xp: 10, competencyDelta: 1 },
-            ],
+            skillImpacts: [{ skillId: "problem-solving", xp: 10, competencyDelta: 1 }],
             i18n: {
               en: {
                 label: "Change every machine setting at once and hope it recovers",
@@ -69,7 +74,8 @@ export const SEMICONDUCTOR_ENGINEER_SCENARIOS: ScenarioContent[] = [
               },
               ms: {
                 label: "Ubah semua tetapan mesin serentak dan harap ia pulih",
-                explanation: "Mengubah semuanya mengaburkan punca sebenar dan boleh merosakkan lebih banyak cip.",
+                explanation:
+                  "Mengubah semuanya mengaburkan punca sebenar dan boleh merosakkan lebih banyak cip.",
               },
             },
           },

@@ -1,9 +1,9 @@
-import { create } from 'zustand';
-import { persist, createJSONStorage } from 'zustand/middleware';
-import { DEFAULT_CAREER_ID, resolveCareerId } from '@/content/careers';
-import { syncProfileToSupabase } from '@/features/progression/sync';
+import { create } from "zustand";
+import { persist, createJSONStorage } from "zustand/middleware";
+import { DEFAULT_CAREER_ID, resolveCareerId } from "@/content/careers";
+import { syncProfileToSupabase } from "@/features/progression/sync";
 
-export type EducationLevel = 'Form 1' | 'Form 2' | 'Form 3';
+export type EducationLevel = "Form 1" | "Form 2" | "Form 3";
 
 export interface MinimalProfileState {
   nickname: string;
@@ -22,13 +22,13 @@ export interface MinimalProfileState {
     updated: Partial<
       Pick<
         MinimalProfileState,
-        | 'nickname'
-        | 'avatarChar'
-        | 'educationLevel'
-        | 'favouriteSubjects'
-        | 'activeCareerId'
-        | 'leaderboardOptIn'
-        | 'isOnboarded'
+        | "nickname"
+        | "avatarChar"
+        | "educationLevel"
+        | "favouriteSubjects"
+        | "activeCareerId"
+        | "leaderboardOptIn"
+        | "isOnboarded"
       >
     >
   ) => void;
@@ -37,10 +37,10 @@ export interface MinimalProfileState {
 export const useProfileStore = create<MinimalProfileState>()(
   persist(
     (set) => ({
-      nickname: 'Demo Student',
-      avatarChar: 'D',
-      educationLevel: 'Form 2',
-      favouriteSubjects: ['Mathematics', 'Computing & Tech'],
+      nickname: "Demo Student",
+      avatarChar: "D",
+      educationLevel: "Form 2",
+      favouriteSubjects: ["Mathematics", "Computing & Tech"],
       activeCareerId: DEFAULT_CAREER_ID,
       leaderboardOptIn: false,
       isOnboarded: false,
@@ -72,12 +72,10 @@ export const useProfileStore = create<MinimalProfileState>()(
         const dbPatch: Record<string, unknown> = {};
         if (updated.nickname !== undefined) dbPatch.username = updated.nickname;
         if (updated.avatarChar !== undefined) dbPatch.avatar_char = updated.avatarChar;
-        if (updated.educationLevel !== undefined)
-          dbPatch.education_level = updated.educationLevel;
+        if (updated.educationLevel !== undefined) dbPatch.education_level = updated.educationLevel;
         if (updated.favouriteSubjects !== undefined)
           dbPatch.favourite_subjects = updated.favouriteSubjects;
-        if (updated.activeCareerId !== undefined)
-          dbPatch.active_career_id = updated.activeCareerId;
+        if (updated.activeCareerId !== undefined) dbPatch.active_career_id = updated.activeCareerId;
         if (updated.leaderboardOptIn !== undefined)
           dbPatch.leaderboard_opt_in = updated.leaderboardOptIn;
 
@@ -87,7 +85,7 @@ export const useProfileStore = create<MinimalProfileState>()(
       },
     }),
     {
-      name: 'dreampath-profile',
+      name: "dreampath-profile",
       storage: createJSONStorage(() => localStorage),
       merge: (persisted, current) => {
         const merged = { ...current, ...(persisted as Partial<MinimalProfileState>) };

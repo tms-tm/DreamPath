@@ -1,21 +1,18 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { Wallet } from 'lucide-react';
-import { Badge, Button } from '@/components/ui';
-import { CAREERS, DEFAULT_CAREER_ID, getCareerById } from '@/content/careers';
-import { DREAMY_KB, getDreamyCareer } from '@/content/dreamy-kb';
-import { useSettingsStore } from '@/features/settings/useSettingsStore';
+import React from "react";
+import { Wallet } from "lucide-react";
+import { Badge, Button } from "@/components/ui";
+import { CAREERS, DEFAULT_CAREER_ID, getCareerById } from "@/content/careers";
+import { DREAMY_KB, getDreamyCareer } from "@/content/dreamy-kb";
+import { useSettingsStore } from "@/features/settings/useSettingsStore";
 
 interface SalaryCardProps {
   careerKey?: string;
   onCompareCareer?: (careerKey: string) => void;
 }
 
-export function SalaryCard({
-  careerKey = DEFAULT_CAREER_ID,
-  onCompareCareer,
-}: SalaryCardProps) {
+export function SalaryCard({ careerKey = DEFAULT_CAREER_ID, onCompareCareer }: SalaryCardProps) {
   const { locale } = useSettingsStore();
 
   const activeCareer = getCareerById(careerKey) ?? getCareerById(DEFAULT_CAREER_ID)!;
@@ -27,38 +24,38 @@ export function SalaryCard({
   const maxScale = Math.max(...CAREERS.map((c) => c.salaryRange.senior[1]));
 
   const rm = ([a, b]: [number, number]) =>
-    `RM ${a.toLocaleString('en-MY')} – RM ${b.toLocaleString('en-MY')}`;
-  const thousands = (n: number) => (n / 1000).toLocaleString('en-MY', { maximumFractionDigits: 1 });
+    `RM ${a.toLocaleString("en-MY")} – RM ${b.toLocaleString("en-MY")}`;
+  const thousands = (n: number) => (n / 1000).toLocaleString("en-MY", { maximumFractionDigits: 1 });
   const rmShort = ([a, b]: [number, number]) => `RM ${thousands(a)}k – ${thousands(b)}k`;
 
   const t = {
     en: {
       title: (name: string) => `Starting salary: ${name}`,
-      badge: 'Fresh graduate',
-      perMonth: 'per month, estimated base pay',
-      demand: 'Job market',
-      entry: 'Entry Level',
-      entryYears: '0–2 years',
-      mid: 'Mid Level',
-      midYears: '3–5 years',
-      senior: 'Senior Level',
-      seniorYears: '6+ years',
-      compareLabel: 'Compare with another track:',
-      sourcePrefix: 'Source:',
+      badge: "Fresh graduate",
+      perMonth: "per month, estimated base pay",
+      demand: "Job market",
+      entry: "Entry Level",
+      entryYears: "0–2 years",
+      mid: "Mid Level",
+      midYears: "3–5 years",
+      senior: "Senior Level",
+      seniorYears: "6+ years",
+      compareLabel: "Compare with another track:",
+      sourcePrefix: "Source:",
     },
     ms: {
       title: (name: string) => `Gaji permulaan: ${name}`,
-      badge: 'Graduan baharu',
-      perMonth: 'sebulan, anggaran gaji asas',
-      demand: 'Pasaran kerja',
-      entry: 'Peringkat Permulaan',
-      entryYears: '0–2 tahun',
-      mid: 'Peringkat Pertengahan',
-      midYears: '3–5 tahun',
-      senior: 'Peringkat Kanan',
-      seniorYears: '6+ tahun',
-      compareLabel: 'Bandingkan dengan laluan lain:',
-      sourcePrefix: 'Sumber:',
+      badge: "Graduan baharu",
+      perMonth: "sebulan, anggaran gaji asas",
+      demand: "Pasaran kerja",
+      entry: "Peringkat Permulaan",
+      entryYears: "0–2 tahun",
+      mid: "Peringkat Pertengahan",
+      midYears: "3–5 tahun",
+      senior: "Peringkat Kanan",
+      seniorYears: "6+ tahun",
+      compareLabel: "Bandingkan dengan laluan lain:",
+      sourcePrefix: "Sumber:",
     },
   }[locale];
 
@@ -68,21 +65,21 @@ export function SalaryCard({
       years: t.entryYears,
       range: s.entry,
       widthPct: Math.round((s.entry[1] / maxScale) * 100),
-      colorClass: 'bg-primary-container',
+      colorClass: "bg-primary-container",
     },
     {
       label: t.mid,
       years: t.midYears,
       range: s.mid,
       widthPct: Math.round((s.mid[1] / maxScale) * 100),
-      colorClass: 'bg-primary',
+      colorClass: "bg-primary",
     },
     {
       label: t.senior,
       years: t.seniorYears,
       range: s.senior,
       widthPct: Math.round((s.senior[1] / maxScale) * 100),
-      colorClass: 'bg-secondary',
+      colorClass: "bg-secondary",
     },
   ];
 
@@ -126,10 +123,8 @@ export function SalaryCard({
           <div key={row.label} className="space-y-1.5">
             <div className="flex items-center justify-between text-xs sm:text-sm">
               <span className="font-semibold text-on-surface">
-                {row.label}{' '}
-                <span className="font-normal text-on-surface-variant text-xs">
-                  ({row.years})
-                </span>
+                {row.label}{" "}
+                <span className="font-normal text-on-surface-variant text-xs">({row.years})</span>
               </span>
               <span className="font-bold text-on-surface">{rmShort(row.range)}</span>
             </div>

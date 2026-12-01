@@ -104,7 +104,8 @@ export const AI_DATA_SCIENTIST_QUIZZES: QuizContent[] = [
               {
                 label: "A",
                 text: "HTML",
-                explanation: "HTML membina struktur laman web dan tidak digunakan untuk melatih model.",
+                explanation:
+                  "HTML membina struktur laman web dan tidak digunakan untuk melatih model.",
               },
               { label: "B", text: "CSS", explanation: "CSS menggayakan laman web." },
               {
@@ -157,7 +158,8 @@ export const AI_DATA_SCIENTIST_QUIZZES: QuizContent[] = [
               {
                 label: "A",
                 text: "Untuk menyemak ia berfungsi pada kes baharu, bukan sekadar yang dihafal",
-                explanation: "Data baharu menunjukkan sama ada model benar-benar mempelajari corak.",
+                explanation:
+                  "Data baharu menunjukkan sama ada model benar-benar mempelajari corak.",
               },
               {
                 label: "B",
@@ -209,7 +211,8 @@ export const AI_DATA_SCIENTIST_QUIZZES: QuizContent[] = [
             ],
           },
           ms: {
-            question: "Jualan aiskrim dan kes selaran matahari meningkat serentak. Apakah yang patut anda katakan?",
+            question:
+              "Jualan aiskrim dan kes selaran matahari meningkat serentak. Apakah yang patut anda katakan?",
             options: [
               {
                 label: "A",
@@ -284,7 +287,8 @@ export const AI_DATA_SCIENTIST_QUIZZES: QuizContent[] = [
     i18n: {
       en: {
         title: "Statistics & Responsible AI",
-        description: "Practise averages, fairness, explaining accuracy, privacy, and data cleaning.",
+        description:
+          "Practise averages, fairness, explaining accuracy, privacy, and data cleaning.",
       },
       ms: {
         title: "Statistik & AI Bertanggungjawab",
@@ -323,7 +327,8 @@ export const AI_DATA_SCIENTIST_QUIZZES: QuizContent[] = [
         correctLabel: "A",
         i18n: {
           en: {
-            question: "A voice app often fails for students with different accents. What is the best fix?",
+            question:
+              "A voice app often fails for students with different accents. What is the best fix?",
             options: [
               {
                 label: "A",
@@ -348,7 +353,8 @@ export const AI_DATA_SCIENTIST_QUIZZES: QuizContent[] = [
             ],
           },
           ms: {
-            question: "Aplikasi suara kerap gagal bagi pelajar dengan loghat berbeza. Apakah penyelesaian terbaik?",
+            question:
+              "Aplikasi suara kerap gagal bagi pelajar dengan loghat berbeza. Apakah penyelesaian terbaik?",
             options: [
               {
                 label: "A",
@@ -405,7 +411,8 @@ export const AI_DATA_SCIENTIST_QUIZZES: QuizContent[] = [
             ],
           },
           ms: {
-            question: "Alat AI mencapai ketepatan 80% semasa ujian. Bagaimanakah anda menerangkannya?",
+            question:
+              "Alat AI mencapai ketepatan 80% semasa ujian. Bagaimanakah anda menerangkannya?",
             options: [
               {
                 label: "A",

@@ -1,15 +1,15 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { useRouter } from 'next/navigation';
-import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
-import { Badge, Button, Card } from '@/components/ui';
-import { SUBJECT_OPTIONS } from '@/content/onboarding-quiz';
-import type { SubjectId } from '@/content/schemas';
-import { OnboardingShell } from '@/features/onboarding/OnboardingShell';
-import { type FormLevel, useOnboardingDraft } from '@/features/onboarding/useOnboardingDraft';
+import React from "react";
+import { useRouter } from "next/navigation";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { Badge, Button, Card } from "@/components/ui";
+import { SUBJECT_OPTIONS } from "@/content/onboarding-quiz";
+import type { SubjectId } from "@/content/schemas";
+import { OnboardingShell } from "@/features/onboarding/OnboardingShell";
+import { type FormLevel, useOnboardingDraft } from "@/features/onboarding/useOnboardingDraft";
 
-const FORM_LEVELS: FormLevel[] = ['Form 1', 'Form 2', 'Form 3'];
+const FORM_LEVELS: FormLevel[] = ["Form 1", "Form 2", "Form 3"];
 
 export function AcademicProfileView() {
   const router = useRouter();
@@ -52,8 +52,8 @@ export function AcademicProfileView() {
                   onClick={() => setAcademicProfile({ educationLevel: level, favouriteSubjects })}
                   className={`p-3.5 rounded-xl border text-sm font-bold transition-all cursor-pointer ${
                     isSelected
-                      ? 'border-primary bg-primary-container text-on-primary-fixed shadow-soft'
-                      : 'border-hairline bg-surface-container-lowest text-on-surface hover:bg-surface-container-low'
+                      ? "border-primary bg-primary-container text-on-primary-fixed shadow-soft"
+                      : "border-hairline bg-surface-container-lowest text-on-surface hover:bg-surface-container-low"
                   }`}
                 >
                   {level}
@@ -66,7 +66,7 @@ export function AcademicProfileView() {
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-bold text-on-surface">2. Favourite Subjects (Pick 2–3)</h2>
-            <Badge variant={canContinue ? 'sage' : 'neutral'}>
+            <Badge variant={canContinue ? "sage" : "neutral"}>
               {favouriteSubjects.length} / 3 selected
             </Badge>
           </div>
@@ -83,8 +83,8 @@ export function AcademicProfileView() {
                   onClick={() => toggleSubject(subject)}
                   className={`p-3.5 rounded-xl border text-left text-sm font-semibold transition-all flex items-center justify-between cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
                     isSelected
-                      ? 'border-secondary bg-secondary-container text-on-secondary-fixed shadow-soft'
-                      : 'border-hairline bg-surface-container-lowest text-on-surface hover:bg-surface-container-low'
+                      ? "border-secondary bg-secondary-container text-on-secondary-fixed shadow-soft"
+                      : "border-hairline bg-surface-container-lowest text-on-surface hover:bg-surface-container-low"
                   }`}
                 >
                   <span>{subject}</span>
@@ -96,11 +96,11 @@ export function AcademicProfileView() {
         </div>
 
         <div className="flex items-center justify-between pt-2">
-          <Button variant="secondary" onClick={() => router.push('/onboarding')}>
+          <Button variant="secondary" onClick={() => router.push("/onboarding")}>
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>Back</span>
           </Button>
-          <Button disabled={!canContinue} onClick={() => router.push('/onboarding/invite')}>
+          <Button disabled={!canContinue} onClick={() => router.push("/onboarding/invite")}>
             <span>Continue</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Button>

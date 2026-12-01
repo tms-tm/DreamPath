@@ -1,18 +1,18 @@
-'use client';
+"use client";
 
-import React from 'react';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import React from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export function MobileNav() {
   const pathname = usePathname();
 
   const links = [
-    { label: 'Home', href: '/', icon: 'home' },
-    { label: 'Careers', href: '/paths', icon: 'explore' },
-    { label: 'Practice', href: '/modes', icon: 'school' },
-    { label: 'Leaderboard', href: '/leaderboard', icon: 'leaderboard' },
-    { label: 'Profile', href: '/profile', icon: 'person' },
+    { label: "Home", href: "/", icon: "home" },
+    { label: "Careers", href: "/paths", icon: "explore" },
+    { label: "Practice", href: "/modes", icon: "school" },
+    { label: "Leaderboard", href: "/leaderboard", icon: "leaderboard" },
+    { label: "Profile", href: "/profile", icon: "person" },
   ];
 
   return (
@@ -22,16 +22,14 @@ export function MobileNav() {
     >
       {links.map((item) => {
         const isActive =
-          pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href));
+          pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
         return (
           <Link
             key={item.href}
             href={item.href}
-            aria-current={isActive ? 'page' : undefined}
+            aria-current={isActive ? "page" : undefined}
             className={`flex flex-col items-center justify-center flex-1 py-1 min-h-[44px] min-w-[44px] rounded-xl transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
-              isActive
-                ? 'text-primary font-bold'
-                : 'text-on-surface-variant hover:text-on-surface'
+              isActive ? "text-primary font-bold" : "text-on-surface-variant hover:text-on-surface"
             }`}
           >
             <span className="material-symbols-outlined text-[20px]" aria-hidden="true">

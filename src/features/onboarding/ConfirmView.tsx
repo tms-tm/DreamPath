@@ -1,25 +1,23 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { useRouter } from 'next/navigation';
-import { ArrowLeft, CheckCircle2, Sparkles } from 'lucide-react';
-import { Badge, Button, Card } from '@/components/ui';
-import { CAREERS, getCareerById } from '@/content/careers';
-import { OnboardingShell } from '@/features/onboarding/OnboardingShell';
-import { useOnboardingDraft } from '@/features/onboarding/useOnboardingDraft';
-import { useProgressionStore } from '@/features/progression/useProgressionStore';
-import { useProfileStore } from '@/features/profile/useProfileStore';
+import React from "react";
+import { useRouter } from "next/navigation";
+import { ArrowLeft, CheckCircle2, Sparkles } from "lucide-react";
+import { Badge, Button, Card } from "@/components/ui";
+import { CAREERS, getCareerById } from "@/content/careers";
+import { OnboardingShell } from "@/features/onboarding/OnboardingShell";
+import { useOnboardingDraft } from "@/features/onboarding/useOnboardingDraft";
+import { useProgressionStore } from "@/features/progression/useProgressionStore";
+import { useProfileStore } from "@/features/profile/useProfileStore";
 
 export function ConfirmView() {
   const router = useRouter();
   const { educationLevel, favouriteSubjects, selectedCareerId, resetQuizAnswers } =
     useOnboardingDraft();
   const { setActiveCareer: setProgressionCareer } = useProgressionStore();
-  const { activeCareerId, setActiveCareer, setAcademicProfile, setIsOnboarded } =
-    useProfileStore();
+  const { activeCareerId, setActiveCareer, setAcademicProfile, setIsOnboarded } = useProfileStore();
 
-  const chosenCareer =
-    getCareerById(selectedCareerId ?? activeCareerId) ?? CAREERS[0];
+  const chosenCareer = getCareerById(selectedCareerId ?? activeCareerId) ?? CAREERS[0];
 
   const handleLaunchDashboard = () => {
     setIsOnboarded(true);
@@ -27,7 +25,7 @@ export function ConfirmView() {
     setActiveCareer(chosenCareer.id);
     setProgressionCareer(chosenCareer.id);
     resetQuizAnswers();
-    router.push('/');
+    router.push("/");
   };
 
   return (
@@ -59,16 +57,14 @@ export function ConfirmView() {
             <p className="text-xs font-semibold text-secondary">
               Estimated (MY): {chosenCareer.i18n.en.salaryRange}
             </p>
-            <p className="text-[11px] text-outline">
-              Source: {chosenCareer.i18n.en.salarySource}
-            </p>
+            <p className="text-[11px] text-outline">Source: {chosenCareer.i18n.en.salarySource}</p>
           </div>
         </div>
 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
           <Button
             variant="secondary"
-            onClick={() => router.push('/onboarding/results')}
+            onClick={() => router.push("/onboarding/results")}
             className="w-full sm:w-auto"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />

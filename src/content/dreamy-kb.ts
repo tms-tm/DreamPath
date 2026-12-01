@@ -138,7 +138,10 @@ const KNOWLEDGE: Record<string, CareerKnowledge> = {
     unis: ["um", "imu"],
     degree: {
       en: { name: "Bachelor of Nursing Science, then the LJM exam", duration: "4 years" },
-      ms: { name: "Sarjana Muda Sains Kejururawatan, kemudian peperiksaan LJM", duration: "4 tahun" },
+      ms: {
+        name: "Sarjana Muda Sains Kejururawatan, kemudian peperiksaan LJM",
+        duration: "4 tahun",
+      },
     },
   },
   "islamic-fintech-specialist": {
@@ -205,7 +208,10 @@ const KNOWLEDGE: Record<string, CareerKnowledge> = {
     },
     unis: ["utm", "uitm"],
     degree: {
-      en: { name: "Bachelor's in Civil Engineering or Construction Management", duration: "4 years" },
+      en: {
+        name: "Bachelor's in Civil Engineering or Construction Management",
+        duration: "4 years",
+      },
       ms: { name: "Sarjana Muda Kejuruteraan Awam atau Pengurusan Pembinaan", duration: "4 tahun" },
     },
   },

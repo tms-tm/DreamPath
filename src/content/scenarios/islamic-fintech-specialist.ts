@@ -32,7 +32,8 @@ export const ISLAMIC_FINTECH_SPECIALIST_SCENARIOS: ScenarioContent[] = [
             prompt: "Apakah yang patut dilakukan pasukan?",
             npcName: "Puan Zahra",
             npcRole: "Ketua Produk Syariah",
-            npcDialogue: "Pasukan pemasaran mahu menjanjikan keuntungan terjamin. Apakah nasihat anda?",
+            npcDialogue:
+              "Pasukan pemasaran mahu menjanjikan keuntungan terjamin. Apakah nasihat anda?",
           },
         },
         choices: [
@@ -46,12 +47,16 @@ export const ISLAMIC_FINTECH_SPECIALIST_SCENARIOS: ScenarioContent[] = [
             ],
             i18n: {
               en: {
-                label: "Explain the contract clearly, state that profit is not guaranteed, and get Shariah review before launch",
-                explanation: "Honest terms and Shariah review protect customers and keep the product compliant.",
+                label:
+                  "Explain the contract clearly, state that profit is not guaranteed, and get Shariah review before launch",
+                explanation:
+                  "Honest terms and Shariah review protect customers and keep the product compliant.",
               },
               ms: {
-                label: "Terangkan kontrak dengan jelas, nyatakan keuntungan tidak dijamin, dan dapatkan semakan Syariah sebelum pelancaran",
-                explanation: "Terma yang jujur dan semakan Syariah melindungi pelanggan serta memastikan produk patuh.",
+                label:
+                  "Terangkan kontrak dengan jelas, nyatakan keuntungan tidak dijamin, dan dapatkan semakan Syariah sebelum pelancaran",
+                explanation:
+                  "Terma yang jujur dan semakan Syariah melindungi pelanggan serta memastikan produk patuh.",
               },
             },
           },
@@ -59,17 +64,17 @@ export const ISLAMIC_FINTECH_SPECIALIST_SCENARIOS: ScenarioContent[] = [
             choiceId: "fin-case-1-bad",
             nextNodeId: "fin-case-1-fail",
             isCorrect: false,
-            skillImpacts: [
-              { skillId: "problem-solving", xp: 10, competencyDelta: 1 },
-            ],
+            skillImpacts: [{ skillId: "problem-solving", xp: 10, competencyDelta: 1 }],
             i18n: {
               en: {
                 label: "Advertise a guaranteed profit and put the conditions in tiny print",
-                explanation: "Misleading promises and hidden terms are unfair to customers and break trust.",
+                explanation:
+                  "Misleading promises and hidden terms are unfair to customers and break trust.",
               },
               ms: {
                 label: "Iklankan keuntungan terjamin dan letakkan syarat dalam tulisan halus",
-                explanation: "Janji mengelirukan dan terma tersembunyi tidak adil kepada pelanggan dan merosakkan kepercayaan.",
+                explanation:
+                  "Janji mengelirukan dan terma tersembunyi tidak adil kepada pelanggan dan merosakkan kepercayaan.",
               },
             },
           },

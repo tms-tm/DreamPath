@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import React, { useMemo } from 'react';
-import { useRouter } from 'next/navigation';
-import { ArrowRight, RotateCcw, Sparkles, Wallet } from 'lucide-react';
-import { Badge, Button, Card } from '@/components/ui';
-import { computeTraitScoresFromAnswers, matchCareers } from '@/lib/career-matching';
-import { OnboardingShell } from '@/features/onboarding/OnboardingShell';
-import { useOnboardingDraft } from '@/features/onboarding/useOnboardingDraft';
+import React, { useMemo } from "react";
+import { useRouter } from "next/navigation";
+import { ArrowRight, RotateCcw, Sparkles, Wallet } from "lucide-react";
+import { Badge, Button, Card } from "@/components/ui";
+import { computeTraitScoresFromAnswers, matchCareers } from "@/lib/career-matching";
+import { OnboardingShell } from "@/features/onboarding/OnboardingShell";
+import { useOnboardingDraft } from "@/features/onboarding/useOnboardingDraft";
 
 export function ResultsView() {
   const router = useRouter();
@@ -23,12 +23,12 @@ export function ResultsView() {
 
   const handleChoose = (careerId: string) => {
     setSelectedCareerId(careerId);
-    router.push('/onboarding/confirm');
+    router.push("/onboarding/confirm");
   };
 
   const handleRetake = () => {
     resetQuizAnswers();
-    router.push('/onboarding/quiz');
+    router.push("/onboarding/quiz");
   };
 
   return (
@@ -39,16 +39,16 @@ export function ResultsView() {
     >
       <div className="space-y-4">
         {top3.map((item, idx) => {
-          const rankLabel = idx === 0 ? '#1 Best Match' : `#${idx + 1} Match`;
+          const rankLabel = idx === 0 ? "#1 Best Match" : `#${idx + 1} Match`;
           return (
             <Card
               key={item.career.id}
-              variant={idx === 0 ? 'elevated' : 'default'}
+              variant={idx === 0 ? "elevated" : "default"}
               className="space-y-4"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <Badge variant={idx === 0 ? 'sky' : 'neutral'}>
+                  <Badge variant={idx === 0 ? "sky" : "neutral"}>
                     {idx === 0 && <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />}
                     <span>{rankLabel}</span>
                   </Badge>
@@ -79,7 +79,7 @@ export function ResultsView() {
 
               <div className="pt-2 flex justify-end">
                 <Button
-                  variant={idx === 0 ? 'primary' : 'secondary'}
+                  variant={idx === 0 ? "primary" : "secondary"}
                   onClick={() => handleChoose(item.career.id)}
                 >
                   <span>Choose This Career</span>

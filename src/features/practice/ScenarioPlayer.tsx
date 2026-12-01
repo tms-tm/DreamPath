@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import React, { useMemo, useState } from 'react';
-import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
+import React, { useMemo, useState } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -11,28 +11,28 @@ import {
   RotateCcw,
   Star,
   XCircle,
-} from 'lucide-react';
-import { Badge, Button, Card, PageHeader } from '@/components/ui';
-import { getScenariosByCareer, getScenarioById, SCENARIOS } from '@/content/scenarios';
-import { getDictionary, pickLocalized, type Locale } from '@/lib/i18n';
-import { useProgressionStore } from '@/features/progression/useProgressionStore';
+} from "lucide-react";
+import { Badge, Button, Card, PageHeader } from "@/components/ui";
+import { getScenariosByCareer, getScenarioById, SCENARIOS } from "@/content/scenarios";
+import { getDictionary, pickLocalized, type Locale } from "@/lib/i18n";
+import { useProgressionStore } from "@/features/progression/useProgressionStore";
 import {
   applyScenarioChoice,
   computeScenarioTotalXp,
   createInitialScenarioSession,
   getScenarioNode,
   type ScenarioSessionState,
-} from '@/features/practice/logic';
+} from "@/features/practice/logic";
 
 export function ScenarioPlayer() {
   const searchParams = useSearchParams();
   const { profile, completedActivityIds, completeActivity } = useProgressionStore();
 
-  const locale: Locale = searchParams.get('lang') === 'ms' ? 'ms' : 'en';
+  const locale: Locale = searchParams.get("lang") === "ms" ? "ms" : "en";
   const dict = getDictionary(locale);
 
-  const requestedCareer = searchParams.get('career') || profile.activeCareerId;
-  const requestedId = searchParams.get('id');
+  const requestedCareer = searchParams.get("career") || profile.activeCareerId;
+  const requestedId = searchParams.get("id");
 
   const availableScenarios = useMemo(() => {
     const byCareer = getScenariosByCareer(requestedCareer);
@@ -40,14 +40,13 @@ export function ScenarioPlayer() {
   }, [requestedCareer]);
 
   const [selectedId, setSelectedId] = useState<string | null>(requestedId);
-  const scenario =
-    (selectedId ? getScenarioById(selectedId) : undefined) ?? availableScenarios[0];
+  const scenario = (selectedId ? getScenarioById(selectedId) : undefined) ?? availableScenarios[0];
 
   const [session, setSession] = useState<ScenarioSessionState>(() =>
     scenario
       ? createInitialScenarioSession(scenario)
       : {
-          currentNodeId: '',
+          currentNodeId: "",
           visitedChoiceIds: [],
           accumulatedImpacts: [],
           lastChoice: null,
@@ -87,7 +86,7 @@ export function ScenarioPlayer() {
     setSession(nextSession);
 
     const nextNode = getScenarioNode(scenario, nextSession.currentNodeId);
-    if (nextNode?.type === 'terminal') {
+    if (nextNode?.type === "terminal") {
       const totalXp = computeScenarioTotalXp(nextSession, nextNode);
       const result = completeActivity({
         activityId: scenario.id,
@@ -121,7 +120,7 @@ export function ScenarioPlayer() {
               <Button
                 key={item.id}
                 size="sm"
-                variant={item.id === scenario.id ? 'primary' : 'secondary'}
+                variant={item.id === scenario.id ? "primary" : "secondary"}
                 onClick={() => handleSelectScenario(item.id)}
               >
                 {pickLocalized(item.i18n, locale).title}
@@ -179,7 +178,7 @@ export function ScenarioPlayer() {
         </Card>
       )}
 
-      {currentNode && nodeI18n && currentNode.type !== 'terminal' && (
+      {currentNode && nodeI18n && currentNode.type !== "terminal" && (
         <Card className="space-y-5">
           {nodeI18n.npcDialogue && (
             <div className="flex items-start gap-3 p-4 rounded-xl bg-surface-container-low border border-hairline">
@@ -191,7 +190,7 @@ export function ScenarioPlayer() {
                   {nodeI18n.npcName}
                   {nodeI18n.npcRole ? (
                     <span className="font-normal text-on-surface-variant">
-                      {' '}
+                      {" "}
                       · {nodeI18n.npcRole}
                     </span>
                   ) : null}
@@ -248,7 +247,7 @@ export function ScenarioPlayer() {
         </Card>
       )}
 
-      {currentNode && currentNode.type === 'terminal' && currentNode.terminalOutcome && (
+      {currentNode && currentNode.type === "terminal" && currentNode.terminalOutcome && (
         <Card variant="elevated" className="space-y-5">
           <div className="flex items-center justify-between flex-wrap gap-3">
             <div className="flex items-center gap-1.5">
@@ -263,7 +262,7 @@ export function ScenarioPlayer() {
                 {currentNode.terminalOutcome.stars}/3 {dict.practice.starsEarned}
               </span>
             </div>
-            <Badge variant={awardedXp && awardedXp > 0 ? 'sage' : 'neutral'}>
+            <Badge variant={awardedXp && awardedXp > 0 ? "sage" : "neutral"}>
               +{awardedXp ?? 0} {dict.common.xpLabel}
             </Badge>
           </div>

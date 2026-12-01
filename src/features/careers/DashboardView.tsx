@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import Link from 'next/link';
+import React, { useState } from "react";
+import Link from "next/link";
 import {
   ArrowRight,
   Award,
@@ -17,11 +17,11 @@ import {
   ThumbsUp,
   Wallet,
   Zap,
-} from 'lucide-react';
-import { Badge, Button, Card, ProgressBar } from '@/components/ui';
-import { CAREERS, getCareerById } from '@/content/careers';
-import { DAILY_QUEST_XP, XP_PER_LEVEL } from '@/features/progression/math';
-import { useProgressionStore } from '@/features/progression/useProgressionStore';
+} from "lucide-react";
+import { Badge, Button, Card, ProgressBar } from "@/components/ui";
+import { CAREERS, getCareerById } from "@/content/careers";
+import { DAILY_QUEST_XP, XP_PER_LEVEL } from "@/features/progression/math";
+import { useProgressionStore } from "@/features/progression/useProgressionStore";
 
 export function DashboardView() {
   const {
@@ -36,7 +36,7 @@ export function DashboardView() {
 
   const [questStarted, setQuestStarted] = useState(false);
   const isQuestDone =
-    completedQuests.includes('quest-btn-1') || completedActivityIds.includes('quest-btn-1');
+    completedQuests.includes("quest-btn-1") || completedActivityIds.includes("quest-btn-1");
 
   const activeCareer = getCareerById(profile.activeCareerId) ?? CAREERS[0];
   const xpIntoCurrentLevel = totalXp % XP_PER_LEVEL;
@@ -44,11 +44,11 @@ export function DashboardView() {
   const levelProgressPct = Math.round((xpIntoCurrentLevel / XP_PER_LEVEL) * 100);
 
   const skillEntries = [
-    { key: 'problem-solving' as const, label: 'Problem Solving', tone: 'primary' as const },
-    { key: 'javascript' as const, label: 'JavaScript', tone: 'secondary' as const },
-    { key: 'html-css' as const, label: 'HTML & CSS', tone: 'primary' as const },
-    { key: 'communication' as const, label: 'Communication', tone: 'tertiary' as const },
-    { key: 'accessibility' as const, label: 'Accessibility', tone: 'secondary' as const },
+    { key: "problem-solving" as const, label: "Problem Solving", tone: "primary" as const },
+    { key: "javascript" as const, label: "JavaScript", tone: "secondary" as const },
+    { key: "html-css" as const, label: "HTML & CSS", tone: "primary" as const },
+    { key: "communication" as const, label: "Communication", tone: "tertiary" as const },
+    { key: "accessibility" as const, label: "Accessibility", tone: "secondary" as const },
   ];
 
   const handleStartDailyQuest = () => {
@@ -56,12 +56,15 @@ export function DashboardView() {
   };
 
   const handleFinishQuest = () => {
-    completeQuest('quest-btn-1', DAILY_QUEST_XP);
+    completeQuest("quest-btn-1", DAILY_QUEST_XP);
     setQuestStarted(false);
   };
 
   return (
-    <div className="space-y-7 max-w-7xl mx-auto w-full animate-fade-in" data-purpose="dashboard-main-content">
+    <div
+      className="space-y-7 max-w-7xl mx-auto w-full animate-fade-in"
+      data-purpose="dashboard-main-content"
+    >
       {/* Stat Summary Row */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-5" data-purpose="stat-metrics">
         <Card className="p-5 hover:shadow-card transition-shadow">
@@ -93,12 +96,10 @@ export function DashboardView() {
             </div>
             <div>
               <div className="text-xl font-bold text-on-surface">
-                RM {simulatedSalary.toLocaleString()}{' '}
+                RM {simulatedSalary.toLocaleString()}{" "}
                 <span className="text-xs font-normal text-on-surface-variant">/mo</span>
               </div>
-              <p className="text-xs font-medium text-on-surface-variant mt-0.5">
-                Estimated (MY)
-              </p>
+              <p className="text-xs font-medium text-on-surface-variant mt-0.5">Estimated (MY)</p>
             </div>
           </div>
           <Badge variant="sage">{activeCareer.i18n.en.title}</Badge>
@@ -174,20 +175,21 @@ export function DashboardView() {
                 </Badge>
                 <Badge variant="sky">+{DAILY_QUEST_XP} XP</Badge>
               </div>
-              <Badge variant="sage">{isQuestDone ? 'Completed' : 'Ready'}</Badge>
+              <Badge variant="sage">{isQuestDone ? "Completed" : "Ready"}</Badge>
             </div>
 
             <div>
               <h3 className="text-lg font-bold text-on-surface">Fix the Missing Button</h3>
               <p className="mt-1 text-xs md:text-sm text-on-surface-variant leading-relaxed">
-                Inspect a responsive UI layout bug in the frontend simulation sandbox and restore the primary CTA button state.
+                Inspect a responsive UI layout bug in the frontend simulation sandbox and restore
+                the primary CTA button state.
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5 pt-1">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-surface-container-low border border-hairline text-xs font-medium text-on-surface-variant">
-                <Clock className="w-3.5 h-3.5 text-on-surface-variant" aria-hidden="true" />
-                +{DAILY_QUEST_XP} XP · ~5 min
+                <Clock className="w-3.5 h-3.5 text-on-surface-variant" aria-hidden="true" />+
+                {DAILY_QUEST_XP} XP · ~5 min
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-surface-container-low border border-hairline text-xs font-medium text-on-surface-variant">
                 <Code2 className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
@@ -199,7 +201,7 @@ export function DashboardView() {
               <div className="flex items-center justify-between text-xs font-semibold text-on-surface mb-1.5">
                 <span>Daily Progress</span>
                 <span className="text-on-surface-variant font-medium">
-                  {isQuestDone ? '1/1 Quests Done' : '0/1 Quest'}
+                  {isQuestDone ? "1/1 Quests Done" : "0/1 Quest"}
                 </span>
               </div>
               <ProgressBar value={isQuestDone ? 100 : 0} label="Daily quest progress" />
@@ -211,7 +213,8 @@ export function DashboardView() {
                   Interactive Front-End Sandbox
                 </div>
                 <div className="p-3 bg-inverse-surface text-secondary-container font-mono text-xs rounded-lg">
-                  &lt;button type=&quot;submit&quot; aria-label=&quot;Join Study Club&quot;&gt;Join Study Club&lt;/button&gt;
+                  &lt;button type=&quot;submit&quot; aria-label=&quot;Join Study Club&quot;&gt;Join
+                  Study Club&lt;/button&gt;
                 </div>
                 <Button onClick={handleFinishQuest} className="w-full" size="sm">
                   <Check className="w-4 h-4" aria-hidden="true" />
@@ -271,7 +274,7 @@ export function DashboardView() {
                     Key SPM Subjects
                   </span>
                   <p className="text-xs md:text-sm font-semibold text-on-surface">
-                    {activeCareer.i18n.en.spmSubjects.slice(0, 3).join(', ')}
+                    {activeCareer.i18n.en.spmSubjects.slice(0, 3).join(", ")}
                   </p>
                 </div>
               </div>
@@ -285,7 +288,7 @@ export function DashboardView() {
                     Malaysian Universities
                   </span>
                   <p className="text-xs md:text-sm font-semibold text-on-surface">
-                    {activeCareer.i18n.en.uniExamples.join(', ')}
+                    {activeCareer.i18n.en.uniExamples.join(", ")}
                   </p>
                 </div>
               </div>
@@ -305,7 +308,10 @@ export function DashboardView() {
       </section>
 
       {/* Bottom Two Column Grid */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 gap-6" data-purpose="skills-and-recommendations">
+      <section
+        className="grid grid-cols-1 lg:grid-cols-2 gap-6"
+        data-purpose="skills-and-recommendations"
+      >
         <Card className="flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-2.5 mb-1">

@@ -5,11 +5,7 @@ import type {
   ScenarioNodeContent,
   SkillIdSchema,
 } from "@/content/schemas";
-import {
-  computeQuizStars,
-  computeQuizXp,
-  type SkillImpact,
-} from "@/features/progression/math";
+import { computeQuizStars, computeQuizXp, type SkillImpact } from "@/features/progression/math";
 import type { z } from "zod";
 
 export type PracticeSkillId = z.infer<typeof SkillIdSchema>;

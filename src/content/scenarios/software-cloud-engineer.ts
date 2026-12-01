@@ -122,7 +122,8 @@ return db.query(sql);`,
               },
               ms: {
                 label: "Cincang (hash) kata laluan dengan salt menggunakan bcrypt atau Argon2",
-                explanation: "Pencincangan dengan salt melindungi kata laluan walaupun pangkalan data bocor.",
+                explanation:
+                  "Pencincangan dengan salt melindungi kata laluan walaupun pangkalan data bocor.",
               },
             },
           },
@@ -161,7 +162,8 @@ return db.query(sql);`,
             },
             ms: {
               title: "Pencerobohan Berjaya Dihalang!",
-              summary: "Anda mengamankan log masuk dengan pernyataan berparameter dan pencincangan bersalt.",
+              summary:
+                "Anda mengamankan log masuk dengan pernyataan berparameter dan pencincangan bersalt.",
             },
           },
         },
@@ -183,7 +185,8 @@ return db.query(sql);`,
             },
             ms: {
               title: "Pembetulan Separa Dilancarkan",
-              summary: "Anda menghentikan suntikan SQL, namun kata laluan mesti sentiasa dicincang.",
+              summary:
+                "Anda menghentikan suntikan SQL, namun kata laluan mesti sentiasa dicincang.",
             },
           },
         },
@@ -205,7 +208,8 @@ return db.query(sql);`,
             },
             ms: {
               title: "Kerentanan Masih Wujud",
-              summary: "Memendekkan kata laluan melemahkan keselamatan. Asingkan kod SQL daripada input.",
+              summary:
+                "Memendekkan kata laluan melemahkan keselamatan. Asingkan kod SQL daripada input.",
             },
           },
         },
@@ -236,16 +240,19 @@ return db.query(sql);`,
         type: "decision",
         i18n: {
           en: {
-            prompt: "The button is currently a `<div onClick={pay}>`. What should you replace it with?",
+            prompt:
+              "The button is currently a `<div onClick={pay}>`. What should you replace it with?",
             npcName: "Farid",
             npcRole: "Frontend Lead",
-            npcDialogue: "Keyboard Tab skips right over this control. How do we make it accessible?",
+            npcDialogue:
+              "Keyboard Tab skips right over this control. How do we make it accessible?",
           },
           ms: {
             prompt: "Butang itu kini menggunakan `<div onClick={pay}>`. Apakah pengganti terbaik?",
             npcName: "Farid",
             npcRole: "Ketua Antara Muka",
-            npcDialogue: "Kekunci Tab melangkau kawalan ini. Bagaimanakah menjadikannya mesra aksesibiliti?",
+            npcDialogue:
+              "Kekunci Tab melangkau kawalan ini. Bagaimanakah menjadikannya mesra aksesibiliti?",
           },
         },
         choices: [
@@ -259,12 +266,14 @@ return db.query(sql);`,
             ],
             i18n: {
               en: {
-                label: "Use a semantic `<button type=\"button\">` with visible focus ring",
-                explanation: "Native buttons support Tab, Enter, Space, and screen readers out of the box.",
+                label: 'Use a semantic `<button type="button">` with visible focus ring',
+                explanation:
+                  "Native buttons support Tab, Enter, Space, and screen readers out of the box.",
               },
               ms: {
-                label: "Gunakan `<button type=\"button\">` semantik dengan garis fokus jelas",
-                explanation: "Butang asli menyokong Tab, Enter, Space, dan pembaca skrin secara automatik.",
+                label: 'Gunakan `<button type="button">` semantik dengan garis fokus jelas',
+                explanation:
+                  "Butang asli menyokong Tab, Enter, Space, dan pembaca skrin secara automatik.",
               },
             },
           },
@@ -276,7 +285,8 @@ return db.query(sql);`,
             i18n: {
               en: {
                 label: "Keep the `<div>` and remove the outline on focus",
-                explanation: "Removing focus outlines hides keyboard location and hurts accessibility.",
+                explanation:
+                  "Removing focus outlines hides keyboard location and hurts accessibility.",
               },
               ms: {
                 label: "Kekalkan `<div>` dan buang garis fokus",
@@ -303,7 +313,8 @@ return db.query(sql);`,
             },
             ms: {
               title: "Pembetulan Mesra Aksesibiliti Berjaya!",
-              summary: "Semua pelajar kini boleh melengkapkan bayaran menggunakan sentuhan, tetikus, atau papan kekunci.",
+              summary:
+                "Semua pelajar kini boleh melengkapkan bayaran menggunakan sentuhan, tetikus, atau papan kekunci.",
             },
           },
         },
@@ -325,7 +336,8 @@ return db.query(sql);`,
             },
             ms: {
               title: "Pengguna Papan Kekunci Masih Terhalang",
-              summary: "Sentiasa gunakan elemen `<button>` asli dan kekalkan garis fokus yang jelas.",
+              summary:
+                "Sentiasa gunakan elemen `<button>` asli dan kekalkan garis fokus yang jelas.",
             },
           },
         },
@@ -359,7 +371,8 @@ return db.query(sql);`,
             prompt: "Which combination makes the search fast and smooth?",
             npcName: "Maya Chen",
             npcRole: "Senior Engineer",
-            npcDialogue: "Typing 'biology' currently triggers 7 heavy database queries in 1 second!",
+            npcDialogue:
+              "Typing 'biology' currently triggers 7 heavy database queries in 1 second!",
           },
           ms: {
             prompt: "Gabungan manakah yang menjadikan carian pantas dan lancar?",
@@ -380,11 +393,13 @@ return db.query(sql);`,
             i18n: {
               en: {
                 label: "Debounce input by 250ms and paginate results on the server",
-                explanation: "Debouncing cuts unnecessary requests and pagination limits payload size.",
+                explanation:
+                  "Debouncing cuts unnecessary requests and pagination limits payload size.",
               },
               ms: {
                 label: "Lengah input (debounce) 250ms dan hadkan halaman keputusan di pelayan",
-                explanation: "Debounce mengurangkan permintaan tidak perlu dan penomboran mengehadkan saiz data.",
+                explanation:
+                  "Debounce mengurangkan permintaan tidak perlu dan penomboran mengehadkan saiz data.",
               },
             },
           },
@@ -423,7 +438,8 @@ return db.query(sql);`,
             },
             ms: {
               title: "Carian Dioptimumkan!",
-              summary: "Debounce dan penomboran pelayan mengurangkan beban pelayan dan mempercepatkan carian.",
+              summary:
+                "Debounce dan penomboran pelayan mengurangkan beban pelayan dan mempercepatkan carian.",
             },
           },
         },
@@ -445,7 +461,8 @@ return db.query(sql);`,
             },
             ms: {
               title: "Ciri Dibuang dan Bukannya Dibaiki",
-              summary: "Cuba gunakan debounce pada input dan pulangkan halaman keputusan yang lebih kecil.",
+              summary:
+                "Cuba gunakan debounce pada input dan pulangkan halaman keputusan yang lebih kecil.",
             },
           },
         },

@@ -7,11 +7,13 @@ export const DATA_ANALYTICS_BI_QUIZZES: QuizContent[] = [
     i18n: {
       en: {
         title: "Data Reporting Basics",
-        description: "Test chart choice, SQL filtering, averages, readable charts, and clear reporting.",
+        description:
+          "Test chart choice, SQL filtering, averages, readable charts, and clear reporting.",
       },
       ms: {
         title: "Asas Pelaporan Data",
-        description: "Uji pemilihan carta, penapisan SQL, purata, carta mudah dibaca, dan pelaporan jelas.",
+        description:
+          "Uji pemilihan carta, penapisan SQL, purata, carta mudah dibaca, dan pelaporan jelas.",
       },
     },
     questions: [
@@ -206,7 +208,8 @@ export const DATA_ANALYTICS_BI_QUIZZES: QuizContent[] = [
             ],
           },
           ms: {
-            question: "Pengurus bertanya apa yang ditunjukkan papan pemuka anda. Apakah jawapan terbaik?",
+            question:
+              "Pengurus bertanya apa yang ditunjukkan papan pemuka anda. Apakah jawapan terbaik?",
             options: [
               {
                 label: "A",

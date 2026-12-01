@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import Link from 'next/link';
+import React, { useState } from "react";
+import Link from "next/link";
 
 interface NotificationItem {
   id: string;
-  category: 'job' | 'fair' | 'uni';
+  category: "job" | "fair" | "uni";
   categoryLabel: string;
   categoryColor: { bg: string; text: string };
   time: string;
@@ -19,87 +19,91 @@ interface NotificationItem {
 
 const NOTIFICATIONS: NotificationItem[] = [
   {
-    id: '1',
-    category: 'job',
-    categoryLabel: 'Open Job',
-    categoryColor: { bg: '#dcebfe', text: '#2563eb' },
-    time: '20m ago',
-    title: 'Junior Front-End Intern at Grab Malaysia — Applications open until 15 Dec',
+    id: "1",
+    category: "job",
+    categoryLabel: "Open Job",
+    categoryColor: { bg: "#dcebfe", text: "#2563eb" },
+    time: "20m ago",
+    title: "Junior Front-End Intern at Grab Malaysia — Applications open until 15 Dec",
     description:
-      'Grab Malaysia is looking for secondary school graduates and pre-university interns interested in web design and front-end work in Petaling Jaya.',
-    meta: ['Petaling Jaya', 'Allowance: RM 1,200/mo', 'Hybrid'],
+      "Grab Malaysia is looking for secondary school graduates and pre-university interns interested in web design and front-end work in Petaling Jaya.",
+    meta: ["Petaling Jaya", "Allowance: RM 1,200/mo", "Hybrid"],
     unread: true,
-    ctaText: 'View Alert Details',
+    ctaText: "View Alert Details",
     ctaPrimary: true,
   },
   {
-    id: '2',
-    category: 'fair',
-    categoryLabel: 'Career Fair',
-    categoryColor: { bg: '#fef3c7', text: '#b45309' },
-    time: '2h ago',
-    title: 'KL STEM & Tech Career Fair 2026 — Meet 30+ employers at KLCC this Saturday',
+    id: "2",
+    category: "fair",
+    categoryLabel: "Career Fair",
+    categoryColor: { bg: "#fef3c7", text: "#b45309" },
+    time: "2h ago",
+    title: "KL STEM & Tech Career Fair 2026 — Meet 30+ employers at KLCC this Saturday",
     description:
-      'Talk with tech mentors, try flight simulators, and learn about Malaysian university pathways in Halls 4 and 5.',
-    meta: ['Hosted by Ministry of Higher Education & Malaysia Digital Economy Corporation'],
+      "Talk with tech mentors, try flight simulators, and learn about Malaysian university pathways in Halls 4 and 5.",
+    meta: ["Hosted by Ministry of Higher Education & Malaysia Digital Economy Corporation"],
     unread: true,
-    ctaText: 'View Fair Schedule →',
+    ctaText: "View Fair Schedule →",
   },
   {
-    id: '3',
-    category: 'uni',
-    categoryLabel: 'University Open Day',
-    categoryColor: { bg: '#dcfce7', text: '#15803d' },
-    time: '1d ago',
-    title: 'Universiti Malaya Open Day — Explore Computer Science & Engineering faculties',
+    id: "3",
+    category: "uni",
+    categoryLabel: "University Open Day",
+    categoryColor: { bg: "#dcfce7", text: "#15803d" },
+    time: "1d ago",
+    title: "Universiti Malaya Open Day — Explore Computer Science & Engineering faculties",
     description:
-      'Join guided campus tours, software engineering degree briefings, and counsellor Q&A sessions at Pantai Valley.',
-    meta: ['Free entry · Shuttle buses from KL Sentral & Universiti LRT'],
+      "Join guided campus tours, software engineering degree briefings, and counsellor Q&A sessions at Pantai Valley.",
+    meta: ["Free entry · Shuttle buses from KL Sentral & Universiti LRT"],
     unread: true,
-    ctaText: 'Register for Tour →',
+    ctaText: "Register for Tour →",
   },
   {
-    id: '4',
-    category: 'job',
-    categoryLabel: 'Open Job',
-    categoryColor: { bg: '#dcebfe', text: '#2563eb' },
-    time: '3d ago · Read',
-    title: 'Part-time Digital Design Assistant at Axiata Digital — Petaling Jaya',
+    id: "4",
+    category: "job",
+    categoryLabel: "Open Job",
+    categoryColor: { bg: "#dcebfe", text: "#2563eb" },
+    time: "3d ago · Read",
+    title: "Part-time Digital Design Assistant at Axiata Digital — Petaling Jaya",
     description:
-      'Flexible hours for SPM and STPM students building a portfolio in UI layout and digital graphics.',
-    meta: ['Petaling Jaya · Part-Time · Remote Friendly'],
+      "Flexible hours for SPM and STPM students building a portfolio in UI layout and digital graphics.",
+    meta: ["Petaling Jaya · Part-Time · Remote Friendly"],
     unread: false,
-    ctaText: 'View Details →',
+    ctaText: "View Details →",
   },
 ];
 
 export default function NotificationCenterPage() {
-  const [filter, setFilter] = useState<'all' | 'unread' | 'job' | 'fair' | 'uni'>('all');
+  const [filter, setFilter] = useState<"all" | "unread" | "job" | "fair" | "uni">("all");
   const [items, setItems] = useState<NotificationItem[]>(NOTIFICATIONS);
 
   const handleMarkAllAsRead = () => {
-    setItems((prev) => prev.map((item) => ({ ...item, unread: false, time: item.time.replace(/ · Read/, '') + ' · Read' })));
+    setItems((prev) =>
+      prev.map((item) => ({
+        ...item,
+        unread: false,
+        time: item.time.replace(/ · Read/, "") + " · Read",
+      }))
+    );
   };
 
   const filteredItems = items.filter((item) => {
-    if (filter === 'all') return true;
-    if (filter === 'unread') return item.unread;
+    if (filter === "all") return true;
+    if (filter === "unread") return item.unread;
     return item.category === filter;
   });
 
   const unreadCount = items.filter((i) => i.unread).length;
-  const jobCount = items.filter((i) => i.category === 'job').length;
-  const fairCount = items.filter((i) => i.category === 'fair').length;
-  const uniCount = items.filter((i) => i.category === 'uni').length;
+  const jobCount = items.filter((i) => i.category === "job").length;
+  const fairCount = items.filter((i) => i.category === "fair").length;
+  const uniCount = items.filter((i) => i.category === "uni").length;
 
   return (
     <div className="max-w-6xl w-full mx-auto space-y-7 pb-24 animate-fade-in py-2">
       {/* Header Title & Action Controls */}
       <section className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#16212d]">
-            Notification Center
-          </h1>
+          <h1 className="text-2xl font-bold tracking-tight text-[#16212d]">Notification Center</h1>
           <p className="text-sm text-[#6c7787] mt-1 font-medium">
             Stay updated on job opportunities, fairs, and university open days.
           </p>
@@ -121,22 +125,22 @@ export default function NotificationCenterPage() {
       {/* Category Filter Tabs */}
       <div className="flex items-center gap-2 overflow-x-auto pb-1">
         <button
-          onClick={() => setFilter('all')}
+          onClick={() => setFilter("all")}
           className={`px-4 py-1.5 rounded-full text-xs font-bold transition-colors shrink-0 cursor-pointer ${
-            filter === 'all'
-              ? 'bg-[#c5dcfa] text-[#1e3a8a]'
-              : 'bg-white/70 border border-[#e3dfc8] text-[#475569] hover:bg-white'
+            filter === "all"
+              ? "bg-[#c5dcfa] text-[#1e3a8a]"
+              : "bg-white/70 border border-[#e3dfc8] text-[#475569] hover:bg-white"
           }`}
         >
           All Alerts ({items.length})
         </button>
 
         <button
-          onClick={() => setFilter('unread')}
+          onClick={() => setFilter("unread")}
           className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold transition-colors shrink-0 cursor-pointer ${
-            filter === 'unread'
-              ? 'bg-[#c5dcfa] text-[#1e3a8a]'
-              : 'bg-white/70 border border-[#e3dfc8] text-[#475569] hover:bg-white'
+            filter === "unread"
+              ? "bg-[#c5dcfa] text-[#1e3a8a]"
+              : "bg-white/70 border border-[#e3dfc8] text-[#475569] hover:bg-white"
           }`}
         >
           <span className="w-2 h-2 rounded-full bg-[#3b82f6]"></span>
@@ -144,33 +148,33 @@ export default function NotificationCenterPage() {
         </button>
 
         <button
-          onClick={() => setFilter('job')}
+          onClick={() => setFilter("job")}
           className={`px-4 py-1.5 rounded-full text-xs font-bold transition-colors shrink-0 cursor-pointer ${
-            filter === 'job'
-              ? 'bg-[#c5dcfa] text-[#1e3a8a]'
-              : 'bg-white/70 border border-[#e3dfc8] text-[#475569] hover:bg-white'
+            filter === "job"
+              ? "bg-[#c5dcfa] text-[#1e3a8a]"
+              : "bg-white/70 border border-[#e3dfc8] text-[#475569] hover:bg-white"
           }`}
         >
           Open Jobs ({jobCount})
         </button>
 
         <button
-          onClick={() => setFilter('fair')}
+          onClick={() => setFilter("fair")}
           className={`px-4 py-1.5 rounded-full text-xs font-bold transition-colors shrink-0 cursor-pointer ${
-            filter === 'fair'
-              ? 'bg-[#c5dcfa] text-[#1e3a8a]'
-              : 'bg-white/70 border border-[#e3dfc8] text-[#475569] hover:bg-white'
+            filter === "fair"
+              ? "bg-[#c5dcfa] text-[#1e3a8a]"
+              : "bg-white/70 border border-[#e3dfc8] text-[#475569] hover:bg-white"
           }`}
         >
           Career Fairs ({fairCount})
         </button>
 
         <button
-          onClick={() => setFilter('uni')}
+          onClick={() => setFilter("uni")}
           className={`px-4 py-1.5 rounded-full text-xs font-bold transition-colors shrink-0 cursor-pointer ${
-            filter === 'uni'
-              ? 'bg-[#c5dcfa] text-[#1e3a8a]'
-              : 'bg-white/70 border border-[#e3dfc8] text-[#475569] hover:bg-white'
+            filter === "uni"
+              ? "bg-[#c5dcfa] text-[#1e3a8a]"
+              : "bg-white/70 border border-[#e3dfc8] text-[#475569] hover:bg-white"
           }`}
         >
           University Open Days ({uniCount})
@@ -203,9 +207,7 @@ export default function NotificationCenterPage() {
               </div>
 
               {/* Title */}
-              <h3 className="text-base font-bold text-[#16212d] tracking-tight">
-                {item.title}
-              </h3>
+              <h3 className="text-base font-bold text-[#16212d] tracking-tight">{item.title}</h3>
 
               {/* Description */}
               <p className="text-xs md:text-sm text-[#5b6776] leading-relaxed font-normal">

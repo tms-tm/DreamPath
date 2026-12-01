@@ -1,33 +1,35 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
-import { Button, Card, ProgressBar } from '@/components/ui';
-import { ONBOARDING_QUIZ } from '@/content/onboarding-quiz';
-import { pickLocalized, type Locale } from '@/lib/i18n';
-import { OnboardingShell } from '@/features/onboarding/OnboardingShell';
-import { useOnboardingDraft } from '@/features/onboarding/useOnboardingDraft';
+import React, { useState } from "react";
+import { useRouter } from "next/navigation";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { Button, Card, ProgressBar } from "@/components/ui";
+import { ONBOARDING_QUIZ } from "@/content/onboarding-quiz";
+import { pickLocalized, type Locale } from "@/lib/i18n";
+import { OnboardingShell } from "@/features/onboarding/OnboardingShell";
+import { useOnboardingDraft } from "@/features/onboarding/useOnboardingDraft";
 
 export function QuizView() {
   const router = useRouter();
   const { quizAnswers, setQuizAnswer } = useOnboardingDraft();
 
   const [questionIndex, setQuestionIndex] = useState(0);
-  const [locale] = useState<Locale>('en');
+  const [locale] = useState<Locale>("en");
 
   const questions = ONBOARDING_QUIZ.questions;
   const currentQuestion = questions[questionIndex];
   const selectedOptionId = quizAnswers[currentQuestion.id];
-  const progressPercent = Math.round(((questionIndex + (selectedOptionId ? 1 : 0)) / questions.length) * 100);
+  const progressPercent = Math.round(
+    ((questionIndex + (selectedOptionId ? 1 : 0)) / questions.length) * 100
+  );
 
   const handleOptionKeyDown = (e: React.KeyboardEvent, idx: number) => {
     const options = currentQuestion.options;
-    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") {
       e.preventDefault();
       const next = options[(idx + 1) % options.length];
       setQuizAnswer(currentQuestion.id, next.id);
-    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+    } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
       e.preventDefault();
       const prev = options[(idx - 1 + options.length) % options.length];
       setQuizAnswer(currentQuestion.id, prev.id);
@@ -38,7 +40,7 @@ export function QuizView() {
     if (questionIndex < questions.length - 1) {
       setQuestionIndex((prev) => prev + 1);
     } else {
-      router.push('/onboarding/results');
+      router.push("/onboarding/results");
     }
   };
 
@@ -46,7 +48,7 @@ export function QuizView() {
     if (questionIndex > 0) {
       setQuestionIndex((prev) => prev - 1);
     } else {
-      router.push('/onboarding/invite');
+      router.push("/onboarding/invite");
     }
   };
 
@@ -86,8 +88,8 @@ export function QuizView() {
                 onKeyDown={(e) => handleOptionKeyDown(e, idx)}
                 className={`w-full text-left p-4 rounded-xl border transition-all flex items-center justify-between gap-3 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                   isSelected
-                    ? 'border-primary bg-primary-container text-on-primary-fixed shadow-soft font-bold'
-                    : 'border-hairline bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-medium'
+                    ? "border-primary bg-primary-container text-on-primary-fixed shadow-soft font-bold"
+                    : "border-hairline bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-medium"
                 }`}
               >
                 <span className="text-sm">{pickLocalized(opt.i18n, locale).label}</span>
@@ -103,7 +105,7 @@ export function QuizView() {
             <span>Back</span>
           </Button>
           <Button disabled={!selectedOptionId} onClick={handleNext}>
-            <span>{questionIndex < questions.length - 1 ? 'Next' : 'See My Matches'}</span>
+            <span>{questionIndex < questions.length - 1 ? "Next" : "See My Matches"}</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Button>
         </div>

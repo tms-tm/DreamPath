@@ -1,96 +1,86 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import Link from 'next/link';
-import { useProgressionStore } from '@/features/progression/useProgressionStore';
+import React, { useState } from "react";
+import Link from "next/link";
+import { useProgressionStore } from "@/features/progression/useProgressionStore";
 
 export default function ResumeBuilderPage() {
   const { profile } = useProgressionStore();
 
   // Personal details state
-  const [name, setName] = useState(profile.name || 'Alex Rivera');
-  const [headline, setHeadline] = useState('Aspiring Software Engineer');
-  const [school, setSchool] = useState('SMK Bandar Utama Damansara');
-  const [email, setEmail] = useState('alex.rivera@student.edu.my');
-  const [phone, setPhone] = useState('+60 12-345 6789');
+  const [name, setName] = useState(profile.name || "Alex Rivera");
+  const [headline, setHeadline] = useState("Aspiring Software Engineer");
+  const [school, setSchool] = useState("SMK Bandar Utama Damansara");
+  const [email, setEmail] = useState("alex.rivera@student.edu.my");
+  const [phone, setPhone] = useState("+60 12-345 6789");
   const [summary, setSummary] = useState(
-    'Enthusiastic student passionate about building clean web applications and learning algorithmic problem solving. Aiming to pursue Computer Science and contribute to impactful tech projects.'
+    "Enthusiastic student passionate about building clean web applications and learning algorithmic problem solving. Aiming to pursue Computer Science and contribute to impactful tech projects."
   );
-  const [programme, setProgramme] = useState('Science Stream (SPM Candidate)');
-  const [gradYear, setGradYear] = useState('2025');
+  const [programme, setProgramme] = useState("Science Stream (SPM Candidate)");
+  const [gradYear, setGradYear] = useState("2025");
 
   // Toggles state
   const [showPhoto, setShowPhoto] = useState(true);
   const [showEmail, setShowEmail] = useState(true);
   const [showPhone, setShowPhone] = useState(false);
   const [includeCertificate, setIncludeCertificate] = useState(false);
-  const [downloadState, setDownloadState] = useState<'idle' | 'compiling' | 'done'>('idle');
+  const [downloadState, setDownloadState] = useState<"idle" | "compiling" | "done">("idle");
 
   // Technical Skills state
   const [techSkills, setTechSkills] = useState([
-    { id: 'html', name: 'HTML & CSS', level: 4, enabled: true },
-    { id: 'js', name: 'JavaScript', level: 3, enabled: true },
-    { id: 'algo', name: 'Algorithmic Logic', level: 4, enabled: true },
+    { id: "html", name: "HTML & CSS", level: 4, enabled: true },
+    { id: "js", name: "JavaScript", level: 3, enabled: true },
+    { id: "algo", name: "Algorithmic Logic", level: 4, enabled: true },
   ]);
 
   // Soft Skills state
   const [softSkills, setSoftSkills] = useState([
-    { id: 'problem', name: 'Problem Solving', level: 4, enabled: true },
-    { id: 'comm', name: 'Technical Communication', level: 3, enabled: true },
-    { id: 'team', name: 'Teamwork', level: 4, enabled: true },
+    { id: "problem", name: "Problem Solving", level: 4, enabled: true },
+    { id: "comm", name: "Technical Communication", level: 3, enabled: true },
+    { id: "team", name: "Teamwork", level: 4, enabled: true },
   ]);
 
   // Languages state
   const [languages, setLanguages] = useState([
-    { id: 'en', name: 'English', level: 4 },
-    { id: 'bm', name: 'Bahasa Melayu', level: 5 },
-    { id: 'mandarin', name: 'Mandarin', level: 2 },
+    { id: "en", name: "English", level: 4 },
+    { id: "bm", name: "Bahasa Melayu", level: 5 },
+    { id: "mandarin", name: "Mandarin", level: 2 },
   ]);
 
   // Skill level mappings
-  const skillLevels = ['Beginner', 'Basic', 'Intermediate', 'Advanced', 'Expert'];
+  const skillLevels = ["Beginner", "Basic", "Intermediate", "Advanced", "Expert"];
   const skillPercentages = [20, 40, 60, 80, 100];
 
-  const langLevels = ['Basic', 'Conversational', 'Proficient', 'Fluent', 'Native'];
+  const langLevels = ["Basic", "Conversational", "Proficient", "Fluent", "Native"];
   const langPercentages = [20, 40, 65, 85, 100];
 
   const handleTechLevelChange = (id: string, val: number) => {
-    setTechSkills((prev) =>
-      prev.map((s) => (s.id === id ? { ...s, level: val } : s))
-    );
+    setTechSkills((prev) => prev.map((s) => (s.id === id ? { ...s, level: val } : s)));
   };
 
   const handleTechToggle = (id: string) => {
-    setTechSkills((prev) =>
-      prev.map((s) => (s.id === id ? { ...s, enabled: !s.enabled } : s))
-    );
+    setTechSkills((prev) => prev.map((s) => (s.id === id ? { ...s, enabled: !s.enabled } : s)));
   };
 
   const handleSoftLevelChange = (id: string, val: number) => {
-    setSoftSkills((prev) =>
-      prev.map((s) => (s.id === id ? { ...s, level: val } : s))
-    );
+    setSoftSkills((prev) => prev.map((s) => (s.id === id ? { ...s, level: val } : s)));
   };
 
   const handleSoftToggle = (id: string) => {
-    setSoftSkills((prev) =>
-      prev.map((s) => (s.id === id ? { ...s, enabled: !s.enabled } : s))
-    );
+    setSoftSkills((prev) => prev.map((s) => (s.id === id ? { ...s, enabled: !s.enabled } : s)));
   };
 
   const handleLangLevelChange = (id: string, val: number) => {
-    setLanguages((prev) =>
-      prev.map((l) => (l.id === id ? { ...l, level: val } : l))
-    );
+    setLanguages((prev) => prev.map((l) => (l.id === id ? { ...l, level: val } : l)));
   };
 
   const handleDownloadPdf = () => {
-    setDownloadState('compiling');
+    setDownloadState("compiling");
     setTimeout(() => {
-      setDownloadState('done');
+      setDownloadState("done");
       window.print();
       setTimeout(() => {
-        setDownloadState('idle');
+        setDownloadState("idle");
       }, 2500);
     }, 900);
   };
@@ -136,7 +126,7 @@ export default function ResumeBuilderPage() {
             className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 hover:bg-slate-50 transition-all text-xs font-semibold cursor-pointer shadow-sm"
           >
             <span className="material-symbols-outlined text-blue-500 text-[18px]">
-              {includeCertificate ? 'check_box' : 'check_box_outline_blank'}
+              {includeCertificate ? "check_box" : "check_box_outline_blank"}
             </span>
             <span>Include Certificate</span>
           </button>
@@ -146,14 +136,14 @@ export default function ResumeBuilderPage() {
             onClick={handleDownloadPdf}
             className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-100 text-blue-900 font-semibold text-xs hover:bg-blue-200 transition-all shadow-sm hover:scale-[1.02] cursor-pointer"
           >
-            {downloadState === 'compiling' ? (
+            {downloadState === "compiling" ? (
               <>
                 <span className="material-symbols-outlined text-[18px] animate-spin">
                   progress_activity
                 </span>
                 <span>Compiling PDF...</span>
               </>
-            ) : downloadState === 'done' ? (
+            ) : downloadState === "done" ? (
               <>
                 <span className="material-symbols-outlined text-[18px] text-emerald-700">
                   check_circle
@@ -234,16 +224,14 @@ export default function ResumeBuilderPage() {
                   </div>
 
                   <div className="flex items-center gap-2.5 shrink-0">
-                    <span className="text-xs font-medium text-slate-500">
-                      Show on resume
-                    </span>
+                    <span className="text-xs font-medium text-slate-500">Show on resume</span>
                     <button
                       type="button"
                       role="switch"
                       aria-checked={showPhoto}
                       onClick={() => setShowPhoto(!showPhoto)}
                       className={`w-10 h-6 rounded-full p-0.5 flex items-center transition-colors cursor-pointer ${
-                        showPhoto ? 'bg-blue-400 justify-end' : 'bg-slate-200 justify-start'
+                        showPhoto ? "bg-blue-400 justify-end" : "bg-slate-200 justify-start"
                       }`}
                     >
                       <span className="w-5 h-5 bg-white rounded-full shadow-xs transform transition-transform"></span>
@@ -258,7 +246,7 @@ export default function ResumeBuilderPage() {
                     {/* Email Row */}
                     <div
                       className={`flex items-center justify-between w-full px-3.5 py-1.5 bg-slate-50/50 rounded-xl border border-slate-200 focus-within:border-blue-300 focus-within:ring-2 focus-within:ring-blue-300/20 transition-all ${
-                        !showEmail ? 'opacity-50' : ''
+                        !showEmail ? "opacity-50" : ""
                       }`}
                     >
                       <div className="flex items-center gap-2.5 flex-1 min-w-0 pr-3">
@@ -290,7 +278,7 @@ export default function ResumeBuilderPage() {
                         aria-checked={showEmail}
                         onClick={() => setShowEmail(!showEmail)}
                         className={`w-10 h-6 rounded-full p-0.5 flex items-center transition-colors cursor-pointer shrink-0 ${
-                          showEmail ? 'bg-blue-400 justify-end' : 'bg-slate-200 justify-start'
+                          showEmail ? "bg-blue-400 justify-end" : "bg-slate-200 justify-start"
                         }`}
                       >
                         <span className="w-5 h-5 bg-white rounded-full shadow-xs transform transition-transform"></span>
@@ -300,7 +288,7 @@ export default function ResumeBuilderPage() {
                     {/* Phone Row */}
                     <div
                       className={`flex items-center justify-between w-full px-3.5 py-1.5 bg-slate-50/50 rounded-xl border border-slate-200 focus-within:border-blue-300 focus-within:ring-2 focus-within:ring-blue-300/20 transition-all ${
-                        !showPhone ? 'opacity-50' : ''
+                        !showPhone ? "opacity-50" : ""
                       }`}
                     >
                       <div className="flex items-center gap-2.5 flex-1 min-w-0 pr-3">
@@ -332,7 +320,7 @@ export default function ResumeBuilderPage() {
                         aria-checked={showPhone}
                         onClick={() => setShowPhone(!showPhone)}
                         className={`w-10 h-6 rounded-full p-0.5 flex items-center transition-colors cursor-pointer shrink-0 ${
-                          showPhone ? 'bg-blue-400 justify-end' : 'bg-slate-200 justify-start'
+                          showPhone ? "bg-blue-400 justify-end" : "bg-slate-200 justify-start"
                         }`}
                       >
                         <span className="w-5 h-5 bg-white rounded-full shadow-xs transform transition-transform"></span>
@@ -461,7 +449,7 @@ export default function ResumeBuilderPage() {
                           step={1}
                           value={s.level}
                           style={{
-                            ['--track-bg' as string]: getSliderTrackBg(s.level),
+                            ["--track-bg" as string]: getSliderTrackBg(s.level),
                           }}
                           onChange={(e) => handleTechLevelChange(s.id, Number(e.target.value))}
                           className="custom-slider w-full"
@@ -503,7 +491,7 @@ export default function ResumeBuilderPage() {
                           step={1}
                           value={s.level}
                           style={{
-                            ['--track-bg' as string]: getSliderTrackBg(s.level),
+                            ["--track-bg" as string]: getSliderTrackBg(s.level),
                           }}
                           onChange={(e) => handleSoftLevelChange(s.id, Number(e.target.value))}
                           className="custom-slider w-full"
@@ -595,7 +583,7 @@ export default function ResumeBuilderPage() {
                         step={1}
                         value={l.level}
                         style={{
-                          ['--track-bg' as string]: getSliderTrackBg(l.level),
+                          ["--track-bg" as string]: getSliderTrackBg(l.level),
                         }}
                         onChange={(e) => handleLangLevelChange(l.id, Number(e.target.value))}
                         className="custom-slider w-full"
@@ -640,11 +628,17 @@ export default function ResumeBuilderPage() {
               </div>
               {/* Zoom & Page Controls */}
               <div className="flex items-center gap-2 bg-white border border-slate-200 px-3 py-1.5 rounded-full shadow-sm text-slate-500 text-xs font-semibold">
-                <button type="button" className="hover:text-blue-600 flex items-center cursor-pointer">
+                <button
+                  type="button"
+                  className="hover:text-blue-600 flex items-center cursor-pointer"
+                >
                   <span className="material-symbols-outlined text-[16px]">zoom_out</span>
                 </button>
                 <span className="font-bold text-slate-800 text-[11px]">100% · Page 1 of 1</span>
-                <button type="button" className="hover:text-blue-600 flex items-center cursor-pointer">
+                <button
+                  type="button"
+                  className="hover:text-blue-600 flex items-center cursor-pointer"
+                >
                   <span className="material-symbols-outlined text-[16px]">zoom_in</span>
                 </button>
               </div>
@@ -659,10 +653,10 @@ export default function ResumeBuilderPage() {
               <div className="flex items-center justify-between pb-5 border-b border-slate-200">
                 <div className="flex flex-col items-start text-left">
                   <h1 className="text-2xl font-bold text-slate-900 tracking-wide uppercase">
-                    {name || 'ALEX RIVERA'}
+                    {name || "ALEX RIVERA"}
                   </h1>
                   <p className="text-sm text-blue-900 font-semibold mt-1">
-                    {headline || 'Aspiring Software Engineer'}
+                    {headline || "Aspiring Software Engineer"}
                   </p>
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1 text-slate-600 text-xs">
                     <span>Kuala Lumpur, Malaysia</span>
@@ -687,7 +681,7 @@ export default function ResumeBuilderPage() {
                       alt={name}
                       src="https://lh3.googleusercontent.com/aida-public/AB6AXuACtQCoAQqbD_A__ILr2F5l3zoVGSabdKnSbzqB2-rYBMY9FJMAn99y9Kg21c-0h1QlaVHI1IrFC0n0uuoVSzgZ19GiXLMwuX-KV2O295xrIgulDxZwGxO9IKgt1TXpodegE0SUbvB0DDuOmwzvmeonXLyup8sx19pLUs3Zq4S1K9nyVEuhvI6JJlTUxzrDMN_eudw_qtu-2tP7lBCb-H56fEILc2LBUrn4IAtzqSL7"
                       className="rounded-xl shadow-sm border border-slate-200 object-cover"
-                      style={{ width: '90px', height: '90px' }}
+                      style={{ width: "90px", height: "90px" }}
                     />
                   </div>
                 )}
@@ -698,9 +692,7 @@ export default function ResumeBuilderPage() {
                 <h2 className="text-xs font-bold tracking-widest text-slate-900 uppercase border-b border-slate-200 pb-1.5">
                   Summary
                 </h2>
-                <p className="text-xs text-slate-800 leading-relaxed pt-1">
-                  {summary}
-                </p>
+                <p className="text-xs text-slate-800 leading-relaxed pt-1">{summary}</p>
               </div>
 
               {/* Section: EDUCATION */}
@@ -734,7 +726,10 @@ export default function ResumeBuilderPage() {
                         .map((s) => (
                           <div key={s.id} className="flex items-center justify-between gap-4">
                             <span className="font-medium text-xs text-slate-800">{s.name}</span>
-                            <div className="w-36 rounded-full bg-slate-200" style={{ height: '5px' }}>
+                            <div
+                              className="w-36 rounded-full bg-slate-200"
+                              style={{ height: "5px" }}
+                            >
                               <div
                                 className="h-full rounded-full bg-blue-400 transition-all duration-200"
                                 style={{ width: `${skillPercentages[s.level - 1]}%` }}
@@ -756,7 +751,10 @@ export default function ResumeBuilderPage() {
                         .map((s) => (
                           <div key={s.id} className="flex items-center justify-between gap-4">
                             <span className="font-medium text-xs text-slate-800">{s.name}</span>
-                            <div className="w-36 rounded-full bg-slate-200" style={{ height: '5px' }}>
+                            <div
+                              className="w-36 rounded-full bg-slate-200"
+                              style={{ height: "5px" }}
+                            >
                               <div
                                 className="h-full rounded-full bg-blue-400 transition-all duration-200"
                                 style={{ width: `${skillPercentages[s.level - 1]}%` }}
@@ -776,7 +774,8 @@ export default function ResumeBuilderPage() {
                 </h2>
                 <ul className="flex flex-col gap-1 pt-1 text-xs text-slate-800 list-disc list-inside">
                   <li>
-                    <span className="font-bold text-slate-900">Coding Club</span> — Vice-President (2024 – Present)
+                    <span className="font-bold text-slate-900">Coding Club</span> — Vice-President
+                    (2024 – Present)
                   </li>
                 </ul>
               </div>
@@ -788,7 +787,8 @@ export default function ResumeBuilderPage() {
                 </h2>
                 <ul className="flex flex-col gap-1 pt-1 text-xs text-slate-800 list-disc list-inside">
                   <li>
-                    <span className="font-bold text-slate-900">National Robotic Olympiad</span> — Finalist (2024)
+                    <span className="font-bold text-slate-900">National Robotic Olympiad</span> —
+                    Finalist (2024)
                   </li>
                 </ul>
               </div>
@@ -804,7 +804,7 @@ export default function ResumeBuilderPage() {
                       <span className="font-medium text-xs text-slate-800">
                         {l.name} ({langLevels[l.level - 1]})
                       </span>
-                      <div className="w-36 rounded-full bg-slate-200" style={{ height: '5px' }}>
+                      <div className="w-36 rounded-full bg-slate-200" style={{ height: "5px" }}>
                         <div
                           className="h-full rounded-full bg-blue-400 transition-all duration-200"
                           style={{ width: `${langPercentages[l.level - 1]}%` }}
@@ -826,7 +826,9 @@ export default function ResumeBuilderPage() {
                       <span className="material-symbols-outlined text-emerald-700 text-[18px]">
                         verified
                       </span>
-                      <span className="font-semibold text-slate-900">DreamPath Web Foundations Certificate</span>
+                      <span className="font-semibold text-slate-900">
+                        DreamPath Web Foundations Certificate
+                      </span>
                     </div>
                     <span className="text-slate-500 text-[11px]">Issued 2026</span>
                   </div>

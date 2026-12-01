@@ -1,13 +1,13 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { ArrowRight, Sparkles } from 'lucide-react';
-import { Badge } from '@/components/ui';
-import { CAREERS } from '@/content/careers';
-import { DREAMY_KB } from '@/content/dreamy-kb';
-import { useProfileStore } from '@/features/profile/useProfileStore';
-import { useProgressionStore } from '@/features/progression/useProgressionStore';
-import { useSettingsStore } from '@/features/settings/useSettingsStore';
+import React from "react";
+import { ArrowRight, Sparkles } from "lucide-react";
+import { Badge } from "@/components/ui";
+import { CAREERS } from "@/content/careers";
+import { DREAMY_KB } from "@/content/dreamy-kb";
+import { useProfileStore } from "@/features/profile/useProfileStore";
+import { useProgressionStore } from "@/features/progression/useProgressionStore";
+import { useSettingsStore } from "@/features/settings/useSettingsStore";
 
 interface CareerMatchesCardProps {
   onSelectRoute?: (careerId: string) => void;
@@ -44,18 +44,19 @@ export function CareerMatchesCard({ onSelectRoute }: CareerMatchesCardProps) {
 
   const t = {
     en: {
-      header: 'Your top 3 career matches',
-      badge: 'Based on your Practice skills',
+      header: "Your top 3 career matches",
+      badge: "Based on your Practice skills",
       skillsLabel: (matched: number, total: number) => `${matched} of ${total} skills developed`,
-      seeRoute: 'See pathway',
-      activeTrack: 'Active Track',
+      seeRoute: "See pathway",
+      activeTrack: "Active Track",
     },
     ms: {
-      header: '3 padanan kerjaya terbaik anda',
-      badge: 'Berdasarkan kemahiran Latihan anda',
-      skillsLabel: (matched: number, total: number) => `${matched} daripada ${total} kemahiran dipelajari`,
-      seeRoute: 'Lihat laluan',
-      activeTrack: 'Laluan Aktif',
+      header: "3 padanan kerjaya terbaik anda",
+      badge: "Berdasarkan kemahiran Latihan anda",
+      skillsLabel: (matched: number, total: number) =>
+        `${matched} daripada ${total} kemahiran dipelajari`,
+      seeRoute: "Lihat laluan",
+      activeTrack: "Laluan Aktif",
     },
   }[locale];
 
@@ -76,8 +77,7 @@ export function CareerMatchesCard({ onSelectRoute }: CareerMatchesCardProps) {
           const rank = index + 1;
           const dreamyEntry = DREAMY_KB[career.id];
           const title = career.i18n[locale].title;
-          const reason =
-            dreamyEntry?.i18n[locale].matchReason ?? career.i18n[locale].subtitle;
+          const reason = dreamyEntry?.i18n[locale].matchReason ?? career.i18n[locale].subtitle;
 
           return (
             <div
@@ -89,8 +89,8 @@ export function CareerMatchesCard({ onSelectRoute }: CareerMatchesCardProps) {
                 <span
                   className={`w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${
                     rank === 1
-                      ? 'bg-primary text-on-primary'
-                      : 'bg-primary-container text-on-primary-fixed'
+                      ? "bg-primary text-on-primary"
+                      : "bg-primary-container text-on-primary-fixed"
                   }`}
                 >
                   {rank}
@@ -99,9 +99,7 @@ export function CareerMatchesCard({ onSelectRoute }: CareerMatchesCardProps) {
                 <div className="min-w-0 flex-1 space-y-0.5">
                   <div className="flex items-center gap-2 flex-wrap">
                     <h4 className="text-sm sm:text-base font-bold text-on-surface">{title}</h4>
-                    {career.id === activeCareerId && (
-                      <Badge variant="sage">{t.activeTrack}</Badge>
-                    )}
+                    {career.id === activeCareerId && <Badge variant="sage">{t.activeTrack}</Badge>}
                   </div>
                   <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
                     {reason}
@@ -117,7 +115,7 @@ export function CareerMatchesCard({ onSelectRoute }: CareerMatchesCardProps) {
                       <span
                         key={dotIdx}
                         className={`w-2 h-2 rounded-full ${
-                          dotIdx < matchedSkillsCount ? 'bg-primary' : 'bg-hairline'
+                          dotIdx < matchedSkillsCount ? "bg-primary" : "bg-hairline"
                         }`}
                       />
                     ))}

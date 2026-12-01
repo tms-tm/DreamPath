@@ -7,11 +7,13 @@ export const ISLAMIC_FINTECH_SPECIALIST_QUIZZES: QuizContent[] = [
     i18n: {
       en: {
         title: "Islamic Fintech Basics",
-        description: "Test Shariah principles, identity checks, Sukuk, inclusive design, and fraud flags.",
+        description:
+          "Test Shariah principles, identity checks, Sukuk, inclusive design, and fraud flags.",
       },
       ms: {
         title: "Asas Fintech Islam",
-        description: "Uji prinsip Syariah, semakan identiti, Sukuk, reka bentuk inklusif, dan petanda penipuan.",
+        description:
+          "Uji prinsip Syariah, semakan identiti, Sukuk, reka bentuk inklusif, dan petanda penipuan.",
       },
     },
     questions: [
@@ -84,7 +86,8 @@ export const ISLAMIC_FINTECH_SPECIALIST_QUIZZES: QuizContent[] = [
               {
                 label: "A",
                 text: "Mengesahkan identiti pelanggan sebelum membuka akaun",
-                explanation: "Semakan identiti membantu mencegah penipuan dan pengubahan wang haram.",
+                explanation:
+                  "Semakan identiti membantu mencegah penipuan dan pengubahan wang haram.",
               },
               {
                 label: "B",
@@ -191,7 +194,8 @@ export const ISLAMIC_FINTECH_SPECIALIST_QUIZZES: QuizContent[] = [
               {
                 label: "B",
                 text: "Bahasa mudah, tulisan jelas, dan langkah ringkas",
-                explanation: "Reka bentuk jelas membantu semua menggunakan perkhidmatan dengan selamat.",
+                explanation:
+                  "Reka bentuk jelas membantu semua menggunakan perkhidmatan dengan selamat.",
               },
               { label: "C", text: "Menyembunyikan caj", explanation: "Caj mesti telus." },
               {
@@ -230,7 +234,8 @@ export const ISLAMIC_FINTECH_SPECIALIST_QUIZZES: QuizContent[] = [
             ],
           },
           ms: {
-            question: "Banyak pindahan besar tiba-tiba muncul pada akaun baharu. Apakah yang patut berlaku?",
+            question:
+              "Banyak pindahan besar tiba-tiba muncul pada akaun baharu. Apakah yang patut berlaku?",
             options: [
               {
                 label: "A",

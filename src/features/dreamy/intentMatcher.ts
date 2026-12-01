@@ -1,14 +1,8 @@
-import { CAREERS, DEFAULT_CAREER_ID, getCareerById } from '@/content/careers';
-import { DREAMY_KB } from '@/content/dreamy-kb';
+import { CAREERS, DEFAULT_CAREER_ID, getCareerById } from "@/content/careers";
+import { DREAMY_KB } from "@/content/dreamy-kb";
 
 export type DreamyIntentType =
-  | 'greet'
-  | 'salary'
-  | 'route'
-  | 'demand'
-  | 'skills'
-  | 'matches'
-  | 'help';
+  "greet" | "salary" | "route" | "demand" | "skills" | "matches" | "help";
 
 export interface DetectedIntent {
   type: DreamyIntentType;
@@ -27,7 +21,7 @@ const CAREER_PATTERNS = CAREERS.map((career) => ({
 }));
 
 function escapeRegex(text: string): string {
-  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
 function findCareerInText(text: string): string | undefined {
@@ -52,19 +46,19 @@ export function detectCareerInText(text: string, fallbackCareerId = DEFAULT_CARE
 }
 
 const UNI_PATTERNS: Array<[string, RegExp]> = [
-  ['uitm', /\buitm\b/],
-  ['utem', /\butem\b/],
-  ['utm', /\butm\b/],
-  ['ukm', /\bukm\b/],
-  ['uiam', /\b(uiam|iium)\b/],
-  ['usim', /\busim\b/],
-  ['uum', /\buum\b/],
-  ['uniten', /\buniten\b/],
-  ['sunway', /\bsunway\b/],
-  ['mmu', /\bmmu\b|multimedia university/],
-  ['apu', /\bapu\b/],
-  ['imu', /\bimu\b/],
-  ['um', /\bum\b|universiti malaya/],
+  ["uitm", /\buitm\b/],
+  ["utem", /\butem\b/],
+  ["utm", /\butm\b/],
+  ["ukm", /\bukm\b/],
+  ["uiam", /\b(uiam|iium)\b/],
+  ["usim", /\busim\b/],
+  ["uum", /\buum\b/],
+  ["uniten", /\buniten\b/],
+  ["sunway", /\bsunway\b/],
+  ["mmu", /\bmmu\b|multimedia university/],
+  ["apu", /\bapu\b/],
+  ["imu", /\bimu\b/],
+  ["um", /\bum\b|universiti malaya/],
 ];
 
 export function detectUniInText(text: string): string | undefined {
@@ -79,23 +73,23 @@ const GREETING =
 // Vague "future" wording comes last, so "SPM subjects for a future in nursing" stays a route.
 const QUESTION_PATTERNS: Array<[DreamyIntentType, RegExp]> = [
   [
-    'salary',
+    "salary",
     /salary|salaries|\bpay\b|\bpaid\b|\bearn|\bwages?\b|gaji|pendapatan|elaun|\bbayaran|\brm\b|money|duit/,
   ],
   [
-    'matches',
+    "matches",
     /\bmatch|padanan|sepadan|cadangan|suggest|\b(suits?|fits?) (me|my)\b|top (3|three) (careers|match)|which careers? (should|suits?|fits?|is right|for me)|what careers? (should|can|suits?|fits?|is right|for me)|job for me|(kerja|kerjaya)( apa)?( yang)? sesuai|sesuai (kerja|kerjaya)|sesuai dengan saya|my skills|kemahiran saya|aptitude/,
   ],
-  ['skills', /\bskills?\b|kemahiran/],
+  ["skills", /\bskills?\b|kemahiran/],
   [
-    'demand',
+    "demand",
     /demand|growth|\bgrowing\b|trend|outlook|shortage|hiring|vacanc|permintaan|pertumbuhan|prospek|kekurangan|peluang kerja/,
   ],
   [
-    'route',
+    "route",
     /route|laluan|path|course|kursus|\bspm\b|matrikulasi|universit|study|belajar|degree|ijazah|asasi|stpm|diploma|foundation|syarat|kelayakan|requirement|become|get into|masuk|jadi/,
   ],
-  ['demand', /future|masa depan/],
+  ["demand", /future|masa depan/],
 ];
 
 // Careers students may ask about that the catalog does not cover.
@@ -105,15 +99,15 @@ export function detectIntent(text: string, currentCareerId = DEFAULT_CAREER_ID):
   const t = text.toLowerCase().trim();
 
   if (GREETING.test(t)) {
-    return { type: 'greet', careerId: currentCareerId };
+    return { type: "greet", careerId: currentCareerId };
   }
 
   const careerId = detectCareerInText(t, currentCareerId);
   // Answering "how much does a doctor earn?" with another career's pay would mislead.
   if (UNLISTED_CAREER.test(t) && !findCareerInText(t)) {
-    return { type: 'help', careerId };
+    return { type: "help", careerId };
   }
-  const type = QUESTION_PATTERNS.find(([, pattern]) => pattern.test(t))?.[0] ?? 'help';
+  const type = QUESTION_PATTERNS.find(([, pattern]) => pattern.test(t))?.[0] ?? "help";
 
-  return type === 'route' ? { type, careerId, uniKey: detectUniInText(t) } : { type, careerId };
+  return type === "route" ? { type, careerId, uniKey: detectUniInText(t) } : { type, careerId };
 }

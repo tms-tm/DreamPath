@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { useRouter } from 'next/navigation';
-import { ArrowRight, Clock, Compass, Sparkles } from 'lucide-react';
-import { Badge, Button, Card } from '@/components/ui';
-import { CAREERS } from '@/content/careers';
-import { OnboardingShell } from '@/features/onboarding/OnboardingShell';
-import { useOnboardingDraft } from '@/features/onboarding/useOnboardingDraft';
+import React from "react";
+import { useRouter } from "next/navigation";
+import { ArrowRight, Clock, Compass, Sparkles } from "lucide-react";
+import { Badge, Button, Card } from "@/components/ui";
+import { CAREERS } from "@/content/careers";
+import { OnboardingShell } from "@/features/onboarding/OnboardingShell";
+import { useOnboardingDraft } from "@/features/onboarding/useOnboardingDraft";
 
-const showDevShortcut = process.env.NEXT_PUBLIC_DEV_SHORTCUTS === 'true';
+const showDevShortcut = process.env.NEXT_PUBLIC_DEV_SHORTCUTS === "true";
 
 export function InviteView() {
   const router = useRouter();
@@ -41,7 +41,8 @@ export function InviteView() {
               ))}
             </div>
             <p className="text-sm text-on-surface-variant">
-              We&apos;ll combine your favourite subjects with 8 quick scenario questions to rank your top 3 matches.
+              We&apos;ll combine your favourite subjects with 8 quick scenario questions to rank
+              your top 3 matches.
             </p>
           </div>
         </div>
@@ -65,10 +66,14 @@ export function InviteView() {
         </div>
 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
-          <Button variant="secondary" onClick={() => router.push('/onboarding/confirm')} className="w-full sm:w-auto">
+          <Button
+            variant="secondary"
+            onClick={() => router.push("/onboarding/confirm")}
+            className="w-full sm:w-auto"
+          >
             Skip to Dashboard
           </Button>
-          <Button onClick={() => router.push('/onboarding/quiz')} className="w-full sm:w-auto">
+          <Button onClick={() => router.push("/onboarding/quiz")} className="w-full sm:w-auto">
             <span>Start Personality Quiz</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Button>
@@ -81,7 +86,7 @@ export function InviteView() {
               variant="ghost"
               onClick={() => {
                 loadDemoStudent();
-                router.push('/onboarding/quiz');
+                router.push("/onboarding/quiz");
               }}
             >
               Dev: Jump to Step 3 Quiz

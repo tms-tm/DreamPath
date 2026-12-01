@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { AlertTriangle, Trash2 } from 'lucide-react';
-import { Button, Modal } from '@/components/ui';
-import { signOutStudent } from '@/features/auth/authActions';
-import { useProfileStore } from '@/features/profile/useProfileStore';
+import React, { useState } from "react";
+import { useRouter } from "next/navigation";
+import { AlertTriangle, Trash2 } from "lucide-react";
+import { Button, Modal } from "@/components/ui";
+import { signOutStudent } from "@/features/auth/authActions";
+import { useProfileStore } from "@/features/profile/useProfileStore";
 
 export interface DeleteAccountModalProps {
   open: boolean;
@@ -13,26 +13,22 @@ export interface DeleteAccountModalProps {
   isSupabaseSession: boolean;
 }
 
-export function DeleteAccountModal({
-  open,
-  onClose,
-  isSupabaseSession,
-}: DeleteAccountModalProps) {
+export function DeleteAccountModal({ open, onClose, isSupabaseSession }: DeleteAccountModalProps) {
   const router = useRouter();
-  const [password, setPassword] = useState('');
+  const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const clearLocalAndRedirect = async () => {
     await signOutStudent();
     useProfileStore.getState().setIsOnboarded(false);
-    if (typeof window !== 'undefined') {
-      window.localStorage.removeItem('dreampath-user-state');
-      window.localStorage.removeItem('dreampath-profile');
-      window.localStorage.removeItem('dreampath-settings');
+    if (typeof window !== "undefined") {
+      window.localStorage.removeItem("dreampath-user-state");
+      window.localStorage.removeItem("dreampath-profile");
+      window.localStorage.removeItem("dreampath-settings");
     }
     onClose();
-    router.push('/onboarding');
+    router.push("/onboarding");
   };
 
   const handleConfirmDelete = async (e: React.FormEvent) => {
@@ -40,7 +36,7 @@ export function DeleteAccountModal({
     setError(null);
 
     if (!password) {
-      setError('Please enter your password to confirm account deletion.');
+      setError("Please enter your password to confirm account deletion.");
       return;
     }
 
@@ -51,22 +47,22 @@ export function DeleteAccountModal({
 
     setSubmitting(true);
     try {
-      const res = await fetch('/api/account/delete', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+      const res = await fetch("/api/account/delete", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ password }),
       });
 
       const data = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) {
-        setError(data.error ?? 'Could not verify password.');
+        setError(data.error ?? "Could not verify password.");
         setSubmitting(false);
         return;
       }
 
       await clearLocalAndRedirect();
     } catch {
-      setError('Network error while deleting account.');
+      setError("Network error while deleting account.");
       setSubmitting(false);
     }
   };
@@ -112,7 +108,7 @@ export function DeleteAccountModal({
             className="bg-error text-surface-container-lowest hover:opacity-90"
           >
             <Trash2 className="w-4 h-4" aria-hidden="true" />
-            <span>{submitting ? 'Deleting...' : 'Delete Permanently'}</span>
+            <span>{submitting ? "Deleting..." : "Delete Permanently"}</span>
           </Button>
         </div>
       </form>

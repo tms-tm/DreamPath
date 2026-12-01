@@ -11,7 +11,8 @@ export const CONSTRUCTION_PROJECT_MANAGER_QUIZZES: QuizContent[] = [
       },
       ms: {
         title: "Asas Perancangan Pembinaan",
-        description: "Uji BIM, IBS, kejujuran jadual, reka bentuk mesra akses, dan keselamatan tapak.",
+        description:
+          "Uji BIM, IBS, kejujuran jadual, reka bentuk mesra akses, dan keselamatan tapak.",
       },
     },
     questions: [
@@ -38,7 +39,8 @@ export const CONSTRUCTION_PROJECT_MANAGER_QUIZZES: QuizContent[] = [
             ],
           },
           ms: {
-            question: "Apakah yang membantu pasukan mengesan paip bertembung dengan rasuk sebelum membina?",
+            question:
+              "Apakah yang membantu pasukan mengesan paip bertembung dengan rasuk sebelum membina?",
             options: [
               {
                 label: "A",
@@ -238,7 +240,8 @@ export const CONSTRUCTION_PROJECT_MANAGER_QUIZZES: QuizContent[] = [
             ],
           },
           ms: {
-            question: "Seorang pekerja tidak memakai topi keselamatan di kawasan wajib topi. Apakah yang patut berlaku?",
+            question:
+              "Seorang pekerja tidak memakai topi keselamatan di kawasan wajib topi. Apakah yang patut berlaku?",
             options: [
               {
                 label: "A",

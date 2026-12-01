@@ -11,7 +11,8 @@ export const HEALTHCARE_NURSING_QUIZZES: QuizContent[] = [
       },
       ms: {
         title: "Asas Penjagaan Pesakit",
-        description: "Uji tanda vital, penerangan jelas, kebersihan, keselesaan, dan keselamatan pesakit.",
+        description:
+          "Uji tanda vital, penerangan jelas, kebersihan, keselesaan, dan keselamatan pesakit.",
       },
     },
     questions: [
@@ -310,7 +311,8 @@ export const HEALTHCARE_NURSING_QUIZZES: QuizContent[] = [
         correctLabel: "C",
         i18n: {
           en: {
-            question: "You find someone collapsed and not responding. As a student, what is the safest first step?",
+            question:
+              "You find someone collapsed and not responding. As a student, what is the safest first step?",
             options: [
               {
                 label: "A",
@@ -331,7 +333,8 @@ export const HEALTHCARE_NURSING_QUIZZES: QuizContent[] = [
             ],
           },
           ms: {
-            question: "Anda menemui seseorang rebah dan tidak bertindak balas. Sebagai pelajar, apakah langkah paling selamat?",
+            question:
+              "Anda menemui seseorang rebah dan tidak bertindak balas. Sebagai pelajar, apakah langkah paling selamat?",
             options: [
               {
                 label: "A",
@@ -346,7 +349,8 @@ export const HEALTHCARE_NURSING_QUIZZES: QuizContent[] = [
               {
                 label: "C",
                 text: "Pastikan kawasan selamat, hubungi 999, dan panggil orang dewasa",
-                explanation: "999 ialah talian kecemasan Malaysia; mendapatkan bantuan segera paling penting.",
+                explanation:
+                  "999 ialah talian kecemasan Malaysia; mendapatkan bantuan segera paling penting.",
               },
               {
                 label: "D",
@@ -559,7 +563,8 @@ export const HEALTHCARE_NURSING_QUIZZES: QuizContent[] = [
             ],
           },
           ms: {
-            question: "Satu bacaan jauh lebih tinggi daripada sebelumnya. Apakah tindakan pelatih jururawat?",
+            question:
+              "Satu bacaan jauh lebih tinggi daripada sebelumnya. Apakah tindakan pelatih jururawat?",
             options: [
               {
                 label: "A",

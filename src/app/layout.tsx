@@ -1,10 +1,11 @@
-import type { Metadata } from 'next';
-import './globals.css';
-import { AppShell } from '@/components/layout/AppShell';
+import type { Metadata } from "next";
+import "./globals.css";
+import { AppShell } from "@/components/layout/AppShell";
 
 export const metadata: Metadata = {
-  title: 'DreamPath — Student Career Exploration Dashboard',
-  description: 'Explore real-world careers, interactive simulations, and skill journeys for Malaysian lower-secondary students (Nebula tier, ages 13–15, Form 1–3).',
+  title: "DreamPath — Student Career Exploration Dashboard",
+  description:
+    "Explore real-world careers, interactive simulations, and skill journeys for Malaysian lower-secondary students (Nebula tier, ages 13–15, Form 1–3).",
 };
 
 export default function RootLayout({

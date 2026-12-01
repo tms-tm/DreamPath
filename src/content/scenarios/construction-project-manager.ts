@@ -32,7 +32,8 @@ export const CONSTRUCTION_PROJECT_MANAGER_SCENARIOS: ScenarioContent[] = [
             prompt: "Apakah tindakan yang betul?",
             npcName: "Puan Mei",
             npcRole: "Pengurus Projek",
-            npcDialogue: "Pemasangan bermula hari Isnin. Bagaimana kita menangani pertembungan ini?",
+            npcDialogue:
+              "Pemasangan bermula hari Isnin. Bagaimana kita menangani pertembungan ini?",
           },
         },
         choices: [
@@ -46,12 +47,16 @@ export const CONSTRUCTION_PROJECT_MANAGER_SCENARIOS: ScenarioContent[] = [
             ],
             i18n: {
               en: {
-                label: "Meet the structural and MEP engineers, agree a new route, update the model, and adjust the schedule",
-                explanation: "Fixing clashes in the model is far safer and cheaper than fixing them on site.",
+                label:
+                  "Meet the structural and MEP engineers, agree a new route, update the model, and adjust the schedule",
+                explanation:
+                  "Fixing clashes in the model is far safer and cheaper than fixing them on site.",
               },
               ms: {
-                label: "Bincang dengan jurutera struktur dan MEP, persetujui laluan baharu, kemas kini model, dan laraskan jadual",
-                explanation: "Membaiki pertembungan dalam model jauh lebih selamat dan murah berbanding di tapak.",
+                label:
+                  "Bincang dengan jurutera struktur dan MEP, persetujui laluan baharu, kemas kini model, dan laraskan jadual",
+                explanation:
+                  "Membaiki pertembungan dalam model jauh lebih selamat dan murah berbanding di tapak.",
               },
             },
           },
@@ -59,13 +64,12 @@ export const CONSTRUCTION_PROJECT_MANAGER_SCENARIOS: ScenarioContent[] = [
             choiceId: "con-case-1-bad",
             nextNodeId: "con-case-1-fail",
             isCorrect: false,
-            skillImpacts: [
-              { skillId: "problem-solving", xp: 10, competencyDelta: 1 },
-            ],
+            skillImpacts: [{ skillId: "problem-solving", xp: 10, competencyDelta: 1 }],
             i18n: {
               en: {
                 label: "Tell the site team to cut the beam when they get there",
-                explanation: "Cutting a structural beam without engineering approval can be dangerous.",
+                explanation:
+                  "Cutting a structural beam without engineering approval can be dangerous.",
               },
               ms: {
                 label: "Suruh pasukan tapak memotong rasuk apabila sampai",

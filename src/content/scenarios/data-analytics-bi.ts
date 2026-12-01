@@ -14,7 +14,8 @@ export const DATA_ANALYTICS_BI_SCENARIOS: ScenarioContent[] = [
       ms: {
         title: "Mengapa Lawatan Perpustakaan Merosot?",
         categoryBadge: "Pelaporan Perniagaan · Analitik Data",
-        description: "Papan pemuka perpustakaan sekolah menunjukkan lawatan merosot mendadak bulan lalu.",
+        description:
+          "Papan pemuka perpustakaan sekolah menunjukkan lawatan merosot mendadak bulan lalu.",
       },
     },
     nodes: [
@@ -40,9 +41,7 @@ export const DATA_ANALYTICS_BI_SCENARIOS: ScenarioContent[] = [
             choiceId: "da-case-1-bad",
             nextNodeId: "da-case-1-fail",
             isCorrect: false,
-            skillImpacts: [
-              { skillId: "problem-solving", xp: 10, competencyDelta: 1 },
-            ],
+            skillImpacts: [{ skillId: "problem-solving", xp: 10, competencyDelta: 1 }],
             i18n: {
               en: {
                 label: "Report that students dislike reading, without checking anything else",
@@ -64,12 +63,16 @@ export const DATA_ANALYTICS_BI_SCENARIOS: ScenarioContent[] = [
             ],
             i18n: {
               en: {
-                label: "Check the data for gaps, compare with the school calendar, and report what the evidence supports",
-                explanation: "Checking context stops a holiday or recording error being mistaken for lost interest.",
+                label:
+                  "Check the data for gaps, compare with the school calendar, and report what the evidence supports",
+                explanation:
+                  "Checking context stops a holiday or recording error being mistaken for lost interest.",
               },
               ms: {
-                label: "Semak jurang dalam data, bandingkan dengan takwim sekolah, dan laporkan apa yang disokong bukti",
-                explanation: "Menyemak konteks mengelakkan cuti atau ralat rekod disalah anggap sebagai hilang minat.",
+                label:
+                  "Semak jurang dalam data, bandingkan dengan takwim sekolah, dan laporkan apa yang disokong bukti",
+                explanation:
+                  "Menyemak konteks mengelakkan cuti atau ralat rekod disalah anggap sebagai hilang minat.",
               },
             },
           },

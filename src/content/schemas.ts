@@ -330,4 +330,3 @@ export const DreamyKBSchema = z.record(z.string().min(1), DreamyCareerEntrySchem
 export type DreamyUniversityRoute = z.infer<typeof DreamyUniversityRouteSchema>;
 export type DreamyCareerEntry = z.infer<typeof DreamyCareerEntrySchema>;
 export type DreamyKBData = z.infer<typeof DreamyKBSchema>;
-

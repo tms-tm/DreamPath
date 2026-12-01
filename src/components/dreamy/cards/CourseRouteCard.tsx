@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import { Check, GraduationCap } from 'lucide-react';
-import { Badge } from '@/components/ui';
-import { DEFAULT_CAREER_ID, getCareerById } from '@/content/careers';
-import { DREAMY_KB, getDreamyCareer } from '@/content/dreamy-kb';
-import { useSettingsStore } from '@/features/settings/useSettingsStore';
+import React, { useState } from "react";
+import { Check, GraduationCap } from "lucide-react";
+import { Badge } from "@/components/ui";
+import { DEFAULT_CAREER_ID, getCareerById } from "@/content/careers";
+import { DREAMY_KB, getDreamyCareer } from "@/content/dreamy-kb";
+import { useSettingsStore } from "@/features/settings/useSettingsStore";
 
 interface CourseRouteCardProps {
   careerKey?: string;
@@ -24,41 +24,38 @@ export function CourseRouteCard({
 
   const routes = dreamyEntry.routes;
   const initialKey =
-    initialUni && routes.some((r) => r.uniKey === initialUni)
-      ? initialUni
-      : routes[0].uniKey;
+    initialUni && routes.some((r) => r.uniKey === initialUni) ? initialUni : routes[0].uniKey;
 
   const [selectedUniKey, setSelectedUniKey] = useState(initialKey);
 
-  const selectedRoute =
-    routes.find((r) => r.uniKey === selectedUniKey) ?? routes[0];
+  const selectedRoute = routes.find((r) => r.uniKey === selectedUniKey) ?? routes[0];
 
   const t = {
     en: {
       title: (name: string) => `Pathway: ${name}`,
-      subjects: 'Key SPM subjects',
-      allDegrees: 'Degree options',
-      preUOptions: 'Pre-U options',
-      public: 'Public University',
-      private: 'Private University',
+      subjects: "Key SPM subjects",
+      allDegrees: "Degree options",
+      preUOptions: "Pre-U options",
+      public: "Public University",
+      private: "Private University",
       spmTitle: "From SPM, you'll usually need:",
-      pathwayTitle: 'Study Pathway',
-      step1: 'Step 1: Pre-U / Foundation',
-      step2: 'Step 2: University Degree',
-      duration: 'Duration:',
+      pathwayTitle: "Study Pathway",
+      step1: "Step 1: Pre-U / Foundation",
+      step2: "Step 2: University Degree",
+      duration: "Duration:",
     },
     ms: {
       title: (name: string) => `Laluan: ${name}`,
-      subjects: 'Subjek SPM utama',
-      allDegrees: 'Pilihan ijazah',
-      preUOptions: 'Pilihan Pra-U',
-      public: 'Universiti Awam',
-      private: 'Universiti Swasta',
-      spmTitle: 'Kelayakan lazim lepasan SPM:',
-      pathwayTitle: 'Laluan Pengajian',
-      step1: 'Langkah 1: Pra-U / Asasi / Diploma',
-      step2: 'Langkah 2: Ijazah Sarjana Muda',
-      duration: 'Tempoh:',
+      subjects: "Subjek SPM utama",
+      allDegrees: "Pilihan ijazah",
+      preUOptions: "Pilihan Pra-U",
+      public: "Universiti Awam",
+      private: "Universiti Swasta",
+      spmTitle: "Kelayakan lazim lepasan SPM:",
+      pathwayTitle: "Laluan Pengajian",
+      step1: "Langkah 1: Pra-U / Asasi / Diploma",
+      step2: "Langkah 2: Ijazah Sarjana Muda",
+      duration: "Tempoh:",
     },
   }[locale];
 
@@ -69,8 +66,8 @@ export function CourseRouteCard({
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-2 pb-2 border-b border-hairline">
         <h3 className="text-base font-bold text-on-surface">{t.title(info.title)}</h3>
-        <Badge variant={selectedRoute.uniType === 'public' ? 'sky' : 'sage'}>
-          {selectedRoute.uniType === 'public' ? t.public : t.private}
+        <Badge variant={selectedRoute.uniType === "public" ? "sky" : "sage"}>
+          {selectedRoute.uniType === "public" ? t.public : t.private}
         </Badge>
       </div>
 
@@ -113,8 +110,8 @@ export function CourseRouteCard({
               onClick={() => setSelectedUniKey(route.uniKey)}
               className={`py-1.5 px-3 text-xs rounded-xl font-bold transition-all cursor-pointer ${
                 isSelected
-                  ? 'bg-primary-container text-on-primary-fixed border border-primary/20 shadow-soft'
-                  : 'bg-surface-container-low text-on-surface-variant border border-hairline hover:bg-surface-container'
+                  ? "bg-primary-container text-on-primary-fixed border border-primary/20 shadow-soft"
+                  : "bg-surface-container-low text-on-surface-variant border border-hairline hover:bg-surface-container"
               }`}
             >
               {route.uniName}

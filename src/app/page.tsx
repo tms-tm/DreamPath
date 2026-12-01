@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import { useEffect } from 'react';
-import { useRouter } from 'next/navigation';
-import { DashboardView } from '@/features/careers/DashboardView';
-import { useProfileStore } from '@/features/profile/useProfileStore';
-import { useSession } from '@/features/auth/useSession';
-import { useHydrated } from '@/lib/useHydrated';
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { DashboardView } from "@/features/careers/DashboardView";
+import { useProfileStore } from "@/features/profile/useProfileStore";
+import { useSession } from "@/features/auth/useSession";
+import { useHydrated } from "@/lib/useHydrated";
 
 export default function HomePage() {
   const router = useRouter();
@@ -17,7 +17,7 @@ export default function HomePage() {
     if (!hydrated || isLoading) return;
 
     if (!isOnboarded && !isAuthenticated) {
-      router.replace('/onboarding');
+      router.replace("/onboarding");
     }
   }, [hydrated, isLoading, isOnboarded, isAuthenticated, router]);
 

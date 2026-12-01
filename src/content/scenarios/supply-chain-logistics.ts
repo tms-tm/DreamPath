@@ -32,7 +32,8 @@ export const SUPPLY_CHAIN_LOGISTICS_SCENARIOS: ScenarioContent[] = [
             prompt: "Pilih satu rancangan.",
             npcName: "En. Daniel",
             npcRole: "Pengurus Logistik",
-            npcDialogue: "Hari Raya tinggal tiga minggu. Bagaimana kita merancang tempahan seterusnya?",
+            npcDialogue:
+              "Hari Raya tinggal tiga minggu. Bagaimana kita merancang tempahan seterusnya?",
           },
         },
         choices: [
@@ -46,12 +47,16 @@ export const SUPPLY_CHAIN_LOGISTICS_SCENARIOS: ScenarioContent[] = [
             ],
             i18n: {
               en: {
-                label: "Check current stock, last year's sales, and supplier lead time, then order with a sensible buffer",
-                explanation: "Using demand data and lead time avoids both empty shelves and wasted stock.",
+                label:
+                  "Check current stock, last year's sales, and supplier lead time, then order with a sensible buffer",
+                explanation:
+                  "Using demand data and lead time avoids both empty shelves and wasted stock.",
               },
               ms: {
-                label: "Semak stok semasa, jualan tahun lalu, dan masa penghantaran pembekal, kemudian tempah dengan stok simpanan munasabah",
-                explanation: "Data permintaan dan masa penghantaran mengelakkan rak kosong serta stok terbazir.",
+                label:
+                  "Semak stok semasa, jualan tahun lalu, dan masa penghantaran pembekal, kemudian tempah dengan stok simpanan munasabah",
+                explanation:
+                  "Data permintaan dan masa penghantaran mengelakkan rak kosong serta stok terbazir.",
               },
             },
           },
@@ -59,9 +64,7 @@ export const SUPPLY_CHAIN_LOGISTICS_SCENARIOS: ScenarioContent[] = [
             choiceId: "log-case-1-bad",
             nextNodeId: "log-case-1-fail",
             isCorrect: false,
-            skillImpacts: [
-              { skillId: "problem-solving", xp: 10, competencyDelta: 1 },
-            ],
+            skillImpacts: [{ skillId: "problem-solving", xp: 10, competencyDelta: 1 }],
             i18n: {
               en: {
                 label: "Order ten times the usual amount without checking storage or demand",
@@ -69,7 +72,8 @@ export const SUPPLY_CHAIN_LOGISTICS_SCENARIOS: ScenarioContent[] = [
               },
               ms: {
                 label: "Tempah sepuluh kali ganda tanpa menyemak ruang simpanan atau permintaan",
-                explanation: "Tempahan berlebihan mengikat wang, memenuhkan gudang, dan menyebabkan pembaziran.",
+                explanation:
+                  "Tempahan berlebihan mengikat wang, memenuhkan gudang, dan menyebabkan pembaziran.",
               },
             },
           },
@@ -114,7 +118,8 @@ export const SUPPLY_CHAIN_LOGISTICS_SCENARIOS: ScenarioContent[] = [
             },
             ms: {
               title: "Gudang Melimpah",
-              summary: "Rancang tempahan berdasarkan permintaan, paras stok, dan masa penghantaran.",
+              summary:
+                "Rancang tempahan berdasarkan permintaan, paras stok, dan masa penghantaran.",
             },
           },
         },

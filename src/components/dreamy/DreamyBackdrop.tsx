@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from "react";
 
 export function DreamyBackdrop() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -8,7 +8,7 @@ export function DreamyBackdrop() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
     let animId: number;
@@ -20,7 +20,7 @@ export function DreamyBackdrop() {
       ctx.scale(dpr, dpr);
     };
     resize();
-    window.addEventListener('resize', resize);
+    window.addEventListener("resize", resize);
 
     // Subtle twinkling stars
     const stars: Array<{ x: number; y: number; r: number; phase: number; speed: number }> = [];
@@ -41,7 +41,7 @@ export function DreamyBackdrop() {
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
       // Draw subtle twinkling pastel sparkles
-      ctx.fillStyle = '#94a3b8';
+      ctx.fillStyle = "#94a3b8";
       stars.forEach((s) => {
         const opacity = 0.12 + 0.3 * Math.pow(0.5 + 0.5 * Math.sin(s.phase + clock * s.speed), 2);
         ctx.globalAlpha = opacity;
@@ -55,7 +55,7 @@ export function DreamyBackdrop() {
 
     return () => {
       cancelAnimationFrame(animId);
-      window.removeEventListener('resize', resize);
+      window.removeEventListener("resize", resize);
     };
   }, []);
 
@@ -68,7 +68,7 @@ export function DreamyBackdrop() {
       <canvas
         ref={canvasRef}
         className="absolute inset-0 w-full h-full opacity-60"
-        style={{ pointerEvents: 'none' }}
+        style={{ pointerEvents: "none" }}
       />
 
       {/* Bottom Rolling Hills & Winding Path (Exact SVG Artwork from Stitch) */}
@@ -81,10 +81,7 @@ export function DreamyBackdrop() {
           xmlns="http://www.w3.org/2000/svg"
         >
           {/* Back hill */}
-          <path
-            d="M-80 260 Q 220 80, 560 210 T 1180 180 Q 1340 140, 1520 260 Z"
-            fill="#E6EEF7"
-          />
+          <path d="M-80 260 Q 220 80, 560 210 T 1180 180 Q 1340 140, 1520 260 Z" fill="#E6EEF7" />
           {/* Left main taller hill */}
           <path d="M-40 260 Q 140 30, 420 260 Z" fill="#DCE7F3" />
           {/* Secondary foreground rolling curve */}

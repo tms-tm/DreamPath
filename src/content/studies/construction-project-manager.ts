@@ -20,7 +20,8 @@ export const CONSTRUCTION_PROJECT_MANAGER_STUDIES: StudyLessonContent[] = [
             keyTerms: [
               {
                 term: "BIM",
-                definition: "A digital model holding a building's shapes and information, shared by the project team.",
+                definition:
+                  "A digital model holding a building's shapes and information, shared by the project team.",
               },
               {
                 term: "IBS",
@@ -42,7 +43,8 @@ export const CONSTRUCTION_PROJECT_MANAGER_STUDIES: StudyLessonContent[] = [
             keyTerms: [
               {
                 term: "BIM",
-                definition: "Model digital yang mengandungi bentuk dan maklumat bangunan, dikongsi oleh pasukan projek.",
+                definition:
+                  "Model digital yang mengandungi bentuk dan maklumat bangunan, dikongsi oleh pasukan projek.",
               },
               {
                 term: "IBS",

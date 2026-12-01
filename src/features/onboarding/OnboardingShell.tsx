@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { Sparkles } from 'lucide-react';
-import { Badge } from '@/components/ui';
+import React from "react";
+import { Sparkles } from "lucide-react";
+import { Badge } from "@/components/ui";
 
 interface OnboardingShellProps {
   step: 1 | 2 | 3 | 4 | 5 | 6;
@@ -19,7 +19,9 @@ export function OnboardingShell({ step, title, subtitle, children }: OnboardingS
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <Badge variant="sky">
           <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>Nebula Tier (Form 1–3) · Step {step} of {TOTAL_STEPS}</span>
+          <span>
+            Nebula Tier (Form 1–3) · Step {step} of {TOTAL_STEPS}
+          </span>
         </Badge>
 
         <div className="flex items-center gap-1.5" aria-label={`Step ${step} of ${TOTAL_STEPS}`}>
@@ -32,10 +34,10 @@ export function OnboardingShell({ step, title, subtitle, children }: OnboardingS
                 key={stepNum}
                 className={`h-2 rounded-full transition-all ${
                   isCurrent
-                    ? 'w-7 bg-primary'
+                    ? "w-7 bg-primary"
                     : isDone
-                      ? 'w-3 bg-secondary'
-                      : 'w-3 bg-surface-container-high'
+                      ? "w-3 bg-secondary"
+                      : "w-3 bg-surface-container-high"
                 }`}
               />
             );
@@ -47,7 +49,9 @@ export function OnboardingShell({ step, title, subtitle, children }: OnboardingS
         <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-on-surface tracking-tight break-words">
           {title}
         </h1>
-        {subtitle && <p className="text-xs sm:text-sm text-on-surface-variant break-words">{subtitle}</p>}
+        {subtitle && (
+          <p className="text-xs sm:text-sm text-on-surface-variant break-words">{subtitle}</p>
+        )}
       </div>
 
       {children}

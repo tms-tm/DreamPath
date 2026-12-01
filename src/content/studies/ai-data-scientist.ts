@@ -89,7 +89,8 @@ export const AI_DATA_SCIENTIST_STUDIES: StudyLessonContent[] = [
             keyTerms: [
               {
                 term: "Berat Sebelah (Bias)",
-                definition: "Kecondongan yang menjadikan keputusan tidak adil atau salah bagi sesetengah kumpulan.",
+                definition:
+                  "Kecondongan yang menjadikan keputusan tidak adil atau salah bagi sesetengah kumpulan.",
               },
               {
                 term: "SQL",

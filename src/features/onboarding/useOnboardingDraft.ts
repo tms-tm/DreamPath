@@ -31,8 +31,7 @@ export const useOnboardingDraft = create<OnboardingDraftState>((set) => ({
   quizAnswers: {},
   selectedCareerId: null,
 
-  setAuthDraft: ({ nickname, consentAcceptedAt }) =>
-    set({ nickname, consentAcceptedAt }),
+  setAuthDraft: ({ nickname, consentAcceptedAt }) => set({ nickname, consentAcceptedAt }),
 
   setAcademicProfile: ({ educationLevel, favouriteSubjects }) =>
     set({ educationLevel, favouriteSubjects }),

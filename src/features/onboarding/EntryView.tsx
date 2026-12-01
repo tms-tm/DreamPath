@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { ArrowRight, ShieldCheck, Sparkles, UserCheck } from 'lucide-react';
-import { Button, Card } from '@/components/ui';
-import { signInDemoStudent, signInStudent, signUpStudent } from '@/features/auth/authActions';
-import { OnboardingShell } from '@/features/onboarding/OnboardingShell';
-import { useOnboardingDraft } from '@/features/onboarding/useOnboardingDraft';
-import { useProfileStore } from '@/features/profile/useProfileStore';
-import { useProgressionStore } from '@/features/progression/useProgressionStore';
+import React, { useState } from "react";
+import { useRouter } from "next/navigation";
+import { ArrowRight, ShieldCheck, Sparkles, UserCheck } from "lucide-react";
+import { Button, Card } from "@/components/ui";
+import { signInDemoStudent, signInStudent, signUpStudent } from "@/features/auth/authActions";
+import { OnboardingShell } from "@/features/onboarding/OnboardingShell";
+import { useOnboardingDraft } from "@/features/onboarding/useOnboardingDraft";
+import { useProfileStore } from "@/features/profile/useProfileStore";
+import { useProgressionStore } from "@/features/progression/useProgressionStore";
 
 export function EntryView() {
   const router = useRouter();
@@ -16,10 +16,10 @@ export function EntryView() {
   const { updateProfile: updateProgressionProfile } = useProgressionStore();
   const { updateProfile } = useProfileStore();
 
-  const [tab, setTab] = useState<'signin' | 'register'>('register');
-  const [nickname, setNickname] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [tab, setTab] = useState<"signin" | "register">("register");
+  const [nickname, setNickname] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [consentChecked, setConsentChecked] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -29,17 +29,17 @@ export function EntryView() {
     setError(null);
 
     if (!email.trim() || password.length < 6) {
-      setError('Please enter a valid email and a password of at least 6 characters.');
+      setError("Please enter a valid email and a password of at least 6 characters.");
       return;
     }
 
-    if (tab === 'register') {
+    if (tab === "register") {
       if (!nickname.trim()) {
-        setError('Please choose a nickname.');
+        setError("Please choose a nickname.");
         return;
       }
       if (!consentChecked) {
-        setError('Parent or guardian permission is required to create an account.');
+        setError("Parent or guardian permission is required to create an account.");
         return;
       }
 
@@ -54,16 +54,16 @@ export function EntryView() {
       setSubmitting(false);
 
       if (!result.ok) {
-        setError(result.error ?? 'Could not create account.');
+        setError(result.error ?? "Could not create account.");
         return;
       }
 
       const cleanName = nickname.trim();
-      const avatarChar = cleanName.charAt(0).toUpperCase() || 'D';
+      const avatarChar = cleanName.charAt(0).toUpperCase() || "D";
       setAuthDraft({ nickname: cleanName, consentAcceptedAt: timestamp });
       updateProfile({ nickname: cleanName, avatarChar, leaderboardOptIn: false });
       updateProgressionProfile({ name: cleanName, avatarChar });
-      router.push('/onboarding/profile');
+      router.push("/onboarding/profile");
       return;
     }
 
@@ -72,18 +72,18 @@ export function EntryView() {
     setSubmitting(false);
 
     if (!result.ok) {
-      setError(result.error ?? 'Invalid email or password.');
+      setError(result.error ?? "Invalid email or password.");
       return;
     }
 
     if (!result.usedSupabase) {
-      const fallbackName = email.split('@')[0] || 'Student';
-      const avatarChar = fallbackName.charAt(0).toUpperCase() || 'D';
+      const fallbackName = email.split("@")[0] || "Student";
+      const avatarChar = fallbackName.charAt(0).toUpperCase() || "D";
       setAuthDraft({ nickname: fallbackName, consentAcceptedAt: null });
       updateProfile({ nickname: fallbackName, avatarChar });
       updateProgressionProfile({ name: fallbackName, avatarChar });
     }
-    router.push('/onboarding/profile');
+    router.push("/onboarding/profile");
   };
 
   const handleDemoStudent = async () => {
@@ -93,21 +93,21 @@ export function EntryView() {
 
     loadDemoStudent();
     updateProfile({
-      nickname: 'Demo Student',
-      avatarChar: 'D',
-      educationLevel: 'Form 2',
-      favouriteSubjects: ['Mathematics', 'Computing & Tech'],
+      nickname: "Demo Student",
+      avatarChar: "D",
+      educationLevel: "Form 2",
+      favouriteSubjects: ["Mathematics", "Computing & Tech"],
       leaderboardOptIn: false,
       isOnboarded: true,
     });
     if (!result.usedSupabase) {
       updateProgressionProfile({
-        name: 'Demo Student',
-        handle: '@demostudent',
-        avatarChar: 'D',
+        name: "Demo Student",
+        handle: "@demostudent",
+        avatarChar: "D",
       });
     }
-    router.push('/onboarding/invite');
+    router.push("/onboarding/invite");
   };
 
   return (
@@ -121,13 +121,13 @@ export function EntryView() {
           <button
             type="button"
             onClick={() => {
-              setTab('register');
+              setTab("register");
               setError(null);
             }}
             className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
-              tab === 'register'
-                ? 'bg-surface-container-lowest text-on-surface shadow-soft'
-                : 'text-on-surface-variant hover:text-on-surface'
+              tab === "register"
+                ? "bg-surface-container-lowest text-on-surface shadow-soft"
+                : "text-on-surface-variant hover:text-on-surface"
             }`}
           >
             Create Account
@@ -135,13 +135,13 @@ export function EntryView() {
           <button
             type="button"
             onClick={() => {
-              setTab('signin');
+              setTab("signin");
               setError(null);
             }}
             className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
-              tab === 'signin'
-                ? 'bg-surface-container-lowest text-on-surface shadow-soft'
-                : 'text-on-surface-variant hover:text-on-surface'
+              tab === "signin"
+                ? "bg-surface-container-lowest text-on-surface shadow-soft"
+                : "text-on-surface-variant hover:text-on-surface"
             }`}
           >
             Sign In
@@ -149,7 +149,7 @@ export function EntryView() {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          {tab === 'register' && (
+          {tab === "register" && (
             <div className="space-y-1.5">
               <label htmlFor="onboarding-nickname" className="text-xs font-bold text-on-surface">
                 Nickname
@@ -193,7 +193,7 @@ export function EntryView() {
             />
           </div>
 
-          {tab === 'register' && (
+          {tab === "register" && (
             <label className="flex items-start gap-3 p-3.5 rounded-xl bg-surface-container-low border border-hairline cursor-pointer">
               <input
                 type="checkbox"
@@ -202,7 +202,10 @@ export function EntryView() {
                 className="mt-0.5 h-4 w-4 rounded border-hairline accent-primary"
               />
               <span className="text-xs text-on-surface leading-relaxed flex items-start gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-secondary shrink-0 mt-0.5" aria-hidden="true" />
+                <ShieldCheck
+                  className="w-4 h-4 text-secondary shrink-0 mt-0.5"
+                  aria-hidden="true"
+                />
                 <span>
                   I confirm I have my parent or guardian&apos;s permission to use DreamPath.
                 </span>
@@ -211,14 +214,17 @@ export function EntryView() {
           )}
 
           {error && (
-            <p role="alert" className="text-xs font-semibold text-error bg-error-container px-3 py-2 rounded-lg">
+            <p
+              role="alert"
+              className="text-xs font-semibold text-error bg-error-container px-3 py-2 rounded-lg"
+            >
               {error}
             </p>
           )}
 
           <div className="flex flex-col sm:flex-row gap-3 pt-2">
             <Button type="submit" disabled={submitting} className="flex-1">
-              <span>{tab === 'register' ? 'Continue' : 'Sign In'}</span>
+              <span>{tab === "register" ? "Continue" : "Sign In"}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Button>
 
@@ -237,7 +243,9 @@ export function EntryView() {
 
         <p className="text-[11px] text-outline flex items-center gap-1.5">
           <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>We collect only your nickname and learning preferences — never your real name or school.</span>
+          <span>
+            We collect only your nickname and learning preferences — never your real name or school.
+          </span>
         </p>
       </Card>
     </OnboardingShell>

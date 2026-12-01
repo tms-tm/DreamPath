@@ -5,10 +5,12 @@ A bilingual (English & Bahasa Malaysia) career exploration web app for Malaysian
 ## Setup
 
 ### Prerequisites
+
 - Node.js `>= 20`
 - npm
 
 ### Local Development
+
 1. Install dependencies:
    ```bash
    npm install
@@ -22,15 +24,15 @@ A bilingual (English & Bahasa Malaysia) career exploration web app for Malaysian
 
 ## Scripts
 
-| Script | Command | Description |
-| :--- | :--- | :--- |
-| `dev` | `npm run dev` | Start Next.js development server |
-| `build` | `npm run build` | Build production bundle |
-| `start` | `npm run start` | Start production server |
-| `lint` | `npm run lint` | Run ESLint across the repository |
-| `typecheck` | `npm run typecheck` | Run TypeScript compiler check (`tsc --noEmit`) |
-| `test` | `npm test` | Run Vitest unit and content-validation tests (`vitest run`) |
-| `format:check` | `npm run format:check` | Verify Prettier formatting |
+| Script         | Command                | Description                                                 |
+| :------------- | :--------------------- | :---------------------------------------------------------- |
+| `dev`          | `npm run dev`          | Start Next.js development server                            |
+| `build`        | `npm run build`        | Build production bundle                                     |
+| `start`        | `npm run start`        | Start production server                                     |
+| `lint`         | `npm run lint`         | Run ESLint across the repository                            |
+| `typecheck`    | `npm run typecheck`    | Run TypeScript compiler check (`tsc --noEmit`)              |
+| `test`         | `npm test`             | Run Vitest unit and content-validation tests (`vitest run`) |
+| `format:check` | `npm run format:check` | Verify Prettier formatting                                  |
 
 ## Folder Structure
 

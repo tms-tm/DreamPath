@@ -1,7 +1,7 @@
-import { create } from 'zustand';
-import { persist, createJSONStorage } from 'zustand/middleware';
-import { TierId, SkillId } from '@/types/career';
-import { CAREERS, DEFAULT_CAREER_ID, getCareerById, resolveCareerId } from '@/content/careers';
+import { create } from "zustand";
+import { persist, createJSONStorage } from "zustand/middleware";
+import { TierId, SkillId } from "@/types/career";
+import { CAREERS, DEFAULT_CAREER_ID, getCareerById, resolveCareerId } from "@/content/careers";
 import {
   applyActivityCompletion,
   clampCompetency,
@@ -10,8 +10,8 @@ import {
   type ActivityCompletionInput,
   type ActivityCompletionResult,
   type SkillProgress,
-} from '@/features/progression/math';
-import { syncProfileToSupabase, syncProgressToSupabase } from '@/features/progression/sync';
+} from "@/features/progression/math";
+import { syncProfileToSupabase, syncProgressToSupabase } from "@/features/progression/sync";
 
 export type { SkillProgress };
 
@@ -43,7 +43,9 @@ interface ProgressionState {
   setEducationTier: (tier: TierId) => void;
   setActiveCareer: (careerId: string) => void;
   setSettings: (
-    settings: Partial<Pick<UserProfile, 'readAloudEnabled' | 'soundEffectsEnabled' | 'reduceMotion'>>
+    settings: Partial<
+      Pick<UserProfile, "readAloudEnabled" | "soundEffectsEnabled" | "reduceMotion">
+    >
   ) => void;
   updateProfile: (updated: Partial<UserProfile>) => void;
 
@@ -69,9 +71,9 @@ function getBaseSalaryForCareer(careerId: string): number {
 }
 
 const INITIAL_SKILLS: Record<SkillId, SkillProgress> = {
-  'html-css': { xp: 0, competency: 0 },
+  "html-css": { xp: 0, competency: 0 },
   javascript: { xp: 0, competency: 0 },
-  'problem-solving': { xp: 0, competency: 0 },
+  "problem-solving": { xp: 0, competency: 0 },
   communication: { xp: 0, competency: 0 },
   accessibility: { xp: 0, competency: 0 },
 };
@@ -93,12 +95,12 @@ export const useProgressionStore = create<ProgressionState>()(
   persist(
     (set, get) => ({
       profile: {
-        name: 'Demo Student',
-        handle: '@demostudent',
-        avatarChar: 'D',
-        joinedDate: '2026',
+        name: "Demo Student",
+        handle: "@demostudent",
+        avatarChar: "D",
+        joinedDate: "2026",
         currentLevel: 1,
-        educationTier: 'nebula',
+        educationTier: "nebula",
         activeCareerId: DEFAULT_CAREER_ID,
         readAloudEnabled: true,
         soundEffectsEnabled: true,
@@ -134,11 +136,9 @@ export const useProgressionStore = create<ProgressionState>()(
         scheduleProgressSync(get());
       },
 
-      setSettings: (settings) =>
-        set((state) => ({ profile: { ...state.profile, ...settings } })),
+      setSettings: (settings) => set((state) => ({ profile: { ...state.profile, ...settings } })),
 
-      updateProfile: (updated) =>
-        set((state) => ({ profile: { ...state.profile, ...updated } })),
+      updateProfile: (updated) => set((state) => ({ profile: { ...state.profile, ...updated } })),
 
       applySkillImpacts: (impacts, activityId) => {
         set((state) => {
@@ -293,8 +293,7 @@ export const useProgressionStore = create<ProgressionState>()(
             profile: {
               ...state.profile,
               currentLevel: result.currentLevel,
-              missionsCompleted:
-                state.profile.missionsCompleted + (input.missionCountDelta ?? 0),
+              missionsCompleted: state.profile.missionsCompleted + (input.missionCountDelta ?? 0),
             },
           });
           scheduleProgressSync(get());
@@ -313,7 +312,7 @@ export const useProgressionStore = create<ProgressionState>()(
       },
     }),
     {
-      name: 'dreampath-user-state',
+      name: "dreampath-user-state",
       storage: createJSONStorage(() => localStorage),
       merge: (persisted, current) => {
         const merged = { ...current, ...(persisted as Partial<ProgressionState>) };

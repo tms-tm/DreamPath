@@ -15,7 +15,10 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
       id: "oq-1",
       i18n: {
         en: { prompt: "In a school group project, which role feels most natural to you?" },
-        ms: { prompt: "Dalam projek berkumpulan sekolah, peranan manakah paling semula jadi untuk anda?" },
+        ms: {
+          prompt:
+            "Dalam projek berkumpulan sekolah, peranan manakah paling semula jadi untuk anda?",
+        },
       },
       options: [
         {
@@ -357,8 +360,13 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
     {
       id: "oq-8",
       i18n: {
-        en: { prompt: "If you could improve one thing in Malaysia right now, what would you pick?" },
-        ms: { prompt: "Jika anda boleh menambah baik satu perkara di Malaysia sekarang, apakah pilihan anda?" },
+        en: {
+          prompt: "If you could improve one thing in Malaysia right now, what would you pick?",
+        },
+        ms: {
+          prompt:
+            "Jika anda boleh menambah baik satu perkara di Malaysia sekarang, apakah pilihan anda?",
+        },
       },
       options: [
         {

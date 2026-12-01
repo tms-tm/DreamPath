@@ -14,7 +14,8 @@ export const HEALTHCARE_NURSING_SCENARIOS: ScenarioContent[] = [
       ms: {
         title: "Pesakit Yang Demam",
         categoryBadge: "Penjagaan Klinikal · Kesihatan & Kejururawatan",
-        description: "Seorang pesakit wad kelihatan kemerahan dan berkata keadaannya jauh lebih teruk berbanding sejam lalu.",
+        description:
+          "Seorang pesakit wad kelihatan kemerahan dan berkata keadaannya jauh lebih teruk berbanding sejam lalu.",
       },
     },
     nodes: [
@@ -46,12 +47,16 @@ export const HEALTHCARE_NURSING_SCENARIOS: ScenarioContent[] = [
             ],
             i18n: {
               en: {
-                label: "Check vital signs, record them, and report the change to the ward sister right away",
-                explanation: "Fresh readings and early reporting let the team act before the patient gets worse.",
+                label:
+                  "Check vital signs, record them, and report the change to the ward sister right away",
+                explanation:
+                  "Fresh readings and early reporting let the team act before the patient gets worse.",
               },
               ms: {
-                label: "Periksa tanda vital, rekodkan, dan segera laporkan perubahan kepada ketua jururawat",
-                explanation: "Bacaan terkini dan laporan awal membolehkan pasukan bertindak sebelum keadaan bertambah teruk.",
+                label:
+                  "Periksa tanda vital, rekodkan, dan segera laporkan perubahan kepada ketua jururawat",
+                explanation:
+                  "Bacaan terkini dan laporan awal membolehkan pasukan bertindak sebelum keadaan bertambah teruk.",
               },
             },
           },
@@ -59,17 +64,17 @@ export const HEALTHCARE_NURSING_SCENARIOS: ScenarioContent[] = [
             choiceId: "nurse-case-1-bad",
             nextNodeId: "nurse-case-1-fail",
             isCorrect: false,
-            skillImpacts: [
-              { skillId: "problem-solving", xp: 10, competencyDelta: 1 },
-            ],
+            skillImpacts: [{ skillId: "problem-solving", xp: 10, competencyDelta: 1 }],
             i18n: {
               en: {
                 label: "Wait for the next scheduled round in four hours",
-                explanation: "A sudden change needs checking now; delay can put the patient at risk.",
+                explanation:
+                  "A sudden change needs checking now; delay can put the patient at risk.",
               },
               ms: {
                 label: "Tunggu rondaan berjadual seterusnya dalam empat jam",
-                explanation: "Perubahan mendadak perlu diperiksa segera; kelewatan boleh membahayakan pesakit.",
+                explanation:
+                  "Perubahan mendadak perlu diperiksa segera; kelewatan boleh membahayakan pesakit.",
               },
             },
           },
@@ -92,7 +97,8 @@ export const HEALTHCARE_NURSING_SCENARIOS: ScenarioContent[] = [
             },
             ms: {
               title: "Amaran Dikesan Awal!",
-              summary: "Pemeriksaan pantas anda membantu pasukan memulakan rawatan tepat pada masanya.",
+              summary:
+                "Pemeriksaan pantas anda membantu pasukan memulakan rawatan tepat pada masanya.",
             },
           },
         },
@@ -152,7 +158,8 @@ export const HEALTHCARE_NURSING_SCENARIOS: ScenarioContent[] = [
             prompt: "Respons manakah yang mesra dan selamat?",
             npcName: "Sister Aminah",
             npcRole: "Ketua Jururawat Wad",
-            npcDialogue: "Mereka risau dan bertanya tentang keputusan ujian. Bagaimana anda bertindak balas?",
+            npcDialogue:
+              "Mereka risau dan bertanya tentang keputusan ujian. Bagaimana anda bertindak balas?",
           },
         },
         choices: [
@@ -160,17 +167,17 @@ export const HEALTHCARE_NURSING_SCENARIOS: ScenarioContent[] = [
             choiceId: "nurse-case-2-bad",
             nextNodeId: "nurse-case-2-fail",
             isCorrect: false,
-            skillImpacts: [
-              { skillId: "problem-solving", xp: 10, competencyDelta: 1 },
-            ],
+            skillImpacts: [{ skillId: "problem-solving", xp: 10, competencyDelta: 1 }],
             i18n: {
               en: {
                 label: "Show them the whole record on your screen to calm them quickly",
-                explanation: "Records are private. Sharing without permission breaks trust and the rules.",
+                explanation:
+                  "Records are private. Sharing without permission breaks trust and the rules.",
               },
               ms: {
                 label: "Tunjukkan keseluruhan rekod pada skrin supaya mereka cepat tenang",
-                explanation: "Rekod adalah sulit. Berkongsi tanpa kebenaran merosakkan kepercayaan dan melanggar peraturan.",
+                explanation:
+                  "Rekod adalah sulit. Berkongsi tanpa kebenaran merosakkan kepercayaan dan melanggar peraturan.",
               },
             },
           },
@@ -184,12 +191,16 @@ export const HEALTHCARE_NURSING_SCENARIOS: ScenarioContent[] = [
             ],
             i18n: {
               en: {
-                label: "Listen calmly, confirm what the patient allows to be shared, and ask the nurse in charge to explain",
-                explanation: "Kind listening plus a privacy check builds trust and protects the patient.",
+                label:
+                  "Listen calmly, confirm what the patient allows to be shared, and ask the nurse in charge to explain",
+                explanation:
+                  "Kind listening plus a privacy check builds trust and protects the patient.",
               },
               ms: {
-                label: "Dengar dengan tenang, pastikan apa yang pesakit benarkan dikongsi, dan minta jururawat bertugas menerangkan",
-                explanation: "Mendengar dengan mesra serta menyemak privasi membina kepercayaan dan melindungi pesakit.",
+                label:
+                  "Dengar dengan tenang, pastikan apa yang pesakit benarkan dikongsi, dan minta jururawat bertugas menerangkan",
+                explanation:
+                  "Mendengar dengan mesra serta menyemak privasi membina kepercayaan dan melindungi pesakit.",
               },
             },
           },

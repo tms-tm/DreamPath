@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import React from 'react';
-import Link from 'next/link';
-import { ArrowRight, BookOpen, Flame, HelpCircle, Play, Sparkles, Zap } from 'lucide-react';
-import { Badge, Card, PageHeader, ProgressBar } from '@/components/ui';
-import { getCareerById, CAREERS } from '@/content/careers';
-import { getQuizzesByCareer, QUIZZES } from '@/content/quizzes';
-import { getScenariosByCareer, SCENARIOS } from '@/content/scenarios';
-import { getStudiesByCareer, STUDY_LESSONS } from '@/content/studies';
-import { useProgressionStore } from '@/features/progression/useProgressionStore';
+import React from "react";
+import Link from "next/link";
+import { ArrowRight, BookOpen, Flame, HelpCircle, Play, Sparkles, Zap } from "lucide-react";
+import { Badge, Card, PageHeader, ProgressBar } from "@/components/ui";
+import { getCareerById, CAREERS } from "@/content/careers";
+import { getQuizzesByCareer, QUIZZES } from "@/content/quizzes";
+import { getScenariosByCareer, SCENARIOS } from "@/content/scenarios";
+import { getStudiesByCareer, STUDY_LESSONS } from "@/content/studies";
+import { useProgressionStore } from "@/features/progression/useProgressionStore";
 
 export default function PracticeModesPage() {
   const { profile, totalXp, completedActivityIds } = useProgressionStore();
@@ -24,9 +24,7 @@ export default function PracticeModesPage() {
 
   const completedStudies = studyPool.filter((s) => completedActivityIds.includes(s.id)).length;
   const completedQuizzes = quizPool.filter((q) => completedActivityIds.includes(q.id)).length;
-  const completedScenarios = scenarioPool.filter((s) =>
-    completedActivityIds.includes(s.id)
-  ).length;
+  const completedScenarios = scenarioPool.filter((s) => completedActivityIds.includes(s.id)).length;
 
   const dailyTargetXp = 250;
   const dailyProgressPct = Math.min(100, Math.round((totalXp / dailyTargetXp) * 100));
@@ -61,7 +59,7 @@ export default function PracticeModesPage() {
               Total XP Milestone
             </span>
             <p className="text-base font-bold text-on-surface">
-              {totalXp.toLocaleString()}{' '}
+              {totalXp.toLocaleString()}{" "}
               <span className="text-xs font-normal text-on-surface-variant">
                 / {dailyTargetXp} XP
               </span>
@@ -93,7 +91,8 @@ export default function PracticeModesPage() {
               </span>
               <h2 className="text-xl font-bold text-on-surface">Study Mode</h2>
               <p className="text-xs text-on-surface-variant leading-relaxed">
-                Read bite-sized bilingual lessons, explore key terms, and listen with read-aloud narration.
+                Read bite-sized bilingual lessons, explore key terms, and listen with read-aloud
+                narration.
               </p>
             </div>
 
@@ -139,7 +138,8 @@ export default function PracticeModesPage() {
               </span>
               <h2 className="text-xl font-bold text-on-surface">Quiz Mode</h2>
               <p className="text-xs text-on-surface-variant leading-relaxed">
-                5-question checkpoints tailored to Nebula tier (Ages 13–15) with instant feedback and star ratings.
+                5-question checkpoints tailored to Nebula tier (Ages 13–15) with instant feedback
+                and star ratings.
               </p>
             </div>
 
@@ -186,7 +186,8 @@ export default function PracticeModesPage() {
               </span>
               <h2 className="text-xl font-bold text-on-surface">Simulation Mode</h2>
               <p className="text-xs text-on-surface-variant leading-relaxed">
-                Step into realistic workplace scenarios with mentor guidance and see how your choices shape outcomes.
+                Step into realistic workplace scenarios with mentor guidance and see how your
+                choices shape outcomes.
               </p>
             </div>
 

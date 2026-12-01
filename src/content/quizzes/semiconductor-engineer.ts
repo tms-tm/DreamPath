@@ -11,7 +11,8 @@ export const SEMICONDUCTOR_ENGINEER_QUIZZES: QuizContent[] = [
       },
       ms: {
         title: "Asas Cip & Litar",
-        description: "Uji silikon, transistor, bilik bersih, semakan litar, dan pelaporan kerosakan.",
+        description:
+          "Uji silikon, transistor, bilik bersih, semakan litar, dan pelaporan kerosakan.",
       },
     },
     questions: [
@@ -221,7 +222,8 @@ export const SEMICONDUCTOR_ENGINEER_QUIZZES: QuizContent[] = [
         correctLabel: "B",
         i18n: {
           en: {
-            question: "A machine starts producing more faulty chips than usual. What should you do?",
+            question:
+              "A machine starts producing more faulty chips than usual. What should you do?",
             options: [
               {
                 label: "A",
@@ -246,7 +248,8 @@ export const SEMICONDUCTOR_ENGINEER_QUIZZES: QuizContent[] = [
             ],
           },
           ms: {
-            question: "Sebuah mesin mula menghasilkan lebih banyak cip rosak. Apakah tindakan anda?",
+            question:
+              "Sebuah mesin mula menghasilkan lebih banyak cip rosak. Apakah tindakan anda?",
             options: [
               {
                 label: "A",

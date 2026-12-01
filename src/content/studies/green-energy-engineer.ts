@@ -24,7 +24,8 @@ export const GREEN_ENERGY_ENGINEER_STUDIES: StudyLessonContent[] = [
               },
               {
                 term: "Carbon Footprint",
-                definition: "The total greenhouse gas emissions caused by an activity, product, or organisation.",
+                definition:
+                  "The total greenhouse gas emissions caused by an activity, product, or organisation.",
               },
             ],
           },
@@ -46,7 +47,8 @@ export const GREEN_ENERGY_ENGINEER_STUDIES: StudyLessonContent[] = [
               },
               {
                 term: "Jejak Karbon",
-                definition: "Jumlah pelepasan gas rumah hijau akibat sesuatu aktiviti, produk, atau organisasi.",
+                definition:
+                  "Jumlah pelepasan gas rumah hijau akibat sesuatu aktiviti, produk, atau organisasi.",
               },
             ],
           },

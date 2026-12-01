@@ -1,19 +1,19 @@
-'use client';
+"use client";
 
-import React from 'react';
-import Link from 'next/link';
-import { BookOpen, GraduationCap, Play, Sparkles, TrendingUp, Wallet } from 'lucide-react';
-import { Badge, Button, Card, PageHeader } from '@/components/ui';
-import { CAREERS, DEFAULT_CAREER_ID, getCareerById, resolveCareerId } from '@/content/careers';
-import type { CareerContent } from '@/content/schemas';
-import { useProfileStore } from '@/features/profile/useProfileStore';
-import { useProgressionStore } from '@/features/progression/useProgressionStore';
-import { useSettingsStore } from '@/features/settings/useSettingsStore';
-import { getDictionary, type UiDictionary } from '@/lib/i18n';
-import { useHydrated } from '@/lib/useHydrated';
+import React from "react";
+import Link from "next/link";
+import { BookOpen, GraduationCap, Play, Sparkles, TrendingUp, Wallet } from "lucide-react";
+import { Badge, Button, Card, PageHeader } from "@/components/ui";
+import { CAREERS, DEFAULT_CAREER_ID, getCareerById, resolveCareerId } from "@/content/careers";
+import type { CareerContent } from "@/content/schemas";
+import { useProfileStore } from "@/features/profile/useProfileStore";
+import { useProgressionStore } from "@/features/progression/useProgressionStore";
+import { useSettingsStore } from "@/features/settings/useSettingsStore";
+import { getDictionary, type UiDictionary } from "@/lib/i18n";
+import { useHydrated } from "@/lib/useHydrated";
 
 interface CareerSectionProps {
-  info: CareerContent['i18n']['en'];
+  info: CareerContent["i18n"]["en"];
   dict: UiDictionary;
 }
 
@@ -84,7 +84,7 @@ function ChipList({
 }: {
   title: string;
   items: string[];
-  variant: 'neutral' | 'sage' | 'sky';
+  variant: "neutral" | "sage" | "sky";
 }) {
   return (
     <div className="p-4 rounded-xl bg-surface border border-hairline space-y-2">
@@ -110,7 +110,7 @@ export function CareerExplorerView() {
   const hydrated = useHydrated();
 
   // Saved choices live in the browser, so the first render matches the server's defaults.
-  const locale = hydrated ? savedLocale : 'en';
+  const locale = hydrated ? savedLocale : "en";
   const dict = getDictionary(locale);
   const activeCareer = getCareerById(
     hydrated ? resolveCareerId(profile.activeCareerId) : DEFAULT_CAREER_ID
@@ -150,7 +150,7 @@ export function CareerExplorerView() {
             <p className="text-xs text-on-surface-variant mt-1">{activeInfo.description}</p>
           </div>
           <Link
-            href={locale === 'ms' ? '/simulation?lang=ms' : '/simulation'}
+            href={locale === "ms" ? "/simulation?lang=ms" : "/simulation"}
             className="px-5 py-2.5 rounded-xl bg-primary-container hover:bg-primary-fixed-dim text-on-primary-fixed text-xs font-bold transition-all inline-flex items-center gap-2 shrink-0"
           >
             <Play className="w-4 h-4" aria-hidden="true" />
@@ -178,8 +178,8 @@ export function CareerExplorerView() {
               >
                 <span className="text-xs font-medium text-on-surface-variant">{band.label}</span>
                 <div className="text-lg font-bold text-on-surface mt-1">
-                  RM {band.range[0].toLocaleString('en-MY')} – RM{' '}
-                  {band.range[1].toLocaleString('en-MY')} {dict.common.perMonth}
+                  RM {band.range[0].toLocaleString("en-MY")} – RM{" "}
+                  {band.range[1].toLocaleString("en-MY")} {dict.common.perMonth}
                 </div>
               </div>
             ))}
@@ -221,8 +221,8 @@ export function CareerExplorerView() {
                 key={career.id}
                 className={`p-4 rounded-xl border transition-all flex flex-col gap-4 ${
                   isActive
-                    ? 'border-primary bg-surface-container-lowest shadow-soft'
-                    : 'border-hairline bg-surface hover:bg-surface-container-lowest hover:border-primary'
+                    ? "border-primary bg-surface-container-lowest shadow-soft"
+                    : "border-hairline bg-surface hover:bg-surface-container-lowest hover:border-primary"
                 }`}
               >
                 <div className="space-y-1.5">
@@ -237,7 +237,7 @@ export function CareerExplorerView() {
                 <div className="mt-auto pt-3 border-t border-hairline flex justify-end">
                   <Button
                     size="sm"
-                    variant={isActive ? 'primary' : 'secondary'}
+                    variant={isActive ? "primary" : "secondary"}
                     aria-pressed={isActive}
                     onClick={() => handleSwitch(career.id)}
                   >

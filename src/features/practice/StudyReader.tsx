@@ -1,24 +1,24 @@
-'use client';
+"use client";
 
-import React, { useMemo, useState } from 'react';
-import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
-import { ArrowLeft, BookOpen, CheckCircle2, Clock, Volume2, VolumeX } from 'lucide-react';
-import { Badge, Button, Card, PageHeader } from '@/components/ui';
-import { STUDY_LESSONS, getStudiesByCareer, getStudyById } from '@/content/studies';
-import { getDictionary, pickLocalized, type Locale } from '@/lib/i18n';
-import { useProgressionStore } from '@/features/progression/useProgressionStore';
-import { speakText, stopSpeaking } from '@/utils/sound';
+import React, { useMemo, useState } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { ArrowLeft, BookOpen, CheckCircle2, Clock, Volume2, VolumeX } from "lucide-react";
+import { Badge, Button, Card, PageHeader } from "@/components/ui";
+import { STUDY_LESSONS, getStudiesByCareer, getStudyById } from "@/content/studies";
+import { getDictionary, pickLocalized, type Locale } from "@/lib/i18n";
+import { useProgressionStore } from "@/features/progression/useProgressionStore";
+import { speakText, stopSpeaking } from "@/utils/sound";
 
 export function StudyReader() {
   const searchParams = useSearchParams();
   const { profile, completedActivityIds, completeActivity } = useProgressionStore();
 
-  const locale: Locale = searchParams.get('lang') === 'ms' ? 'ms' : 'en';
+  const locale: Locale = searchParams.get("lang") === "ms" ? "ms" : "en";
   const dict = getDictionary(locale);
 
-  const requestedCareer = searchParams.get('career') || profile.activeCareerId;
-  const requestedId = searchParams.get('id');
+  const requestedCareer = searchParams.get("career") || profile.activeCareerId;
+  const requestedId = searchParams.get("id");
 
   const availableLessons = useMemo(() => {
     const byCareer = getStudiesByCareer(requestedCareer);
@@ -57,7 +57,7 @@ export function StudyReader() {
     const fullText = [
       lessonI18n.title,
       ...lessonI18n.sections.flatMap((sec) => [sec.heading, ...sec.body]),
-    ].join('. ');
+    ].join(". ");
     speakText(fullText);
     setIsReading(true);
   };
@@ -88,7 +88,7 @@ export function StudyReader() {
               <Button
                 key={item.id}
                 size="sm"
-                variant={item.id === lesson.id ? 'primary' : 'secondary'}
+                variant={item.id === lesson.id ? "primary" : "secondary"}
                 onClick={() => {
                   stopSpeaking();
                   setIsReading(false);
@@ -160,7 +160,10 @@ export function StudyReader() {
         ))}
       </div>
 
-      <Card variant="muted" className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <Card
+        variant="muted"
+        className="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+      >
         <div className="text-xs text-on-surface-variant">
           {isCompleted ? dict.practice.replayNotice : `+${lesson.xpReward} XP · ${lesson.skillId}`}
         </div>

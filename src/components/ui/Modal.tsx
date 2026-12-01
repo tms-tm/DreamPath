@@ -13,14 +13,7 @@ export interface ModalProps {
   className?: string;
 }
 
-export function Modal({
-  open,
-  onClose,
-  title,
-  description,
-  children,
-  className,
-}: ModalProps) {
+export function Modal({ open, onClose, title, description, children, className }: ModalProps) {
   const panelRef = React.useRef<HTMLDivElement>(null);
   const titleId = React.useId();
   const descriptionId = React.useId();

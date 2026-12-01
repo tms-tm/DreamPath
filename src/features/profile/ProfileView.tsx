@@ -1,17 +1,16 @@
-'use client';
+"use client";
 
-import React from 'react';
-import Link from 'next/link';
-import { Award, Compass, Eye, Flame, RotateCcw, Shield, Wallet } from 'lucide-react';
-import { Badge, Card, PageHeader, ProgressBar } from '@/components/ui';
-import { CAREERS, getCareerById } from '@/content/careers';
-import { useProfileStore } from '@/features/profile/useProfileStore';
-import { XP_PER_LEVEL } from '@/features/progression/math';
-import { useProgressionStore } from '@/features/progression/useProgressionStore';
+import React from "react";
+import Link from "next/link";
+import { Award, Compass, Eye, Flame, RotateCcw, Shield, Wallet } from "lucide-react";
+import { Badge, Card, PageHeader, ProgressBar } from "@/components/ui";
+import { CAREERS, getCareerById } from "@/content/careers";
+import { useProfileStore } from "@/features/profile/useProfileStore";
+import { XP_PER_LEVEL } from "@/features/progression/math";
+import { useProgressionStore } from "@/features/progression/useProgressionStore";
 
 export function ProfileView() {
-  const { profile, totalXp, simulatedSalary, skills, completedActivityIds } =
-    useProgressionStore();
+  const { profile, totalXp, simulatedSalary, skills, completedActivityIds } = useProgressionStore();
   const {
     nickname,
     educationLevel,
@@ -28,11 +27,11 @@ export function ProfileView() {
   const levelPct = Math.round((xpIntoLevel / XP_PER_LEVEL) * 100);
 
   const skillEntries = [
-    { key: 'problem-solving' as const, name: 'Problem Solving' },
-    { key: 'html-css' as const, name: 'HTML & CSS' },
-    { key: 'communication' as const, name: 'Communication' },
-    { key: 'javascript' as const, name: 'JavaScript' },
-    { key: 'accessibility' as const, name: 'Accessibility' },
+    { key: "problem-solving" as const, name: "Problem Solving" },
+    { key: "html-css" as const, name: "HTML & CSS" },
+    { key: "communication" as const, name: "Communication" },
+    { key: "javascript" as const, name: "JavaScript" },
+    { key: "accessibility" as const, name: "Accessibility" },
   ];
 
   return (
@@ -81,7 +80,7 @@ export function ProfileView() {
             <Wallet className="w-4 h-4 text-secondary" aria-hidden="true" />
           </div>
           <div className="text-2xl font-bold text-on-surface">
-            RM {simulatedSalary.toLocaleString()}{' '}
+            RM {simulatedSalary.toLocaleString()}{" "}
             <span className="text-sm font-normal text-on-surface-variant">/mo</span>
           </div>
           <Badge variant="sage">Estimated (MY)</Badge>
@@ -92,9 +91,7 @@ export function ProfileView() {
             <span>ACTIVITIES DONE</span>
             <Shield className="w-4 h-4 text-tertiary" aria-hidden="true" />
           </div>
-          <div className="text-2xl font-bold text-on-surface">
-            {completedActivityIds.length}
-          </div>
+          <div className="text-2xl font-bold text-on-surface">{completedActivityIds.length}</div>
           <p className="text-xs text-on-surface-variant">Lessons, quizzes &amp; scenarios</p>
         </Card>
 
@@ -113,7 +110,8 @@ export function ProfileView() {
         <Card className="space-y-3">
           <h2 className="text-base font-bold text-on-surface">Academic Focus</h2>
           <p className="text-xs text-on-surface-variant">
-            Only your form level and favourite subjects are stored — never quiz answers or school names.
+            Only your form level and favourite subjects are stored — never quiz answers or school
+            names.
           </p>
           <div className="flex flex-wrap gap-2 pt-1">
             <Badge variant="sky">{educationLevel}</Badge>

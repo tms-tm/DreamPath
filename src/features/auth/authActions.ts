@@ -1,7 +1,7 @@
-import { DEFAULT_CAREER_ID, getCareerById } from '@/content/careers';
-import { createSupabaseBrowserClient, isSupabaseConfigured } from '@/lib/supabase/client';
-import { computeSimulatedSalary } from '@/features/progression/math';
-import { hydrateFromSupabase } from '@/features/progression/sync';
+import { DEFAULT_CAREER_ID, getCareerById } from "@/content/careers";
+import { createSupabaseBrowserClient, isSupabaseConfigured } from "@/lib/supabase/client";
+import { computeSimulatedSalary } from "@/features/progression/math";
+import { hydrateFromSupabase } from "@/features/progression/sync";
 
 export interface AuthActionResult {
   ok: boolean;
@@ -10,10 +10,8 @@ export interface AuthActionResult {
   userId?: string;
 }
 
-const DEMO_EMAIL =
-  process.env.NEXT_PUBLIC_DEMO_EMAIL || 'demo.student@dreampath.example';
-const DEMO_PASSWORD =
-  process.env.NEXT_PUBLIC_DEMO_PASSWORD || 'DemoStudent123!';
+const DEMO_EMAIL = process.env.NEXT_PUBLIC_DEMO_EMAIL || "demo.student@dreampath.example";
+const DEMO_PASSWORD = process.env.NEXT_PUBLIC_DEMO_PASSWORD || "DemoStudent123!";
 
 export async function signUpStudent(params: {
   nickname: string;
@@ -25,7 +23,7 @@ export async function signUpStudent(params: {
     return {
       ok: false,
       usedSupabase: false,
-      error: 'Parent or guardian permission is required to create an account.',
+      error: "Parent or guardian permission is required to create an account.",
     };
   }
 
@@ -49,24 +47,24 @@ export async function signUpStudent(params: {
 
   const userId = data.user?.id;
   if (userId) {
-    const avatarChar = params.nickname.trim().charAt(0).toUpperCase() || 'D';
-    await supabase.from('profiles').upsert(
+    const avatarChar = params.nickname.trim().charAt(0).toUpperCase() || "D";
+    await supabase.from("profiles").upsert(
       {
         id: userId,
         username: params.nickname.trim(),
         avatar_char: avatarChar,
-        education_level: 'Form 2',
-        favourite_subjects: ['Mathematics', 'Computing & Tech'],
+        education_level: "Form 2",
+        favourite_subjects: ["Mathematics", "Computing & Tech"],
         active_career_id: DEFAULT_CAREER_ID,
         consent_accepted_at: params.consentAcceptedAt,
         leaderboard_opt_in: false,
-        locale: 'en',
+        locale: "en",
         is_demo_seed: false,
       },
-      { onConflict: 'id' }
+      { onConflict: "id" }
     );
 
-    await supabase.from('user_progress').upsert(
+    await supabase.from("user_progress").upsert(
       {
         id: userId,
         total_xp: 0,
@@ -81,7 +79,7 @@ export async function signUpStudent(params: {
         completed_quests: [],
         completed_activity_ids: [],
       },
-      { onConflict: 'id' }
+      { onConflict: "id" }
     );
   }
 
@@ -110,7 +108,7 @@ export async function signInStudent(params: {
     return {
       ok: false,
       usedSupabase: true,
-      error: error?.message ?? 'Invalid email or password.',
+      error: error?.message ?? "Invalid email or password.",
     };
   }
 

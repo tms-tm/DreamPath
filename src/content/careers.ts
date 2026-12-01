@@ -320,12 +320,7 @@ export const CAREERS: CareerContent[] = [
           "Principles of Accounting or Economics",
           "English",
         ],
-        preUPaths: [
-          "Matrikulasi (Accounting)",
-          "STPM",
-          "Asasi",
-          "Diploma in Islamic Finance",
-        ],
+        preUPaths: ["Matrikulasi (Accounting)", "STPM", "Asasi", "Diploma in Islamic Finance"],
         degreePathway:
           "Bachelor's in Islamic Finance, Finance, Financial Technology, or Computer Science, plus certifications (INCEIF PCIF / CIFE / CIFP)",
         uniExamples: ["UIAM", "INCEIF University", "UM", "UKM", "USIM"],
@@ -351,12 +346,7 @@ export const CAREERS: CareerContent[] = [
           "Prinsip Perakaunan atau Ekonomi",
           "Bahasa Inggeris",
         ],
-        preUPaths: [
-          "Matrikulasi (Perakaunan)",
-          "STPM",
-          "Asasi",
-          "Diploma Kewangan Islam",
-        ],
+        preUPaths: ["Matrikulasi (Perakaunan)", "STPM", "Asasi", "Diploma Kewangan Islam"],
         degreePathway:
           "Sarjana Muda Kewangan Islam, Kewangan, Teknologi Kewangan, atau Sains Komputer, serta pensijilan (INCEIF PCIF / CIFE / CIFP)",
         uniExamples: ["UIAM", "INCEIF University", "UM", "UKM", "USIM"],
@@ -448,12 +438,7 @@ export const CAREERS: CareerContent[] = [
           "Civil & MEP engineering",
           "Industrialised Building System (IBS) project management",
         ],
-        spmSubjects: [
-          "Physics",
-          "Additional Mathematics",
-          "Mathematics",
-          "Engineering Drawing",
-        ],
+        spmSubjects: ["Physics", "Additional Mathematics", "Mathematics", "Engineering Drawing"],
         preUPaths: [
           "Matrikulasi (Science)",
           "STPM (Science)",
@@ -512,12 +497,7 @@ export const CAREERS: CareerContent[] = [
           "Growing. Online job offerings rose 17.8% quarter-on-quarter to 654,655 in Q3 2026, with strong employer demand for SQL, Power BI, and reporting.",
         topSkills: ["SQL", "Power BI & Excel", "Business communication & reporting"],
         spmSubjects: ["Mathematics", "Additional Mathematics", "Computer Science or Economics"],
-        preUPaths: [
-          "Matrikulasi",
-          "STPM",
-          "Asasi",
-          "Diploma in Statistics or Computer Science",
-        ],
+        preUPaths: ["Matrikulasi", "STPM", "Asasi", "Diploma in Statistics or Computer Science"],
         degreePathway:
           "Bachelor's in Statistics, Computer Science, Data Science, or Business Analytics",
         uniExamples: ["UM", "UKM", "UUM", "UiTM", "Sunway"],
@@ -535,7 +515,8 @@ export const CAREERS: CareerContent[] = [
         topSkills: ["SQL", "Power BI & Excel", "Komunikasi perniagaan & pelaporan"],
         spmSubjects: ["Matematik", "Matematik Tambahan", "Sains Komputer atau Ekonomi"],
         preUPaths: ["Matrikulasi", "STPM", "Asasi", "Diploma Statistik atau Sains Komputer"],
-        degreePathway: "Sarjana Muda Statistik, Sains Komputer, Sains Data, atau Analitik Perniagaan",
+        degreePathway:
+          "Sarjana Muda Statistik, Sains Komputer, Sains Data, atau Analitik Perniagaan",
         uniExamples: ["UM", "UKM", "UUM", "UiTM", "Sunway"],
         salaryRange: "RM 2,500 – RM 4,500/bln",
         salarySource: SOURCE_MS,
@@ -558,7 +539,11 @@ export const CAREERS: CareerContent[] = [
         marketDemand: "Moderate to high demand",
         growthTrend:
           "Growing. 4,000+ logistics listings on Indeed and 195,730 national vacancies in H1 2026, driven by e-commerce, domestic trade, and tourism.",
-        topSkills: ["Excel & data tracking", "SAP / ERP systems", "Inventory & procurement planning"],
+        topSkills: [
+          "Excel & data tracking",
+          "SAP / ERP systems",
+          "Inventory & procurement planning",
+        ],
         spmSubjects: ["Mathematics", "Business", "Economics", "English"],
         preUPaths: [
           "STPM",
@@ -586,12 +571,7 @@ export const CAREERS: CareerContent[] = [
           "Perancangan inventori & perolehan",
         ],
         spmSubjects: ["Matematik", "Perniagaan", "Ekonomi", "Bahasa Inggeris"],
-        preUPaths: [
-          "STPM",
-          "Matrikulasi (Perakaunan)",
-          "Asasi Perniagaan",
-          "Diploma Logistik",
-        ],
+        preUPaths: ["STPM", "Matrikulasi (Perakaunan)", "Asasi Perniagaan", "Diploma Logistik"],
         degreePathway:
           "Sarjana Muda atau Diploma Logistik, Pengurusan Rantaian Bekalan, Pentadbiran Perniagaan, Pengangkutan, atau Perdagangan Antarabangsa",
         uniExamples: ["UUM", "UiTM", "UniKL", "UMT"],

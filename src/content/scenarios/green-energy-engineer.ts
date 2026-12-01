@@ -32,7 +32,8 @@ export const GREEN_ENERGY_ENGINEER_SCENARIOS: ScenarioContent[] = [
             prompt: "Pilih langkah pertama.",
             npcName: "Ir. Kumar",
             npcRole: "Jurutera Tenaga Boleh Baharu",
-            npcDialogue: "Pengetua berharap panel dapat dipasang segera. Apakah langkah pertama kita?",
+            npcDialogue:
+              "Pengetua berharap panel dapat dipasang segera. Apakah langkah pertama kita?",
           },
         },
         choices: [
@@ -40,17 +41,17 @@ export const GREEN_ENERGY_ENGINEER_SCENARIOS: ScenarioContent[] = [
             choiceId: "green-case-1-bad",
             nextNodeId: "green-case-1-fail",
             isCorrect: false,
-            skillImpacts: [
-              { skillId: "problem-solving", xp: 10, competencyDelta: 1 },
-            ],
+            skillImpacts: [{ skillId: "problem-solving", xp: 10, competencyDelta: 1 }],
             i18n: {
               en: {
                 label: "Buy the largest system available and fit it wherever there is space",
-                explanation: "Skipping checks can overload the roof, waste money, and produce less power.",
+                explanation:
+                  "Skipping checks can overload the roof, waste money, and produce less power.",
               },
               ms: {
                 label: "Beli sistem paling besar dan pasang di mana-mana ruang kosong",
-                explanation: "Melangkau semakan boleh membebankan bumbung, membazir, dan menghasilkan kurang tenaga.",
+                explanation:
+                  "Melangkau semakan boleh membebankan bumbung, membazir, dan menghasilkan kurang tenaga.",
               },
             },
           },
@@ -64,12 +65,16 @@ export const GREEN_ENERGY_ENGINEER_SCENARIOS: ScenarioContent[] = [
             ],
             i18n: {
               en: {
-                label: "Survey roof strength and shade, and study the electricity bills before sizing the system",
-                explanation: "A site survey and usage data give a safe design that fits real needs.",
+                label:
+                  "Survey roof strength and shade, and study the electricity bills before sizing the system",
+                explanation:
+                  "A site survey and usage data give a safe design that fits real needs.",
               },
               ms: {
-                label: "Tinjau kekuatan dan teduhan bumbung, serta kaji bil elektrik sebelum menentukan saiz sistem",
-                explanation: "Tinjauan tapak dan data penggunaan menghasilkan reka bentuk selamat yang memenuhi keperluan.",
+                label:
+                  "Tinjau kekuatan dan teduhan bumbung, serta kaji bil elektrik sebelum menentukan saiz sistem",
+                explanation:
+                  "Tinjauan tapak dan data penggunaan menghasilkan reka bentuk selamat yang memenuhi keperluan.",
               },
             },
           },
@@ -92,7 +97,8 @@ export const GREEN_ENERGY_ENGINEER_SCENARIOS: ScenarioContent[] = [
             },
             ms: {
               title: "Reka Bentuk Cerah & Selamat!",
-              summary: "Sistem sesuai dengan bumbung dan sepadan dengan penggunaan elektrik sekolah.",
+              summary:
+                "Sistem sesuai dengan bumbung dan sepadan dengan penggunaan elektrik sekolah.",
             },
           },
         },

@@ -32,7 +32,8 @@ export const AI_DATA_SCIENTIST_SCENARIOS: ScenarioContent[] = [
             prompt: "Apakah yang anda lakukan sebelum mempercayai ramalan?",
             npcName: "Dr. Lim",
             npcRole: "Saintis Data Kanan",
-            npcDialogue: "Kita ada data jualan dua bulan, tetapi ada hari yang kosong. Apakah rancangan anda?",
+            npcDialogue:
+              "Kita ada data jualan dua bulan, tetapi ada hari yang kosong. Apakah rancangan anda?",
           },
         },
         choices: [
@@ -46,12 +47,16 @@ export const AI_DATA_SCIENTIST_SCENARIOS: ScenarioContent[] = [
             ],
             i18n: {
               en: {
-                label: "Check the blank days, clean the data, then test on days the model has not seen",
-                explanation: "Clean data and testing on unseen days show whether the predictions can be trusted.",
+                label:
+                  "Check the blank days, clean the data, then test on days the model has not seen",
+                explanation:
+                  "Clean data and testing on unseen days show whether the predictions can be trusted.",
               },
               ms: {
-                label: "Semak hari yang kosong, bersihkan data, kemudian uji pada hari yang belum dilihat model",
-                explanation: "Data bersih dan ujian pada hari baharu menunjukkan sama ada ramalan boleh dipercayai.",
+                label:
+                  "Semak hari yang kosong, bersihkan data, kemudian uji pada hari yang belum dilihat model",
+                explanation:
+                  "Data bersih dan ujian pada hari baharu menunjukkan sama ada ramalan boleh dipercayai.",
               },
             },
           },
@@ -59,17 +64,17 @@ export const AI_DATA_SCIENTIST_SCENARIOS: ScenarioContent[] = [
             choiceId: "ai-case-1-bad",
             nextNodeId: "ai-case-1-fail",
             isCorrect: false,
-            skillImpacts: [
-              { skillId: "problem-solving", xp: 10, competencyDelta: 1 },
-            ],
+            skillImpacts: [{ skillId: "problem-solving", xp: 10, competencyDelta: 1 }],
             i18n: {
               en: {
                 label: "Fill every blank with zero and report 100% accuracy",
-                explanation: "Made-up zeros distort the pattern, and accuracy must be measured honestly.",
+                explanation:
+                  "Made-up zeros distort the pattern, and accuracy must be measured honestly.",
               },
               ms: {
                 label: "Isi semua ruang kosong dengan sifar dan laporkan ketepatan 100%",
-                explanation: "Sifar rekaan memesongkan corak, dan ketepatan mesti diukur dengan jujur.",
+                explanation:
+                  "Sifar rekaan memesongkan corak, dan ketepatan mesti diukur dengan jujur.",
               },
             },
           },
@@ -134,7 +139,8 @@ export const AI_DATA_SCIENTIST_SCENARIOS: ScenarioContent[] = [
       ms: {
         title: "Adilkah Cadangan Ini?",
         categoryBadge: "AI Bertanggungjawab · Saintis AI & Data",
-        description: "Alat cadangan kelab kerap mencadangkan robotik kebanyakannya kepada pelajar lelaki.",
+        description:
+          "Alat cadangan kelab kerap mencadangkan robotik kebanyakannya kepada pelajar lelaki.",
       },
     },
     nodes: [
@@ -146,13 +152,15 @@ export const AI_DATA_SCIENTIST_SCENARIOS: ScenarioContent[] = [
             prompt: "Which fix is the most responsible?",
             npcName: "Dr. Lim",
             npcRole: "Senior Data Scientist",
-            npcDialogue: "The pattern seems to come from old sign-up records. How should we handle it?",
+            npcDialogue:
+              "The pattern seems to come from old sign-up records. How should we handle it?",
           },
           ms: {
             prompt: "Penyelesaian manakah paling bertanggungjawab?",
             npcName: "Dr. Lim",
             npcRole: "Saintis Data Kanan",
-            npcDialogue: "Corak ini nampaknya datang daripada rekod pendaftaran lama. Bagaimana kita menanganinya?",
+            npcDialogue:
+              "Corak ini nampaknya datang daripada rekod pendaftaran lama. Bagaimana kita menanganinya?",
           },
         },
         choices: [
@@ -160,9 +168,7 @@ export const AI_DATA_SCIENTIST_SCENARIOS: ScenarioContent[] = [
             choiceId: "ai-case-2-bad",
             nextNodeId: "ai-case-2-fail",
             isCorrect: false,
-            skillImpacts: [
-              { skillId: "problem-solving", xp: 10, competencyDelta: 1 },
-            ],
+            skillImpacts: [{ skillId: "problem-solving", xp: 10, competencyDelta: 1 }],
             i18n: {
               en: {
                 label: "Keep it, because a computer is always objective",
@@ -184,11 +190,13 @@ export const AI_DATA_SCIENTIST_SCENARIOS: ScenarioContent[] = [
             ],
             i18n: {
               en: {
-                label: "Review the data for bias, stop using gender as a signal, and compare results across groups",
+                label:
+                  "Review the data for bias, stop using gender as a signal, and compare results across groups",
                 explanation: "Checking both data and outcomes helps catch unfair patterns.",
               },
               ms: {
-                label: "Semak bias dalam data, hentikan penggunaan jantina sebagai isyarat, dan bandingkan keputusan antara kumpulan",
+                label:
+                  "Semak bias dalam data, hentikan penggunaan jantina sebagai isyarat, dan bandingkan keputusan antara kumpulan",
                 explanation: "Menyemak data dan hasil membantu mengesan corak yang tidak adil.",
               },
             },

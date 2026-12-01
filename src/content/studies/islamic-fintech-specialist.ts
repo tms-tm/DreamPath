@@ -24,7 +24,8 @@ export const ISLAMIC_FINTECH_SPECIALIST_STUDIES: StudyLessonContent[] = [
               },
               {
                 term: "Sukuk",
-                definition: "Shariah-compliant investment certificates linked to assets or projects.",
+                definition:
+                  "Shariah-compliant investment certificates linked to assets or projects.",
               },
             ],
           },
@@ -42,7 +43,8 @@ export const ISLAMIC_FINTECH_SPECIALIST_STUDIES: StudyLessonContent[] = [
             keyTerms: [
               {
                 term: "Riba",
-                definition: "Faedah atau keuntungan tidak adil atas pinjaman, yang dilarang dalam kewangan Islam.",
+                definition:
+                  "Faedah atau keuntungan tidak adil atas pinjaman, yang dilarang dalam kewangan Islam.",
               },
               {
                 term: "Sukuk",

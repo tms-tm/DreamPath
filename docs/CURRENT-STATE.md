@@ -20,20 +20,20 @@ There are **12 page routes** under `src/app/` and **0 API routes** (`src/app/api
 
 ### 2.1 Implemented App Routes (`src/app/**/page.tsx`)
 
-| Route | File | Compiles & Renders | Interactive Behavior & Store Wiring | Known Gaps / Broken Behavior |
-| :--- | :--- | :--- | :--- | :--- |
-| `/` | `src/app/page.tsx` | Yes (Static) | Reads `completedQuests` and calls `completeQuest('quest-btn-1', 80)` when clicking `Start Quest` → `Deploy & Claim +80 XP`. | `profile`, `totalXp`, `simulatedSalary`, and `skills` are destructured from `useProgressionStore` (lines 9–14) but unused in JSX. Top 3 stat cards (`1,280 XP`, `Lv. 4`, `RM 2,160 /mo`, `+RM 120`, `7-Day Streak`), Career Roadmap (`Software Engineer`, `35%`), and Skill Progress (`JavaScript 75%`, `React 40%`, `System Design 15%`) are hardcoded. `'quest-btn-1'` is already in initial `completedQuests`, so the daily quest appears completed on initial load. |
-| `/paths` | `src/app/paths/page.tsx` | Yes (Static) | Calls `setActiveCareer(...)` on 4 "Try Other Careers" cards. | `profile` is destructured but unused. Roadmap (`Junior Full-Stack Developer`, `78%`), market trends (`4,820+`, `RM 3,500 - 4,800`), and NOSS skills are hardcoded. The 4 `Switch Track →` buttons pass IDs (`'career-data-analyst'`, `'career-cyber-analyst'`, `'career-cloud-associate'`, `'career-ai-specialist'`) that do not exist in `CAREER_PATHS` (`src/types/career.ts`), causing `Header.tsx` to fall back to `CAREER_PATHS[0]` (`software-engineer`). `Explore 16+ Roles →` is a static `<span>` with no handler. |
-| `/modes` | `src/app/modes/page.tsx` | Yes (Static) | Displays `profile.streakDays` and `totalXp` (out of hardcoded `1,500 XP` in "Upcoming Milestone"). | Study Mode CTA (`Read Interactive Notes`) links to `/paths`; Quiz Mode CTA (`Start Quiz Challenge`) links to `/simulation`; Simulation Mode CTA (`Launch Simulation`) links to `/simulation`. No `/modes/study` or `/modes/quiz` pages exist. Daily target (`180 / 250 XP`, `72%`), active modules, mastered skills, and weekly lab challenge are hardcoded. |
-| `/simulation` | `src/app/simulation/page.tsx` | Yes (Static) | Interactive 1-step, 3-option decision exercise. `Commit Decision & Run Simulation` reveals feedback and calls `applyReward` + (for Option A) `applySkillImpacts`. | Single hardcoded scenario (`Software Engineer: Stop the Silent Breach`); does not import `SCENARIO_DATABASE` from `src/data/scenarios.ts` and has no multi-node branching. `profile` is destructured but unused. Non-optimal Options B & C both call `applyReward({ xp: 40, salaryDelta: 0, missionCountDelta: 1 })` despite UI badges showing `-RM 50/mo` (Option B) and `+20 XP` (Option C). The debrief banner always prints `+120 XP Awarded` regardless of choice. For Option A, calling `applySkillImpacts` immediately after `applyReward` overwrites `simulatedSalary` with the `applySkillImpacts` formula. |
-| `/leaderboard` | `src/app/leaderboard/page.tsx` | Yes (Static) | Displays `simulatedSalary`, `profile.avatarChar`, `profile.name`, and `totalXp` in hardcoded row `#14`. Timeframe tabs (`activeTab`) and filter pills (`activeFilter`) toggle local state only. | Does not import `LEADERBOARD_ENTRIES` from `src/data/leaderboard.ts`. Top 4 stat cards (`#14`, `Top 12% in Aurora Tier`, `+RM 120`, `RM 340`), podium `#1`–`#3`, rows `#4`–`#13` and `#15`, and row `#14`'s school (`St. Xavier National Academy`), track (`Software Engineer`), and tier (`Aurora Tier · Lv. 4`) are hardcoded. Tabs/filters do not change displayed rows. `Filter Tracks`, `Export`, and pagination buttons (`Prev`, `1`, `2`, `3`, `Next`) have no `onClick` handlers. |
-| `/profile` | `src/app/profile/page.tsx` | Yes (Static) | Displays `profile.avatarChar`, `profile.name`, `totalXp`, `simulatedSalary`, `profile.missionsCompleted`, and `profile.streakDays`. | Tier/level badge (`Galaxy Tier · Lv. 4`), school (`SMK Bandar Utama Damansara`), target career (`Software Engineer`), XP bar (`75%`, `220 XP to Level 5`), all 5 `skillEntries`, `Earned badges`, and `Recent simulation highlights` are hardcoded rather than read from `skills` or `achievements` in the store. |
-| `/resume-builder` | `src/app/resume-builder/page.tsx` | Yes (Static) | Initializes `name` from `profile.name`. Local inputs, skill/language toggles and sliders, `Include Certificate` toggle, and live A4 preview work in local component state; `Download Resume (PDF)` calls `window.print()`. | Does not read `skills`, `achievements`, or `educationTier` from the store, and edits do not persist to the store or `localStorage`. `Change photo`, `Suggest with Career Counsellor`, all 4 `Add another` / `Add a skill` buttons, `Page Setup`, and `zoom_out` / `zoom_in` buttons have no `onClick` handlers. Uses `slate`/`blue` Tailwind classes instead of warm oat tokens. |
-| `/ask-dreamy` | `src/app/ask-dreamy/page.tsx` | Yes (Static) | Interactive chat with regex-based `detectIntent`, 750ms simulated delay, `DreamyMascot` (Three.js + `/models/dreamy.glb`), `DreamyBackdrop`, and structured cards (`CareerMatchesCard`, `CourseRouteCard`, `SalaryCard`). | Not linked in `Sidebar`, `MobileNav`, or `Header` (accessible only by direct URL). Uses simulated regex intent matching (no LLM/API) over the 3 careers in `src/types/dreamy.ts` (`se`, `da`, `ux`). `AppShell` hides `Header` and `AskDreamyOverlay` on this route. |
-| `/achievements` | `src/app/achievements/page.tsx` | Yes (Static) | Reads `profile`, `achievements`, `totalXp` from store; `Export Certificate` calls `window.print()`. | Not linked in `Sidebar`, `MobileNav`, or `Header` (accessible only by direct URL). Uses dark-mode styling (`bg-[#0e1224]`, `text-white`). No route or UI action in the app calls `unlockAchievement`. |
-| `/notifications` | `src/app/notifications/page.tsx` | Yes (Static) | Linked from `Header` bell icon. Category filters (`all`, `unread`, `job`, `fair`, `uni`) and `Mark all as read` work on local `NOTIFICATIONS` array. | `In-Tab Preferences`, per-card CTA buttons, and the floating `Ask Career Counsellor` button have no `onClick` handlers. |
-| `/parent` | `src/app/parent/page.tsx` | Yes (Static) | Reads `profile` and `setSettings`; Child/Parent view switcher works; Parent view unlocks with passcode `'1234'` or `'parent'` and updates `screenTimeMaxMinutes` (`45`/`60`/`90`/`120`). | Not linked in `Sidebar`, `MobileNav`, or `Header` (accessible only by direct URL). Uses dark-mode styling (`bg-[#0e1224]`, `text-white`). `addScreenTime` is destructured but unused; weekly progress report text is hardcoded. |
-| `/settings` | `src/app/settings/page.tsx` | Yes (Static) | Linked from `Sidebar` bottom link. Tier picker updates `profile.educationTier` via `updateProfile`; `Read questions aloud` updates `profile.readAloudEnabled` via `setSettings`. | `soundEffects` and `reduceMotion` toggles update local `useState` only and do not persist to `profile.soundEffectsEnabled` or `profile.reduceMotion`. `Age: 17`, `School / Academy: SMK Bandar Utama Damansara`, `Upper Secondary (...)`, and `alex.rivera@example.com` are hardcoded. `Change Password`, `Edit`, and `Sign Out` buttons have no `onClick` handlers. |
+| Route             | File                              | Compiles & Renders | Interactive Behavior & Store Wiring                                                                                                                                                                                        | Known Gaps / Broken Behavior                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| :---------------- | :-------------------------------- | :----------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/`               | `src/app/page.tsx`                | Yes (Static)       | Reads `completedQuests` and calls `completeQuest('quest-btn-1', 80)` when clicking `Start Quest` → `Deploy & Claim +80 XP`.                                                                                                | `profile`, `totalXp`, `simulatedSalary`, and `skills` are destructured from `useProgressionStore` (lines 9–14) but unused in JSX. Top 3 stat cards (`1,280 XP`, `Lv. 4`, `RM 2,160 /mo`, `+RM 120`, `7-Day Streak`), Career Roadmap (`Software Engineer`, `35%`), and Skill Progress (`JavaScript 75%`, `React 40%`, `System Design 15%`) are hardcoded. `'quest-btn-1'` is already in initial `completedQuests`, so the daily quest appears completed on initial load.                                                                                                                                              |
+| `/paths`          | `src/app/paths/page.tsx`          | Yes (Static)       | Calls `setActiveCareer(...)` on 4 "Try Other Careers" cards.                                                                                                                                                               | `profile` is destructured but unused. Roadmap (`Junior Full-Stack Developer`, `78%`), market trends (`4,820+`, `RM 3,500 - 4,800`), and NOSS skills are hardcoded. The 4 `Switch Track →` buttons pass IDs (`'career-data-analyst'`, `'career-cyber-analyst'`, `'career-cloud-associate'`, `'career-ai-specialist'`) that do not exist in `CAREER_PATHS` (`src/types/career.ts`), causing `Header.tsx` to fall back to `CAREER_PATHS[0]` (`software-engineer`). `Explore 16+ Roles →` is a static `<span>` with no handler.                                                                                          |
+| `/modes`          | `src/app/modes/page.tsx`          | Yes (Static)       | Displays `profile.streakDays` and `totalXp` (out of hardcoded `1,500 XP` in "Upcoming Milestone").                                                                                                                         | Study Mode CTA (`Read Interactive Notes`) links to `/paths`; Quiz Mode CTA (`Start Quiz Challenge`) links to `/simulation`; Simulation Mode CTA (`Launch Simulation`) links to `/simulation`. No `/modes/study` or `/modes/quiz` pages exist. Daily target (`180 / 250 XP`, `72%`), active modules, mastered skills, and weekly lab challenge are hardcoded.                                                                                                                                                                                                                                                         |
+| `/simulation`     | `src/app/simulation/page.tsx`     | Yes (Static)       | Interactive 1-step, 3-option decision exercise. `Commit Decision & Run Simulation` reveals feedback and calls `applyReward` + (for Option A) `applySkillImpacts`.                                                          | Single hardcoded scenario (`Software Engineer: Stop the Silent Breach`); does not import `SCENARIO_DATABASE` from `src/data/scenarios.ts` and has no multi-node branching. `profile` is destructured but unused. Non-optimal Options B & C both call `applyReward({ xp: 40, salaryDelta: 0, missionCountDelta: 1 })` despite UI badges showing `-RM 50/mo` (Option B) and `+20 XP` (Option C). The debrief banner always prints `+120 XP Awarded` regardless of choice. For Option A, calling `applySkillImpacts` immediately after `applyReward` overwrites `simulatedSalary` with the `applySkillImpacts` formula. |
+| `/leaderboard`    | `src/app/leaderboard/page.tsx`    | Yes (Static)       | Displays `simulatedSalary`, `profile.avatarChar`, `profile.name`, and `totalXp` in hardcoded row `#14`. Timeframe tabs (`activeTab`) and filter pills (`activeFilter`) toggle local state only.                            | Does not import `LEADERBOARD_ENTRIES` from `src/data/leaderboard.ts`. Top 4 stat cards (`#14`, `Top 12% in Aurora Tier`, `+RM 120`, `RM 340`), podium `#1`–`#3`, rows `#4`–`#13` and `#15`, and row `#14`'s school (`St. Xavier National Academy`), track (`Software Engineer`), and tier (`Aurora Tier · Lv. 4`) are hardcoded. Tabs/filters do not change displayed rows. `Filter Tracks`, `Export`, and pagination buttons (`Prev`, `1`, `2`, `3`, `Next`) have no `onClick` handlers.                                                                                                                            |
+| `/profile`        | `src/app/profile/page.tsx`        | Yes (Static)       | Displays `profile.avatarChar`, `profile.name`, `totalXp`, `simulatedSalary`, `profile.missionsCompleted`, and `profile.streakDays`.                                                                                        | Tier/level badge (`Galaxy Tier · Lv. 4`), school (`SMK Bandar Utama Damansara`), target career (`Software Engineer`), XP bar (`75%`, `220 XP to Level 5`), all 5 `skillEntries`, `Earned badges`, and `Recent simulation highlights` are hardcoded rather than read from `skills` or `achievements` in the store.                                                                                                                                                                                                                                                                                                    |
+| `/resume-builder` | `src/app/resume-builder/page.tsx` | Yes (Static)       | Initializes `name` from `profile.name`. Local inputs, skill/language toggles and sliders, `Include Certificate` toggle, and live A4 preview work in local component state; `Download Resume (PDF)` calls `window.print()`. | Does not read `skills`, `achievements`, or `educationTier` from the store, and edits do not persist to the store or `localStorage`. `Change photo`, `Suggest with Career Counsellor`, all 4 `Add another` / `Add a skill` buttons, `Page Setup`, and `zoom_out` / `zoom_in` buttons have no `onClick` handlers. Uses `slate`/`blue` Tailwind classes instead of warm oat tokens.                                                                                                                                                                                                                                     |
+| `/ask-dreamy`     | `src/app/ask-dreamy/page.tsx`     | Yes (Static)       | Interactive chat with regex-based `detectIntent`, 750ms simulated delay, `DreamyMascot` (Three.js + `/models/dreamy.glb`), `DreamyBackdrop`, and structured cards (`CareerMatchesCard`, `CourseRouteCard`, `SalaryCard`).  | Not linked in `Sidebar`, `MobileNav`, or `Header` (accessible only by direct URL). Uses simulated regex intent matching (no LLM/API) over the 3 careers in `src/types/dreamy.ts` (`se`, `da`, `ux`). `AppShell` hides `Header` and `AskDreamyOverlay` on this route.                                                                                                                                                                                                                                                                                                                                                 |
+| `/achievements`   | `src/app/achievements/page.tsx`   | Yes (Static)       | Reads `profile`, `achievements`, `totalXp` from store; `Export Certificate` calls `window.print()`.                                                                                                                        | Not linked in `Sidebar`, `MobileNav`, or `Header` (accessible only by direct URL). Uses dark-mode styling (`bg-[#0e1224]`, `text-white`). No route or UI action in the app calls `unlockAchievement`.                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `/notifications`  | `src/app/notifications/page.tsx`  | Yes (Static)       | Linked from `Header` bell icon. Category filters (`all`, `unread`, `job`, `fair`, `uni`) and `Mark all as read` work on local `NOTIFICATIONS` array.                                                                       | `In-Tab Preferences`, per-card CTA buttons, and the floating `Ask Career Counsellor` button have no `onClick` handlers.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `/parent`         | `src/app/parent/page.tsx`         | Yes (Static)       | Reads `profile` and `setSettings`; Child/Parent view switcher works; Parent view unlocks with passcode `'1234'` or `'parent'` and updates `screenTimeMaxMinutes` (`45`/`60`/`90`/`120`).                                   | Not linked in `Sidebar`, `MobileNav`, or `Header` (accessible only by direct URL). Uses dark-mode styling (`bg-[#0e1224]`, `text-white`). `addScreenTime` is destructured but unused; weekly progress report text is hardcoded.                                                                                                                                                                                                                                                                                                                                                                                      |
+| `/settings`       | `src/app/settings/page.tsx`       | Yes (Static)       | Linked from `Sidebar` bottom link. Tier picker updates `profile.educationTier` via `updateProfile`; `Read questions aloud` updates `profile.readAloudEnabled` via `setSettings`.                                           | `soundEffects` and `reduceMotion` toggles update local `useState` only and do not persist to `profile.soundEffectsEnabled` or `profile.reduceMotion`. `Age: 17`, `School / Academy: SMK Bandar Utama Damansara`, `Upper Secondary (...)`, and `alex.rivera@example.com` are hardcoded. `Change Password`, `Edit`, and `Sign Out` buttons have no `onClick` handlers.                                                                                                                                                                                                                                                 |
 
 ### 2.2 Global Navigation & Shell (`src/components/layout/` & `src/components/dreamy/`)
 
@@ -45,6 +45,7 @@ There are **12 page routes** under `src/app/` and **0 API routes** (`src/app/api
 ### 2.3 Routes in `SPEC.md` That Do Not Exist
 
 The following routes specified in `SPEC.md` are not implemented in `src/app/`:
+
 - `/onboarding`, `/onboarding/login`, `/onboarding/register`, `/onboarding/career-quiz`, `/onboarding/education`, `/onboarding/career-select`
 - `/home` (the dashboard is at `/` instead)
 - `/modes/study`, `/modes/quiz`, `/modes/simulation`
@@ -57,15 +58,16 @@ The following routes specified in `SPEC.md` are not implemented in `src/app/`:
 
 There are **5 files** in `src/data/`. **None of them are imported anywhere in `src/`.**
 
-| File | Exported Symbols | Imported in `src/`? | Notes |
-| :--- | :--- | :--- | :--- |
-| `src/data/aptitude.ts` | `AptitudeQuestion`, `APTITUDE_QUESTIONS` | **No** (0 imports) | 3-question aptitude quiz matching `'software-engineer'`, `'junior-lawyer'`, `'future-doctor'`. |
-| `src/data/leaderboard.ts` | `LeaderboardEntry`, `LEADERBOARD_ENTRIES` | **No** (0 imports) | 8 mock entries using `earningsUsd`. `/leaderboard` renders inline hardcoded rows instead. |
-| `src/data/quizzes.ts` | `QuizQuestion`, `CareerQuiz`, `QUIZ_DATABASE` | **No** (0 imports) | 3 career quizzes (`'software-engineer'`, `'junior-lawyer'`, `'future-doctor'`), 3 questions each, `xpReward: 60`. |
-| `src/data/scenarios.ts` | `ScenarioChoice`, `ScenarioNode`, `CareerScenario`, `SCENARIO_DATABASE` | **No** (0 imports) | Imports `SkillId` from `@/types/career`. Contains branching graphs for `'software-engineer'`, `'junior-lawyer'`, `'future-doctor'`. `/simulation` does not use it. |
-| `src/data/studies.ts` | `StudyArticle`, `STUDY_DATABASE` | **No** (0 imports) | 3 study articles (`'software-engineer'`, `'junior-lawyer'`, `'future-doctor'`), `xpReward: 30`. |
+| File                      | Exported Symbols                                                        | Imported in `src/`? | Notes                                                                                                                                                              |
+| :------------------------ | :---------------------------------------------------------------------- | :------------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/data/aptitude.ts`    | `AptitudeQuestion`, `APTITUDE_QUESTIONS`                                | **No** (0 imports)  | 3-question aptitude quiz matching `'software-engineer'`, `'junior-lawyer'`, `'future-doctor'`.                                                                     |
+| `src/data/leaderboard.ts` | `LeaderboardEntry`, `LEADERBOARD_ENTRIES`                               | **No** (0 imports)  | 8 mock entries using `earningsUsd`. `/leaderboard` renders inline hardcoded rows instead.                                                                          |
+| `src/data/quizzes.ts`     | `QuizQuestion`, `CareerQuiz`, `QUIZ_DATABASE`                           | **No** (0 imports)  | 3 career quizzes (`'software-engineer'`, `'junior-lawyer'`, `'future-doctor'`), 3 questions each, `xpReward: 60`.                                                  |
+| `src/data/scenarios.ts`   | `ScenarioChoice`, `ScenarioNode`, `CareerScenario`, `SCENARIO_DATABASE` | **No** (0 imports)  | Imports `SkillId` from `@/types/career`. Contains branching graphs for `'software-engineer'`, `'junior-lawyer'`, `'future-doctor'`. `/simulation` does not use it. |
+| `src/data/studies.ts`     | `StudyArticle`, `STUDY_DATABASE`                                        | **No** (0 imports)  | 3 study articles (`'software-engineer'`, `'junior-lawyer'`, `'future-doctor'`), `xpReward: 30`.                                                                    |
 
 **Data files outside `src/data/` that ARE imported:**
+
 - `src/types/career.ts`: Exports `EDUCATION_TIERS` (5 tiers: `moonrise`, `starlight`, `aurora`, `nebula`, `galaxy`) and `CAREER_PATHS` (5 careers: `software-engineer`, `junior-lawyer`, `future-doctor`, `product-designer`, `master-chef`). Imported by `useProgressionStore.ts`, `Header.tsx`, `Sidebar.tsx`, `achievements/page.tsx`, `parent/page.tsx`, `settings/page.tsx`.
 - `src/types/dreamy.ts`: Exports `UNIS` (`um`, `uitm`, `sunway`, `mmu`), `SPM_REQUIREMENTS` (`sciPublic`, `sciDiploma`, `sciPrivate`, `artPublic`, `artPrivate`), and `CAREERS` (`se` Software Engineer, `da` Data Analyst, `ux` UX Designer). Imported by `ask-dreamy/page.tsx`, `AskDreamyOverlay.tsx`, `CareerMatchesCard.tsx`, `CourseRouteCard.tsx`, `SalaryCard.tsx`.
 
@@ -131,8 +133,9 @@ Only one Zustand store exists: `useProgressionStore` in `src/stores/useProgressi
 ### 5.1 Implemented Formulas (`src/stores/useProgressionStore.ts`)
 
 1. **Level Calculation** (in `applySkillImpacts` line 213 and `applyReward` line 238):
+
    ```ts
-   newLevel = Math.max(1, Math.floor(newTotalXp / 300) + 1)
+   newLevel = Math.max(1, Math.floor(newTotalXp / 300) + 1);
    ```
    - `completeQuest` does **not** recalculate `profile.currentLevel`.
    - Initial store values (`totalXp: 1280`, `currentLevel: 4`) do not match this formula (`Math.floor(1280 / 300) + 1 = 5`).
@@ -146,19 +149,20 @@ Only one Zustand store exists: `useProgressionStore` in `src/stores/useProgressi
 3. **Salary Calculation** (three inconsistent paths in `src/stores/useProgressionStore.ts`):
    - **`applySkillImpacts` (lines 216–222)**:
      ```ts
-     const base = CAREER_PATHS.find((c) => c.id === state.profile.activeCareerId)?.baseSalary ?? 5000;
+     const base =
+       CAREER_PATHS.find((c) => c.id === state.profile.activeCareerId)?.baseSalary ?? 5000;
      const competencySum = Object.values(nextSkills).reduce(
        (acc, curr) => acc + (curr.competency / 100) * 150,
        0
      );
      const calculatedSalary = Math.round(base * 0.25 + newTotalXp * 0.8 + competencySum);
      ```
-     *(With initial values for `'software-engineer'` where `base = 6200`, `totalXp = 1280`, and initial competencies `[78, 55, 82, 64, 48]`, this evaluates to `3065`, whereas initial `simulatedSalary` is hardcoded to `2160`.)*
+     _(With initial values for `'software-engineer'` where `base = 6200`, `totalXp = 1280`, and initial competencies `[78, 55, 82, 64, 48]`, this evaluates to `3065`, whereas initial `simulatedSalary` is hardcoded to `2160`.)_
    - **`calculateSalary()` (lines 272–277, unused)**:
      ```ts
-     Math.round(base * 0.25 + state.totalXp * 0.8)
+     Math.round(base * 0.25 + state.totalXp * 0.8);
      ```
-     *(Omits `competencySum`.)*
+     _(Omits `competencySum`.)_
    - **`applyReward`**: Adds `salaryDelta` directly to `state.simulatedSalary`.
    - **`completeQuest`**: Adds hardcoded `80` to `state.simulatedSalary` regardless of `xpReward`.
 
@@ -179,35 +183,35 @@ From `package.json` and `node_modules/<pkg>/package.json`:
 
 ### 6.1 `dependencies`
 
-| Package | Declared (`package.json`) | Installed (`node_modules`) | Used in `src/`? |
-| :--- | :--- | :--- | :--- |
-| `@types/three` | `^0.187.0` | `0.187.0` | Yes (`DreamyMascot.tsx` types) |
-| `canvas-confetti` | `^1.9.4` | `1.9.4` | **No** |
-| `clsx` | `^2.1.1` | `2.1.1` | Yes (`src/lib/utils.ts` `cn`, though `cn` itself is unused) |
-| `framer-motion` | `^14.9.0` | `14.9.0` | **No** |
-| `lucide-react` | `^1.67.0` | `1.67.0` | Yes (`achievements/page.tsx`, `parent/page.tsx`) |
-| `next` | `16.4.4` | `16.4.4` | Yes |
-| `react` | `19.3.0` | `19.3.0` | Yes |
-| `react-dom` | `19.3.0` | `19.3.0` | Yes |
-| `tailwind-merge` | `^3.7.0` | `3.7.0` | Yes (`src/lib/utils.ts` `cn`, though `cn` itself is unused) |
-| `three` | `^0.187.0` | `0.187.0` | Yes (`DreamyMascot.tsx`) |
-| `zustand` | `^5.0.16` | `5.0.16` | Yes (`src/stores/useProgressionStore.ts`) |
+| Package           | Declared (`package.json`) | Installed (`node_modules`) | Used in `src/`?                                             |
+| :---------------- | :------------------------ | :------------------------- | :---------------------------------------------------------- |
+| `@types/three`    | `^0.187.0`                | `0.187.0`                  | Yes (`DreamyMascot.tsx` types)                              |
+| `canvas-confetti` | `^1.9.4`                  | `1.9.4`                    | **No**                                                      |
+| `clsx`            | `^2.1.1`                  | `2.1.1`                    | Yes (`src/lib/utils.ts` `cn`, though `cn` itself is unused) |
+| `framer-motion`   | `^14.9.0`                 | `14.9.0`                   | **No**                                                      |
+| `lucide-react`    | `^1.67.0`                 | `1.67.0`                   | Yes (`achievements/page.tsx`, `parent/page.tsx`)            |
+| `next`            | `16.4.4`                  | `16.4.4`                   | Yes                                                         |
+| `react`           | `19.3.0`                  | `19.3.0`                   | Yes                                                         |
+| `react-dom`       | `19.3.0`                  | `19.3.0`                   | Yes                                                         |
+| `tailwind-merge`  | `^3.7.0`                  | `3.7.0`                    | Yes (`src/lib/utils.ts` `cn`, though `cn` itself is unused) |
+| `three`           | `^0.187.0`                | `0.187.0`                  | Yes (`DreamyMascot.tsx`)                                    |
+| `zustand`         | `^5.0.16`                 | `5.0.16`                   | Yes (`src/stores/useProgressionStore.ts`)                   |
 
 ### 6.2 `devDependencies`
 
-| Package | Declared (`package.json`) | Installed (`node_modules`) |
-| :--- | :--- | :--- |
-| `@tailwindcss/turbopack` | `^4` | `4.3.4` |
-| `@types/canvas-confetti` | `^1.9.0` | `1.9.0` |
-| `@types/node` | `^20` | `20.19.43` |
-| `@types/react` | `^19` | `19.3.0` |
-| `@types/react-dom` | `^19` | `19.3.0` |
-| `eslint` | `^9` | `9.39.5` |
-| `eslint-config-next` | `16.4.4` | `16.4.4` |
-| `tailwindcss` | `^4` | `4.3.4` |
-| `typescript` | `^5` | `5.9.3` |
+| Package                  | Declared (`package.json`) | Installed (`node_modules`) |
+| :----------------------- | :------------------------ | :------------------------- |
+| `@tailwindcss/turbopack` | `^4`                      | `4.3.4`                    |
+| `@types/canvas-confetti` | `^1.9.0`                  | `1.9.0`                    |
+| `@types/node`            | `^20`                     | `20.19.43`                 |
+| `@types/react`           | `^19`                     | `19.3.0`                   |
+| `@types/react-dom`       | `^19`                     | `19.3.0`                   |
+| `eslint`                 | `^9`                      | `9.39.5`                   |
+| `eslint-config-next`     | `16.4.4`                  | `16.4.4`                   |
+| `tailwindcss`            | `^4`                      | `4.3.4`                    |
+| `typescript`             | `^5`                      | `5.9.3`                    |
 
-*Note: `SPEC.md` references `shadcn/ui`, `@radix-ui/*`, `zod`, `ajv`, `@supabase/*`, `openai`, and `ai`; none of these are installed.*
+_Note: `SPEC.md` references `shadcn/ui`, `@radix-ui/*`, `zod`, `ajv`, `@supabase/*`, `openai`, and `ai`; none of these are installed._
 
 ---
 

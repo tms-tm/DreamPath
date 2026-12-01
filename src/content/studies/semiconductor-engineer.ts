@@ -20,7 +20,8 @@ export const SEMICONDUCTOR_ENGINEER_STUDIES: StudyLessonContent[] = [
             keyTerms: [
               {
                 term: "Semiconductor",
-                definition: "A material, such as silicon, whose ability to carry electricity can be controlled.",
+                definition:
+                  "A material, such as silicon, whose ability to carry electricity can be controlled.",
               },
               {
                 term: "Cleanroom",
@@ -42,11 +43,13 @@ export const SEMICONDUCTOR_ENGINEER_STUDIES: StudyLessonContent[] = [
             keyTerms: [
               {
                 term: "Semikonduktor",
-                definition: "Bahan seperti silikon yang keupayaannya mengalirkan elektrik boleh dikawal.",
+                definition:
+                  "Bahan seperti silikon yang keupayaannya mengalirkan elektrik boleh dikawal.",
               },
               {
                 term: "Bilik Bersih",
-                definition: "Bilik dengan udara ditapis dan habuk dikekalkan pada tahap sangat rendah.",
+                definition:
+                  "Bilik dengan udara ditapis dan habuk dikekalkan pada tahap sangat rendah.",
               },
             ],
           },

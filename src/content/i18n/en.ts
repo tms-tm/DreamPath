@@ -104,8 +104,7 @@ export const en: UiDictionary = {
   },
   leaderboard: {
     pageTitle: "Dreamers Leaderboard",
-    pageSubtitle:
-      "See how fellow opted-in students progress across Malaysian career tracks.",
+    pageSubtitle: "See how fellow opted-in students progress across Malaysian career tracks.",
     allCareers: "All Careers",
     rankHeader: "Rank",
     playerHeader: "Dreamer",
