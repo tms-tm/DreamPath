@@ -238,14 +238,6 @@ export default function NotificationCenterPage() {
           </article>
         ))}
       </section>
-
-      {/* Floating Ask Career Counsellor Widget */}
-      <aside className="fixed bottom-6 right-8 z-50">
-        <button className="bg-[#bfdbfe] hover:bg-[#a9cefc] text-[#1e3a8a] border border-[#93c5fd] shadow-lg rounded-full px-5 py-3 flex items-center gap-2.5 text-xs font-bold transition-transform hover:scale-105 duration-200 cursor-pointer">
-          <span className="material-symbols-outlined text-[18px]">forum</span>
-          <span>Ask Career Counsellor</span>
-        </button>
-      </aside>
     </div>
   );
 }
