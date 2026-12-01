@@ -1,20 +1,39 @@
 import React from "react";
 import { cn } from "@/lib/utils";
 
-const AVATAR_URL =
-  "https://lh3.googleusercontent.com/aida-public/AB6AXuCApHTOEso7S_JubzZh0y8FbAV0RbvATwViv1SXSJ8CwfAv0XYEs54GWpXHRDjH84_U0chGcrNGyCM2qdPUpH1-6gWIdNeb1tJeI_1jzMqLJkWRmyLWav4QszZqNHcptOt_p_geJZsS0AsvbQjU9epb9Y2ncnCIUSB2EF3UYKT40h18Zwc5tdY479xjk_AX9Kcgu62-gsc2bMKnNTZkSZxT98T3quOTuq7jY2JAzpLb1GchvYqKgtSx";
-
-/** Dreamy's small round picture. It sits next to the name, so it needs no description. */
-export function DreamyAvatar({ className }: { className?: string }) {
+/**
+ * Dreamy's face, drawn to match the 3D mascot: pearl helmet, lavender ear caps and a dark visor
+ * with glowing eyes. No background, so it sits on any surface in either theme.
+ */
+export function DreamyAvatar({ className, label }: { className?: string; label?: string }) {
   return (
-    <span
-      className={cn(
-        "inline-flex rounded-full bg-primary-container items-center justify-center p-0.5 shadow-soft shrink-0",
-        className
-      )}
+    <svg
+      viewBox="0 0 40 40"
+      className={cn("shrink-0 drop-shadow-sm", className)}
+      role={label ? "img" : undefined}
+      aria-label={label}
+      aria-hidden={label ? undefined : true}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={AVATAR_URL} alt="" className="w-4/5 h-4/5 object-contain" />
-    </span>
+      <defs>
+        <radialGradient id="dreamy-helmet" cx="35%" cy="28%" r="80%">
+          <stop offset="0%" stopColor="var(--color-dreamy-shine)" />
+          <stop offset="100%" stopColor="var(--color-dreamy-pearl)" />
+        </radialGradient>
+      </defs>
+      <circle cx="5" cy="21" r="3.4" fill="var(--color-dreamy-ear)" />
+      <circle cx="35" cy="21" r="3.4" fill="var(--color-dreamy-ear)" />
+      <circle cx="20" cy="21" r="15.5" fill="url(#dreamy-helmet)" />
+      <rect x="8.5" y="13" width="23" height="15" rx="7.5" fill="var(--color-dreamy-visor)" />
+      <ellipse cx="15" cy="19.5" rx="2.1" ry="2.9" fill="var(--color-dreamy-eye)" />
+      <ellipse cx="25" cy="19.5" rx="2.1" ry="2.9" fill="var(--color-dreamy-eye)" />
+      <path
+        d="M16.5 23.6q3.5 2.6 7 0"
+        fill="none"
+        stroke="var(--color-dreamy-eye)"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+      <ellipse cx="14" cy="11" rx="3.4" ry="1.6" fill="var(--color-dreamy-shine)" opacity="0.8" />
+    </svg>
   );
 }

@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { copy as dreamyCopy } from "@/content/i18n/sections/dreamy";
+import { DreamyAvatar } from "@/components/dreamy/DreamyAvatar";
 import { useLocale } from "@/lib/useLocale";
 
 export interface DreamyMascotProps {
@@ -90,14 +91,14 @@ export function DreamyMascot({
       scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
       scene.environmentIntensity = 0.55;
 
-      camera = new THREE.PerspectiveCamera(26, 1, 0.1, 50);
+      camera = new THREE.PerspectiveCamera(38, 1, 0.1, 50);
       camera.position.set(0.14, 2.02, 8.5);
       camera.lookAt(0.14, 1.47, 0);
 
       const handleResize = () => {
         if (!canvas) return;
-        const w = canvas.clientWidth || (size === "sm" ? 140 : size === "lg" ? 240 : 190);
-        const h = canvas.clientHeight || (size === "sm" ? 170 : size === "lg" ? 290 : 230);
+        const w = canvas.clientWidth || (size === "sm" ? 190 : size === "lg" ? 240 : 190);
+        const h = canvas.clientHeight || (size === "sm" ? 230 : size === "lg" ? 290 : 230);
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
@@ -496,7 +497,7 @@ export function DreamyMascot({
                 1 + c2 * Math.pow(entranceProgress - 1, 3) + c1 * Math.pow(entranceProgress - 1, 2);
               const spinY = (1 - Math.min(1, Math.max(0, entranceProgress))) * Math.PI * 2;
               rig.rotation.y = spinY;
-              rig.scale.setScalar(Math.max(0.1, Math.min(1.08, p)));
+              rig.scale.setScalar(Math.max(0.1, Math.min(1.12, p)));
             } else {
               rig.scale.set(1, 1, 1);
             }
@@ -655,7 +656,7 @@ export function DreamyMascot({
 
   const canvasDims =
     size === "sm"
-      ? "w-[72px] h-[88px] sm:w-[130px] sm:h-[160px]"
+      ? "w-[110px] h-[130px] sm:w-[190px] sm:h-[230px]"
       : size === "lg"
         ? "w-[220px] h-[260px]"
         : "w-[170px] sm:w-[190px] h-[200px] sm:h-[220px]";
@@ -674,10 +675,9 @@ export function DreamyMascot({
           className={`${canvasDims} relative object-contain pointer-events-none select-none`}
         />
       ) : (
-        <img
-          src="https://lh3.googleusercontent.com/aida-public/AB6AXuCApHTOEso7S_JubzZh0y8FbAV0RbvATwViv1SXSJ8CwfAv0XYEs54GWpXHRDjH84_U0chGcrNGyCM2qdPUpH1-6gWIdNeb1tJeI_1jzMqLJkWRmyLWav4QszZqNHcptOt_p_geJZsS0AsvbQjU9epb9Y2ncnCIUSB2EF3UYKT40h18Zwc5tdY479xjk_AX9Kcgu62-gsc2bMKnNTZkSZxT98T3quOTuq7jY2JAzpLb1GchvYqKgtSx"
-          alt={dreamyCopy[locale].mascotAlt}
-          className="w-[64px] sm:w-[110px] h-auto object-contain drop-shadow-lg pointer-events-none select-none"
+        <DreamyAvatar
+          label={dreamyCopy[locale].mascotAlt}
+          className="w-[64px] sm:w-[110px] h-auto"
         />
       )}
     </div>

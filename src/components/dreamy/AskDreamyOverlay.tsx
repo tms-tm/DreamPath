@@ -439,13 +439,6 @@ export function AskDreamyOverlay() {
             </div>
           )}
 
-          {!showAmbientBubble && !isDragging && (
-            <div className="absolute bottom-full mb-1 left-1/2 -translate-x-1/2 whitespace-nowrap animate-pop px-3.5 py-1.5 bg-surface-container-lowest/95 text-on-surface text-xs font-bold rounded-full shadow-soft border border-hairline hidden sm:flex items-center gap-1.5 pointer-events-none">
-              <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
-              <span>{t.askDreamy}</span>
-            </div>
-          )}
-
           <div
             key={isReady ? "shown" : "waiting"}
             className={isLeaving ? "mascot-leave" : "mascot-enter"}
