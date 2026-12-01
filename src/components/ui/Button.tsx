@@ -47,9 +47,9 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         disabled={isDisabled}
         aria-busy={loading || undefined}
         className={cn(
-          "inline-flex items-center justify-center whitespace-nowrap transition-all cursor-pointer",
+          "btn-spring inline-flex items-center justify-center whitespace-nowrap cursor-pointer",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface",
-          "active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50",
+          "disabled:pointer-events-none disabled:opacity-50",
           variantClasses[variant],
           variant !== "link" && sizeClasses[size],
           className

@@ -1,16 +1,26 @@
 import type { ScenarioContent } from "@/content/schemas";
-import { FUTURE_DOCTOR_SCENARIOS } from "./future-doctor";
-import { JUNIOR_LAWYER_SCENARIOS } from "./junior-lawyer";
-import { MASTER_CHEF_SCENARIOS } from "./master-chef";
-import { PRODUCT_DESIGNER_SCENARIOS } from "./product-designer";
-import { SOFTWARE_ENGINEER_SCENARIOS } from "./software-engineer";
+import { AI_DATA_SCIENTIST_SCENARIOS } from "./ai-data-scientist";
+import { CONSTRUCTION_PROJECT_MANAGER_SCENARIOS } from "./construction-project-manager";
+import { CYBERSECURITY_ANALYST_SCENARIOS } from "./cybersecurity-analyst";
+import { DATA_ANALYTICS_BI_SCENARIOS } from "./data-analytics-bi";
+import { GREEN_ENERGY_ENGINEER_SCENARIOS } from "./green-energy-engineer";
+import { HEALTHCARE_NURSING_SCENARIOS } from "./healthcare-nursing";
+import { ISLAMIC_FINTECH_SPECIALIST_SCENARIOS } from "./islamic-fintech-specialist";
+import { SEMICONDUCTOR_ENGINEER_SCENARIOS } from "./semiconductor-engineer";
+import { SOFTWARE_CLOUD_ENGINEER_SCENARIOS } from "./software-cloud-engineer";
+import { SUPPLY_CHAIN_LOGISTICS_SCENARIOS } from "./supply-chain-logistics";
 
 export const SCENARIOS: ScenarioContent[] = [
-  ...SOFTWARE_ENGINEER_SCENARIOS,
-  ...JUNIOR_LAWYER_SCENARIOS,
-  ...FUTURE_DOCTOR_SCENARIOS,
-  ...PRODUCT_DESIGNER_SCENARIOS,
-  ...MASTER_CHEF_SCENARIOS,
+  ...SEMICONDUCTOR_ENGINEER_SCENARIOS,
+  ...AI_DATA_SCIENTIST_SCENARIOS,
+  ...CYBERSECURITY_ANALYST_SCENARIOS,
+  ...SOFTWARE_CLOUD_ENGINEER_SCENARIOS,
+  ...HEALTHCARE_NURSING_SCENARIOS,
+  ...ISLAMIC_FINTECH_SPECIALIST_SCENARIOS,
+  ...GREEN_ENERGY_ENGINEER_SCENARIOS,
+  ...CONSTRUCTION_PROJECT_MANAGER_SCENARIOS,
+  ...DATA_ANALYTICS_BI_SCENARIOS,
+  ...SUPPLY_CHAIN_LOGISTICS_SCENARIOS,
 ];
 
 export function getScenariosByCareer(careerId: string): ScenarioContent[] {

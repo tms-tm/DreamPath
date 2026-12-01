@@ -1,11 +1,12 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import { Check, GraduationCap } from 'lucide-react';
-import { Badge } from '@/components/ui';
-import { CAREERS, getCareerById } from '@/content/careers';
-import { DREAMY_KB, getDreamyCareer } from '@/content/dreamy-kb';
-import { useSettingsStore } from '@/features/settings/useSettingsStore';
+import React, { useState } from "react";
+import { Check, GraduationCap } from "lucide-react";
+import { Badge } from "@/components/ui";
+import { DEFAULT_CAREER_ID, getCareerById } from "@/content/careers";
+import { copy as dreamyCopy } from "@/content/i18n/sections/dreamy";
+import { DREAMY_KB, getDreamyCareer } from "@/content/dreamy-kb";
+import { useLocale } from "@/lib/useLocale";
 
 interface CourseRouteCardProps {
   careerKey?: string;
@@ -13,47 +14,24 @@ interface CourseRouteCardProps {
 }
 
 export function CourseRouteCard({
-  careerKey = 'software-engineer',
+  careerKey = DEFAULT_CAREER_ID,
   initialUni,
 }: CourseRouteCardProps) {
-  const { locale } = useSettingsStore();
+  const locale = useLocale();
 
-  const activeCareer = getCareerById(careerKey) ?? CAREERS[0];
-  const dreamyEntry = getDreamyCareer(activeCareer.id) ?? DREAMY_KB['software-engineer'];
+  const activeCareer = getCareerById(careerKey) ?? getCareerById(DEFAULT_CAREER_ID)!;
+  const dreamyEntry = getDreamyCareer(activeCareer.id) ?? DREAMY_KB[DEFAULT_CAREER_ID];
+  const info = activeCareer.i18n[locale];
 
   const routes = dreamyEntry.routes;
   const initialKey =
-    initialUni && routes.some((r) => r.uniKey === initialUni)
-      ? initialUni
-      : routes[0]?.uniKey ?? 'um';
+    initialUni && routes.some((r) => r.uniKey === initialUni) ? initialUni : routes[0].uniKey;
 
   const [selectedUniKey, setSelectedUniKey] = useState(initialKey);
 
-  const selectedRoute =
-    routes.find((r) => r.uniKey === selectedUniKey) ?? routes[0];
+  const selectedRoute = routes.find((r) => r.uniKey === selectedUniKey) ?? routes[0];
 
-  const t = {
-    en: {
-      title: (name: string) => `How to become a ${name}`,
-      public: 'Public University',
-      private: 'Private University',
-      spmTitle: "From SPM, you'll usually need:",
-      pathwayTitle: 'Study Pathway',
-      step1: 'Step 1: Pre-U / Foundation',
-      step2: 'Step 2: University Degree',
-      duration: 'Duration:',
-    },
-    ms: {
-      title: (name: string) => `Laluan menjadi seorang ${name}`,
-      public: 'Universiti Awam',
-      private: 'Universiti Swasta',
-      spmTitle: 'Kelayakan lazim lepasan SPM:',
-      pathwayTitle: 'Laluan Pengajian',
-      step1: 'Langkah 1: Pra-U / Asasi / Diploma',
-      step2: 'Langkah 2: Ijazah Sarjana Muda',
-      duration: 'Tempoh:',
-    },
-  }[locale];
+  const t = dreamyCopy[locale].route;
 
   if (!selectedRoute) return null;
 
@@ -61,12 +39,38 @@ export function CourseRouteCard({
     <div className="bg-surface-container-lowest border border-hairline rounded-2xl p-5 shadow-soft space-y-4 max-w-full">
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-2 pb-2 border-b border-hairline">
-        <h3 className="text-base font-bold text-on-surface">
-          {t.title(activeCareer.i18n[locale].title)}
-        </h3>
-        <Badge variant={selectedRoute.uniType === 'public' ? 'sky' : 'sage'}>
-          {selectedRoute.uniType === 'public' ? t.public : t.private}
+        <h3 className="text-base font-bold text-on-surface">{t.title(info.title)}</h3>
+        <Badge variant={selectedRoute.uniType === "public" ? "sky" : "sage"}>
+          {selectedRoute.uniType === "public" ? t.publicUni : t.privateUni}
         </Badge>
+      </div>
+
+      {/* SPM subjects, Pre-U and degree options for this career, whichever university */}
+      <div className="space-y-2">
+        <h4 className="text-xs font-bold text-on-surface-variant uppercase tracking-wider">
+          {t.subjects}
+        </h4>
+        <div className="flex flex-wrap gap-1.5">
+          {info.spmSubjects.map((subject) => (
+            <Badge key={subject} variant="neutral">
+              {subject}
+            </Badge>
+          ))}
+        </div>
+        <h4 className="text-xs font-bold text-on-surface-variant uppercase tracking-wider pt-1">
+          {t.preUOptions}
+        </h4>
+        <div className="flex flex-wrap gap-1.5">
+          {info.preUPaths.map((path) => (
+            <Badge key={path} variant="sage" className="leading-snug">
+              {path}
+            </Badge>
+          ))}
+        </div>
+        <h4 className="text-xs font-bold text-on-surface-variant uppercase tracking-wider pt-1">
+          {t.degrees}
+        </h4>
+        <p className="text-xs sm:text-sm text-on-surface">{info.degreePathway}</p>
       </div>
 
       {/* University Tabs */}
@@ -80,8 +84,8 @@ export function CourseRouteCard({
               onClick={() => setSelectedUniKey(route.uniKey)}
               className={`py-1.5 px-3 text-xs rounded-xl font-bold transition-all cursor-pointer ${
                 isSelected
-                  ? 'bg-primary-container text-on-primary-fixed border border-primary/20 shadow-soft'
-                  : 'bg-surface-container-low text-on-surface-variant border border-hairline hover:bg-surface-container'
+                  ? "bg-primary-container text-on-primary-fixed border border-primary/20 shadow-soft"
+                  : "bg-surface-container-low text-on-surface-variant border border-hairline hover:bg-surface-container"
               }`}
             >
               {route.uniName}

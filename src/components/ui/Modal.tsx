@@ -1,7 +1,10 @@
 "use client";
 
 import * as React from "react";
+import { createPortal } from "react-dom";
 import { X } from "lucide-react";
+import { copy as shellCopy } from "@/content/i18n/sections/shell";
+import { useLocale } from "@/lib/useLocale";
 import { cn } from "@/lib/utils";
 
 export interface ModalProps {
@@ -13,17 +16,17 @@ export interface ModalProps {
   className?: string;
 }
 
-export function Modal({
-  open,
-  onClose,
-  title,
-  description,
-  children,
-  className,
-}: ModalProps) {
+export function Modal({ open, onClose, title, description, children, className }: ModalProps) {
   const panelRef = React.useRef<HTMLDivElement>(null);
   const titleId = React.useId();
   const descriptionId = React.useId();
+  const locale = useLocale();
+  // Held in a ref so a new onClose on re-render does not move focus away from a field.
+  const onCloseRef = React.useRef(onClose);
+
+  React.useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   React.useEffect(() => {
     if (!open) return;
@@ -35,7 +38,7 @@ export function Modal({
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        onClose();
+        onCloseRef.current();
       }
     };
 
@@ -45,13 +48,14 @@ export function Modal({
       document.removeEventListener("keydown", handleKeyDown);
       previouslyFocused?.focus?.();
     };
-  }, [open, onClose]);
+  }, [open]);
 
   if (!open) return null;
 
-  return (
+  // Rendered on the page body, so a moving card around the caller cannot pull the dialog with it.
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-on-surface/40 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-on-surface/40 p-4 backdrop-blur-xs"
       onClick={onClose}
       role="presentation"
     >
@@ -64,7 +68,7 @@ export function Modal({
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
         className={cn(
-          "w-full max-w-lg rounded-3xl border border-hairline bg-surface-container-lowest p-6 shadow-float outline-none",
+          "animate-pop w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl border border-hairline bg-surface-container-lowest p-6 shadow-float outline-none",
           className
         )}
       >
@@ -82,7 +86,7 @@ export function Modal({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close modal"
+            aria-label={shellCopy[locale].closeDialog}
             className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors cursor-pointer"
           >
             <X className="h-4 w-4" aria-hidden="true" />
@@ -91,6 +95,7 @@ export function Modal({
 
         <div className="mt-4">{children}</div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

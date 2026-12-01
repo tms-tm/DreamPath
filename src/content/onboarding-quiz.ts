@@ -15,7 +15,10 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
       id: "oq-1",
       i18n: {
         en: { prompt: "In a school group project, which role feels most natural to you?" },
-        ms: { prompt: "Dalam projek berkumpulan sekolah, peranan manakah paling semula jadi untuk anda?" },
+        ms: {
+          prompt:
+            "Dalam projek berkumpulan sekolah, peranan manakah paling semula jadi untuk anda?",
+        },
       },
       options: [
         {
@@ -128,12 +131,12 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
         },
         {
           id: "oq-3-b",
-          icon: "Utensils",
+          icon: "Hammer",
           primaryTrait: "CR",
           secondaryTrait: "EN",
           i18n: {
-            en: { label: "Testing a new recipe or crafting something by hand" },
-            ms: { label: "Mencuba resipi baharu atau menghasilkan kraf tangan" },
+            en: { label: "Planning a small DIY project and crafting it by hand" },
+            ms: { label: "Merancang projek DIY kecil dan menghasilkannya sendiri" },
           },
         },
         {
@@ -240,18 +243,18 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
           primaryTrait: "AN",
           secondaryTrait: "SO",
           i18n: {
-            en: { label: "A courtroom, council room, or advocacy office" },
-            ms: { label: "Mahkamah, bilik rundingan, atau pejabat guaman" },
+            en: { label: "A bank, data office, or cybersecurity operations room" },
+            ms: { label: "Bank, pejabat data, atau bilik operasi keselamatan siber" },
           },
         },
         {
           id: "oq-5-d",
-          icon: "Flame",
+          icon: "HardHat",
           primaryTrait: "CR",
           secondaryTrait: "EN",
           i18n: {
-            en: { label: "A lively design studio or bustling culinary kitchen" },
-            ms: { label: "Studio reka bentuk yang rancak atau dapur kulinari yang sibuk" },
+            en: { label: "A construction site, solar farm, or busy logistics hub" },
+            ms: { label: "Tapak pembinaan, ladang solar, atau hab logistik yang sibuk" },
           },
         },
       ],
@@ -357,8 +360,13 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
     {
       id: "oq-8",
       i18n: {
-        en: { prompt: "If you could improve one thing in Malaysia right now, what would you pick?" },
-        ms: { prompt: "Jika anda boleh menambah baik satu perkara di Malaysia sekarang, apakah pilihan anda?" },
+        en: {
+          prompt: "If you could improve one thing in Malaysia right now, what would you pick?",
+        },
+        ms: {
+          prompt:
+            "Jika anda boleh menambah baik satu perkara di Malaysia sekarang, apakah pilihan anda?",
+        },
       },
       options: [
         {
@@ -387,29 +395,31 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
           primaryTrait: "AN",
           secondaryTrait: "SO",
           i18n: {
-            en: { label: "Fairer rules and clearer rights for everyday citizens" },
-            ms: { label: "Peraturan yang lebih adil dan hak yang jelas untuk rakyat" },
+            en: { label: "Fairer money services and stronger protection from online scams" },
+            ms: { label: "Perkhidmatan kewangan lebih adil dan perlindungan daripada penipuan" },
           },
         },
         {
           id: "oq-8-d",
-          icon: "ChefHat",
+          icon: "Leaf",
           primaryTrait: "CR",
           secondaryTrait: "EN",
           i18n: {
-            en: { label: "Creative spaces, accessible design, and healthier local food" },
-            ms: { label: "Ruang kreatif, reka bentuk inklusif, dan makanan tempatan sihat" },
+            en: { label: "Cleaner energy and smarter, greener towns to live in" },
+            ms: { label: "Tenaga lebih bersih serta bandar yang lebih pintar dan hijau" },
           },
         },
       ],
     },
   ],
+  // Every career gets the same weight budget (6 subject points, 6 trait points),
+  // so no career outranks another just by having more or larger weights.
   careerWeights: {
-    "software-engineer": {
+    "semiconductor-engineer": {
       subjectWeights: {
+        Science: 3,
         Mathematics: 2,
-        "Computing & Tech": 3,
-        Science: 1,
+        "Computing & Tech": 1,
       },
       traitWeights: {
         AN: 3,
@@ -417,50 +427,111 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
         CR: 1,
       },
     },
-    "junior-lawyer": {
+    "ai-data-scientist": {
       subjectWeights: {
-        Languages: 3,
-        "Business & Economics": 2,
-        Mathematics: 1,
+        Mathematics: 3,
+        "Computing & Tech": 2,
+        Science: 1,
       },
       traitWeights: {
         AN: 3,
-        SO: 2,
-        EN: 1,
+        CR: 2,
+        BU: 1,
       },
     },
-    "future-doctor": {
+    "cybersecurity-analyst": {
+      subjectWeights: {
+        "Computing & Tech": 3,
+        Mathematics: 2,
+        Languages: 1,
+      },
+      traitWeights: {
+        AN: 3,
+        BU: 2,
+        SO: 1,
+      },
+    },
+    "software-cloud-engineer": {
+      subjectWeights: {
+        "Computing & Tech": 3,
+        Mathematics: 2,
+        "Art & Design": 1,
+      },
+      traitWeights: {
+        BU: 3,
+        CR: 2,
+        AN: 1,
+      },
+    },
+    "healthcare-nursing": {
       subjectWeights: {
         Science: 3,
+        Languages: 2,
         Mathematics: 1,
-        Languages: 1,
       },
       traitWeights: {
         SO: 3,
         AN: 2,
-      },
-    },
-    "product-designer": {
-      subjectWeights: {
-        "Art & Design": 3,
-        "Computing & Tech": 2,
-        Languages: 1,
-      },
-      traitWeights: {
-        CR: 3,
-        SO: 2,
         BU: 1,
       },
     },
-    "master-chef": {
+    "islamic-fintech-specialist": {
       subjectWeights: {
-        "Art & Design": 2,
+        "Business & Economics": 3,
+        Mathematics: 2,
+        Languages: 1,
+      },
+      traitWeights: {
+        AN: 3,
+        EN: 2,
+        SO: 1,
+      },
+    },
+    "green-energy-engineer": {
+      subjectWeights: {
+        Science: 3,
         "Business & Economics": 2,
+        "Art & Design": 1,
+      },
+      traitWeights: {
+        CR: 2,
+        EN: 2,
+        BU: 2,
+      },
+    },
+    "construction-project-manager": {
+      subjectWeights: {
+        "Art & Design": 3,
+        Mathematics: 2,
         Science: 1,
       },
       traitWeights: {
-        CR: 3,
+        BU: 3,
         EN: 2,
+        CR: 1,
+      },
+    },
+    "data-analytics-bi": {
+      subjectWeights: {
+        Mathematics: 2,
+        "Business & Economics": 2,
+        "Computing & Tech": 2,
+      },
+      traitWeights: {
+        AN: 3,
+        SO: 2,
+        CR: 1,
+      },
+    },
+    "supply-chain-logistics": {
+      subjectWeights: {
+        "Business & Economics": 3,
+        Languages: 2,
+        Mathematics: 1,
+      },
+      traitWeights: {
+        EN: 3,
+        SO: 2,
         BU: 1,
       },
     },

@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from "react";
 
 export function DreamyBackdrop() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -8,7 +8,7 @@ export function DreamyBackdrop() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
     let animId: number;
@@ -20,7 +20,7 @@ export function DreamyBackdrop() {
       ctx.scale(dpr, dpr);
     };
     resize();
-    window.addEventListener('resize', resize);
+    window.addEventListener("resize", resize);
 
     // Subtle twinkling stars
     const stars: Array<{ x: number; y: number; r: number; phase: number; speed: number }> = [];
@@ -41,7 +41,7 @@ export function DreamyBackdrop() {
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
       // Draw subtle twinkling pastel sparkles
-      ctx.fillStyle = '#94a3b8';
+      ctx.fillStyle = getComputedStyle(canvas).getPropertyValue("--color-backdrop-1");
       stars.forEach((s) => {
         const opacity = 0.12 + 0.3 * Math.pow(0.5 + 0.5 * Math.sin(s.phase + clock * s.speed), 2);
         ctx.globalAlpha = opacity;
@@ -55,20 +55,20 @@ export function DreamyBackdrop() {
 
     return () => {
       cancelAnimationFrame(animId);
-      window.removeEventListener('resize', resize);
+      window.removeEventListener("resize", resize);
     };
   }, []);
 
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden z-0 select-none">
       {/* Top Ambient Pastel Glow */}
-      <div className="absolute top-0 left-0 right-0 h-96 bg-gradient-to-b from-[#CFE2FA]/40 via-[#CFE2FA]/12 to-transparent" />
+      <div className="absolute top-0 left-0 right-0 h-96 bg-gradient-to-b from-backdrop-2/40 via-backdrop-2/12 to-transparent" />
 
       {/* Particle Canvas */}
       <canvas
         ref={canvasRef}
         className="absolute inset-0 w-full h-full opacity-60"
-        style={{ pointerEvents: 'none' }}
+        style={{ pointerEvents: "none" }}
       />
 
       {/* Bottom Rolling Hills & Winding Path (Exact SVG Artwork from Stitch) */}
@@ -83,21 +83,21 @@ export function DreamyBackdrop() {
           {/* Back hill */}
           <path
             d="M-80 260 Q 220 80, 560 210 T 1180 180 Q 1340 140, 1520 260 Z"
-            fill="#E6EEF7"
+            fill="var(--color-backdrop-3)"
           />
           {/* Left main taller hill */}
-          <path d="M-40 260 Q 140 30, 420 260 Z" fill="#DCE7F3" />
+          <path d="M-40 260 Q 140 30, 420 260 Z" fill="var(--color-backdrop-4)" />
           {/* Secondary foreground rolling curve */}
           <path
             d="M360 260 Q 720 170, 1080 240 Q 1280 190, 1500 260 Z"
-            fill="#E6EEF7"
+            fill="var(--color-backdrop-3)"
             opacity="0.85"
           />
 
           {/* Winding dotted path to summit flag on left hill (summit around x=140, y=98) */}
           <path
             d="M 40 260 C 70 210, 80 190, 110 170 C 135 155, 115 130, 140 98"
-            stroke="#9DB4D6"
+            stroke="var(--color-backdrop-5)"
             strokeWidth="2.5"
             strokeDasharray="4 6"
             fill="none"
@@ -109,11 +109,11 @@ export function DreamyBackdrop() {
             y1="98"
             x2="140"
             y2="76"
-            stroke="#9DB4D6"
+            stroke="var(--color-backdrop-5)"
             strokeWidth="2"
             strokeLinecap="round"
           />
-          <path d="M 140 76 L 154 82 L 140 88 Z" fill="#F472B6" />
+          <path d="M 140 76 L 154 82 L 140 88 Z" fill="var(--color-backdrop-6)" />
         </svg>
       </div>
     </div>

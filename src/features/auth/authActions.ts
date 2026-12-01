@@ -1,30 +1,69 @@
-import { createSupabaseBrowserClient, isSupabaseConfigured } from '@/lib/supabase/client';
-import { hydrateFromSupabase } from '@/features/progression/sync';
+import { DEFAULT_CAREER_ID, getCareerById } from "@/content/careers";
+import { createSupabaseBrowserClient, isSupabaseConfigured } from "@/lib/supabase/client";
+import { computeSimulatedSalary } from "@/features/progression/math";
+import { hydrateFromSupabase, keepChosenLanguage } from "@/features/progression/sync";
+import type { Locale } from "@/content/schemas";
+
+/** Why a sign-in or sign-up failed. Screens turn these into text in the student's language. */
+export type AuthErrorCode =
+  | "consent_required"
+  | "invalid_credentials"
+  | "email_in_use"
+  | "invalid_email"
+  | "weak_password"
+  | "confirm_email"
+  | "rate_limited"
+  | "signup_disabled"
+  | "setup_failed"
+  | "network"
+  | "unknown";
 
 export interface AuthActionResult {
   ok: boolean;
-  error?: string;
+  errorCode?: AuthErrorCode;
   usedSupabase: boolean;
   userId?: string;
 }
 
-const DEMO_EMAIL =
-  process.env.NEXT_PUBLIC_DEMO_EMAIL || 'demo.student@dreampath.example';
-const DEMO_PASSWORD =
-  process.env.NEXT_PUBLIC_DEMO_PASSWORD || 'DemoStudent123!';
+const SUPABASE_ERROR_CODES: Record<string, AuthErrorCode> = {
+  invalid_credentials: "invalid_credentials",
+  user_already_exists: "email_in_use",
+  email_exists: "email_in_use",
+  email_address_invalid: "invalid_email",
+  email_address_not_authorized: "invalid_email",
+  validation_failed: "invalid_email",
+  weak_password: "weak_password",
+  email_not_confirmed: "confirm_email",
+  over_request_rate_limit: "rate_limited",
+  over_email_send_rate_limit: "rate_limited",
+  signup_disabled: "signup_disabled",
+  email_provider_disabled: "signup_disabled",
+};
+
+/** Maps a Supabase auth error to our own code, so raw English messages never reach students. */
+export function toAuthErrorCode(error: unknown): AuthErrorCode {
+  const { code, name } = (error ?? {}) as { code?: string; name?: string };
+  if (code && Object.hasOwn(SUPABASE_ERROR_CODES, code)) return SUPABASE_ERROR_CODES[code];
+  if (name === "AuthRetryableFetchError" || name === "TypeError") return "network";
+  return "unknown";
+}
+
+function failure(errorCode: AuthErrorCode, usedSupabase = true): AuthActionResult {
+  return { ok: false, usedSupabase, errorCode };
+}
+
+const DEMO_EMAIL = process.env.NEXT_PUBLIC_DEMO_EMAIL || "demo.student@dreampath.example";
+const DEMO_PASSWORD = process.env.NEXT_PUBLIC_DEMO_PASSWORD || "DemoStudent123!";
 
 export async function signUpStudent(params: {
   nickname: string;
   email: string;
   password: string;
   consentAcceptedAt: string;
+  locale: Locale;
 }): Promise<AuthActionResult> {
   if (!params.consentAcceptedAt) {
-    return {
-      ok: false,
-      usedSupabase: false,
-      error: 'Parent or guardian permission is required to create an account.',
-    };
+    return failure("consent_required", false);
   }
 
   if (!isSupabaseConfigured()) {
@@ -36,50 +75,68 @@ export async function signUpStudent(params: {
     return { ok: true, usedSupabase: false };
   }
 
-  const { data, error } = await supabase.auth.signUp({
-    email: params.email.trim(),
-    password: params.password,
-  });
+  try {
+    const { data, error } = await supabase.auth.signUp({
+      email: params.email.trim(),
+      password: params.password,
+    });
 
-  if (error) {
-    return { ok: false, usedSupabase: true, error: error.message };
-  }
+    if (error) return failure(toAuthErrorCode(error));
 
-  const userId = data.user?.id;
-  if (userId) {
-    const avatarChar = params.nickname.trim().charAt(0).toUpperCase() || 'D';
-    await supabase.from('profiles').upsert(
+    const userId = data.user?.id;
+    if (!userId) return failure("setup_failed");
+    // No session means Supabase is waiting for email confirmation, so nothing can be saved yet.
+    if (!data.session) return failure("confirm_email");
+
+    const avatarChar = params.nickname.trim().charAt(0).toUpperCase() || "D";
+    const { error: profileError } = await supabase.from("profiles").upsert(
       {
         id: userId,
         username: params.nickname.trim(),
         avatar_char: avatarChar,
-        education_level: 'Form 2',
-        favourite_subjects: ['Mathematics', 'Computing & Tech'],
-        active_career_id: 'software-engineer',
+        education_level: "Form 2",
+        favourite_subjects: ["Mathematics", "Computing & Tech"],
+        active_career_id: DEFAULT_CAREER_ID,
         consent_accepted_at: params.consentAcceptedAt,
         leaderboard_opt_in: false,
-        locale: 'en',
+        locale: params.locale,
         is_demo_seed: false,
       },
-      { onConflict: 'id' }
+      { onConflict: "id" }
     );
+    if (profileError) return abandonSignUp(supabase);
 
-    await supabase.from('user_progress').upsert(
+    const { error: progressError } = await supabase.from("user_progress").upsert(
       {
         id: userId,
         total_xp: 0,
-        simulated_salary: 1860,
+        simulated_salary: computeSimulatedSalary(
+          getCareerById(DEFAULT_CAREER_ID)!.baseSalary,
+          0,
+          {}
+        ),
         current_level: 1,
         streak_days: 0,
         missions_completed: 0,
         completed_quests: [],
         completed_activity_ids: [],
       },
-      { onConflict: 'id' }
+      { onConflict: "id" }
     );
-  }
+    if (progressError) return abandonSignUp(supabase);
 
-  return { ok: true, usedSupabase: true, userId };
+    return { ok: true, usedSupabase: true, userId };
+  } catch (error) {
+    return failure(toAuthErrorCode(error));
+  }
+}
+
+/** Does not leave a half-created account signed in on this device. */
+async function abandonSignUp(
+  supabase: NonNullable<ReturnType<typeof createSupabaseBrowserClient>>
+): Promise<AuthActionResult> {
+  await supabase.auth.signOut({ scope: "local" });
+  return failure("setup_failed");
 }
 
 export async function signInStudent(params: {
@@ -95,21 +152,33 @@ export async function signInStudent(params: {
     return { ok: true, usedSupabase: false };
   }
 
-  const { data, error } = await supabase.auth.signInWithPassword({
-    email: params.email.trim(),
-    password: params.password,
-  });
+  keepChosenLanguage();
+  try {
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: params.email.trim(),
+      password: params.password,
+    });
 
-  if (error || !data.user) {
-    return {
-      ok: false,
-      usedSupabase: true,
-      error: error?.message ?? 'Invalid email or password.',
-    };
+    if (error || !data.user) {
+      return failure(error ? toAuthErrorCode(error) : "invalid_credentials");
+    }
+
+    return loadSignedInAccount(supabase, data.user.id);
+  } catch (error) {
+    return failure(toAuthErrorCode(error));
   }
+}
 
-  await hydrateFromSupabase(data.user.id);
-  return { ok: true, usedSupabase: true, userId: data.user.id };
+/** A session is only kept when the account's saved data could be read. */
+async function loadSignedInAccount(
+  supabase: NonNullable<ReturnType<typeof createSupabaseBrowserClient>>,
+  userId: string
+): Promise<AuthActionResult> {
+  if (await hydrateFromSupabase(userId, { keepLocale: true })) {
+    return { ok: true, usedSupabase: true, userId };
+  }
+  await supabase.auth.signOut({ scope: "local" });
+  return failure("setup_failed");
 }
 
 export async function signInDemoStudent(): Promise<AuthActionResult> {
@@ -122,23 +191,30 @@ export async function signInDemoStudent(): Promise<AuthActionResult> {
     return { ok: true, usedSupabase: false };
   }
 
-  const { data, error } = await supabase.auth.signInWithPassword({
-    email: DEMO_EMAIL,
-    password: DEMO_PASSWORD,
-  });
+  keepChosenLanguage();
+  try {
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: DEMO_EMAIL,
+      password: DEMO_PASSWORD,
+    });
 
-  if (error || !data.user) {
-    // Graceful local demo fallback if remote project hasn't run seed yet
-    return { ok: true, usedSupabase: false };
+    if (!error && data.user) {
+      return loadSignedInAccount(supabase, data.user.id);
+    }
+
+    // Drop any earlier student's session, so demo values are never synced into their account.
+    await supabase.auth.signOut({ scope: "local" });
+    // The demo account is missing or its password differs: the project needs seeding.
+    return failure(toAuthErrorCode(error) === "network" ? "network" : "setup_failed");
+  } catch (error) {
+    return failure(toAuthErrorCode(error));
   }
-
-  await hydrateFromSupabase(data.user.id);
-  return { ok: true, usedSupabase: true, userId: data.user.id };
 }
 
 export async function signOutStudent(): Promise<void> {
   if (!isSupabaseConfigured()) return;
   const supabase = createSupabaseBrowserClient();
   if (!supabase) return;
-  await supabase.auth.signOut();
+  // This device only: other participants may be using the same dummy account elsewhere.
+  await supabase.auth.signOut({ scope: "local" });
 }

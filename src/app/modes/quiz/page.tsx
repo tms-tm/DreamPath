@@ -1,9 +1,10 @@
-import { Suspense } from 'react';
-import { QuizPlayer } from '@/features/practice/QuizPlayer';
+import { Suspense } from "react";
+import { PracticeLoading } from "@/features/practice/PracticeLoading";
+import { QuizPlayer } from "@/features/practice/QuizPlayer";
 
 export default function QuizModePage() {
   return (
-    <Suspense fallback={<div className="max-w-3xl mx-auto py-8 text-sm text-on-surface-variant">Loading quiz...</div>}>
+    <Suspense fallback={<PracticeLoading screen="quiz" />}>
       <QuizPlayer />
     </Suspense>
   );

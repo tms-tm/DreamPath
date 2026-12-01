@@ -1,93 +1,52 @@
-'use client';
+"use client";
 
-import React, { useMemo, useState } from 'react';
-import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
-import {
-  ArrowLeft,
-  CheckCircle2,
-  Code2,
-  MessageSquare,
-  RotateCcw,
-  Star,
-  XCircle,
-} from 'lucide-react';
-import { Badge, Button, Card, PageHeader } from '@/components/ui';
-import { getScenariosByCareer, getScenarioById, SCENARIOS } from '@/content/scenarios';
-import { getDictionary, pickLocalized, type Locale } from '@/lib/i18n';
-import { useProgressionStore } from '@/features/progression/useProgressionStore';
+import { useState } from "react";
+import Link from "next/link";
+import { CheckCircle2, Code2, MessageSquare, RotateCcw, Star, XCircle } from "lucide-react";
+import { Badge, Button, Card, PageHeader } from "@/components/ui";
+import { copy } from "@/content/i18n/sections/practice";
+import { copy as sharedCopy } from "@/content/i18n/sections/shared";
+import { SCENARIOS, getScenariosByCareer } from "@/content/scenarios";
+import type { Locale, ScenarioContent } from "@/content/schemas";
+import { PlayerEmptyState, PlayerToolbar } from "@/features/practice/PlayerChrome";
+import { PracticeLoading } from "@/features/practice/PracticeLoading";
+import { ReadAloudButton } from "@/features/practice/ReadAloudButton";
 import {
   applyScenarioChoice,
   computeScenarioTotalXp,
   createInitialScenarioSession,
   getScenarioNode,
-  type ScenarioSessionState,
-} from '@/features/practice/logic';
+} from "@/features/practice/logic";
+import { playSuccessSound } from "@/features/practice/playSuccessSound";
+import { useActivityPlayer } from "@/features/practice/useActivityPlayer";
+import { useProgressionStore } from "@/features/progression/useProgressionStore";
+import { getDictionary, pickLocalized } from "@/lib/i18n";
 
-export function ScenarioPlayer() {
-  const searchParams = useSearchParams();
-  const { profile, completedActivityIds, completeActivity } = useProgressionStore();
+interface ScenarioSessionProps {
+  scenario: ScenarioContent;
+  locale: Locale;
+  backHref: string;
+}
 
-  const locale: Locale = searchParams.get('lang') === 'ms' ? 'ms' : 'en';
+function ScenarioSession({ scenario, locale, backHref }: ScenarioSessionProps) {
+  const { completedActivityIds, completeActivity } = useProgressionStore();
   const dict = getDictionary(locale);
+  const skillLabels = sharedCopy[locale].skills;
 
-  const requestedCareer = searchParams.get('career') || profile.activeCareerId;
-  const requestedId = searchParams.get('id');
-
-  const availableScenarios = useMemo(() => {
-    const byCareer = getScenariosByCareer(requestedCareer);
-    return byCareer.length > 0 ? byCareer : SCENARIOS;
-  }, [requestedCareer]);
-
-  const [selectedId, setSelectedId] = useState<string | null>(requestedId);
-  const scenario =
-    (selectedId ? getScenarioById(selectedId) : undefined) ?? availableScenarios[0];
-
-  const [session, setSession] = useState<ScenarioSessionState>(() =>
-    scenario
-      ? createInitialScenarioSession(scenario)
-      : {
-          currentNodeId: '',
-          visitedChoiceIds: [],
-          accumulatedImpacts: [],
-          lastChoice: null,
-        }
-  );
+  const [session, setSession] = useState(() => createInitialScenarioSession(scenario));
   const [awardedXp, setAwardedXp] = useState<number | null>(null);
-
-  if (!scenario) {
-    return (
-      <div className="max-w-4xl mx-auto py-8 space-y-6">
-        <PageHeader title={dict.practice.simulationTitle} />
-        <Card className="text-center py-10 space-y-4">
-          <p className="text-sm text-on-surface-variant">{dict.practice.emptyState}</p>
-          <Link href="/modes" className="text-sm font-bold text-primary hover:underline">
-            {dict.practice.backToModes}
-          </Link>
-        </Card>
-      </div>
-    );
-  }
 
   const scenarioMeta = pickLocalized(scenario.i18n, locale);
   const currentNode = getScenarioNode(scenario, session.currentNodeId);
   const nodeI18n = currentNode ? pickLocalized(currentNode.i18n, locale) : null;
   const isAlreadyCompleted = completedActivityIds.includes(scenario.id);
 
-  const handleSelectScenario = (nextScenarioId: string) => {
-    const nextScenario = getScenarioById(nextScenarioId);
-    if (!nextScenario) return;
-    setSelectedId(nextScenarioId);
-    setSession(createInitialScenarioSession(nextScenario));
-    setAwardedXp(null);
-  };
-
   const handleChoose = (choiceId: string) => {
     const nextSession = applyScenarioChoice(session, scenario, choiceId);
     setSession(nextSession);
 
     const nextNode = getScenarioNode(scenario, nextSession.currentNodeId);
-    if (nextNode?.type === 'terminal') {
+    if (nextNode?.type === "terminal") {
       const totalXp = computeScenarioTotalXp(nextSession, nextNode);
       const result = completeActivity({
         activityId: scenario.id,
@@ -96,6 +55,7 @@ export function ScenarioPlayer() {
         missionCountDelta: 1,
       });
       setAwardedXp(result.awardedXp);
+      playSuccessSound();
     }
   };
 
@@ -104,33 +64,23 @@ export function ScenarioPlayer() {
     setAwardedXp(null);
   };
 
+  const outcome = currentNode?.terminalOutcome
+    ? pickLocalized(currentNode.terminalOutcome.i18n, locale)
+    : null;
+  const spokenText = (
+    outcome
+      ? [outcome.title, outcome.summary]
+      : [
+          nodeI18n?.npcDialogue,
+          nodeI18n?.prompt,
+          ...(currentNode?.choices ?? []).map((choice) => pickLocalized(choice.i18n, locale).label),
+        ]
+  )
+    .filter(Boolean)
+    .join(". ");
+
   return (
-    <div className="max-w-4xl mx-auto py-4 space-y-6 animate-fade-in">
-      <div className="flex items-center justify-between gap-3">
-        <Link
-          href="/modes"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-on-surface-variant hover:text-on-surface"
-        >
-          <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-          <span>{dict.practice.backToModes}</span>
-        </Link>
-
-        {availableScenarios.length > 1 && (
-          <div className="flex flex-wrap gap-2">
-            {availableScenarios.map((item) => (
-              <Button
-                key={item.id}
-                size="sm"
-                variant={item.id === scenario.id ? 'primary' : 'secondary'}
-                onClick={() => handleSelectScenario(item.id)}
-              >
-                {pickLocalized(item.i18n, locale).title}
-              </Button>
-            ))}
-          </div>
-        )}
-      </div>
-
+    <>
       <PageHeader
         eyebrow={scenarioMeta.categoryBadge}
         title={scenarioMeta.title}
@@ -141,6 +91,8 @@ export function ScenarioPlayer() {
           ) : undefined
         }
       />
+
+      <ReadAloudButton text={spokenText} locale={locale} />
 
       {isAlreadyCompleted && awardedXp === null && (
         <Card variant="muted" padding="sm" className="text-xs font-medium text-on-surface-variant">
@@ -166,20 +118,21 @@ export function ScenarioPlayer() {
             <p className="text-on-surface-variant">
               {pickLocalized(session.lastChoice.i18n, locale).explanation}
             </p>
-            {session.lastChoice.skillImpacts.length > 0 && (
-              <div className="flex flex-wrap gap-1.5 pt-1">
-                {session.lastChoice.skillImpacts.map((imp, idx) => (
-                  <Badge key={`${imp.skillId}-${idx}`} variant="sky" className="text-[11px]">
-                    {imp.skillId}: +{imp.xp} XP
-                  </Badge>
-                ))}
-              </div>
-            )}
+            {session.lastChoice.skillImpacts.length > 0 &&
+              (!isAlreadyCompleted || (awardedXp ?? 0) > 0) && (
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {session.lastChoice.skillImpacts.map((imp, idx) => (
+                    <Badge key={`${imp.skillId}-${idx}`} variant="sky" className="text-[11px]">
+                      {skillLabels[imp.skillId]}: +{imp.xp} XP
+                    </Badge>
+                  ))}
+                </div>
+              )}
           </div>
         </Card>
       )}
 
-      {currentNode && nodeI18n && currentNode.type !== 'terminal' && (
+      {currentNode && nodeI18n && currentNode.type !== "terminal" && (
         <Card className="space-y-5">
           {nodeI18n.npcDialogue && (
             <div className="flex items-start gap-3 p-4 rounded-xl bg-surface-container-low border border-hairline">
@@ -191,7 +144,7 @@ export function ScenarioPlayer() {
                   {nodeI18n.npcName}
                   {nodeI18n.npcRole ? (
                     <span className="font-normal text-on-surface-variant">
-                      {' '}
+                      {" "}
                       · {nodeI18n.npcRole}
                     </span>
                   ) : null}
@@ -221,7 +174,9 @@ export function ScenarioPlayer() {
           )}
 
           <div className="space-y-3">
-            <h2 className="text-base font-bold text-on-surface">{nodeI18n.prompt}</h2>
+            <h2 key={nodeI18n.prompt} className="animate-rise text-base font-bold text-on-surface">
+              {nodeI18n.prompt}
+            </h2>
             <div className="grid gap-3">
               {(currentNode.choices ?? []).map((choice) => {
                 const choiceText = pickLocalized(choice.i18n, locale);
@@ -230,16 +185,10 @@ export function ScenarioPlayer() {
                     key={choice.choiceId}
                     type="button"
                     onClick={() => handleChoose(choice.choiceId)}
-                    className="w-full text-left p-4 rounded-xl border border-hairline bg-surface-container-lowest hover:bg-surface-container-low hover:border-primary transition-all cursor-pointer space-y-1.5"
+                    className="w-full text-left p-4 rounded-xl border border-hairline bg-surface-container-lowest hover:bg-surface-container-low hover:border-primary transition-all cursor-pointer"
                   >
+                    {/* XP is shown after choosing, so it cannot give away the answer. */}
                     <p className="text-sm font-semibold text-on-surface">{choiceText.label}</p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {choice.skillImpacts.map((imp, idx) => (
-                        <Badge key={`${choice.choiceId}-${idx}`} variant="neutral">
-                          {imp.skillId} +{imp.xp} XP
-                        </Badge>
-                      ))}
-                    </div>
                   </button>
                 );
               })}
@@ -248,7 +197,7 @@ export function ScenarioPlayer() {
         </Card>
       )}
 
-      {currentNode && currentNode.type === 'terminal' && currentNode.terminalOutcome && (
+      {currentNode && currentNode.type === "terminal" && currentNode.terminalOutcome && (
         <Card variant="elevated" className="space-y-5">
           <div className="flex items-center justify-between flex-wrap gap-3">
             <div className="flex items-center gap-1.5">
@@ -263,7 +212,7 @@ export function ScenarioPlayer() {
                 {currentNode.terminalOutcome.stars}/3 {dict.practice.starsEarned}
               </span>
             </div>
-            <Badge variant={awardedXp && awardedXp > 0 ? 'sage' : 'neutral'}>
+            <Badge variant={awardedXp && awardedXp > 0 ? "sage" : "neutral"}>
               +{awardedXp ?? 0} {dict.common.xpLabel}
             </Badge>
           </div>
@@ -287,7 +236,7 @@ export function ScenarioPlayer() {
               <span>{dict.practice.playAgain}</span>
             </Button>
             <Link
-              href="/modes"
+              href={backHref}
               className="px-4 py-2.5 rounded-xl border border-hairline bg-surface-container-lowest hover:bg-surface-container-low text-sm font-semibold text-on-surface"
             >
               {dict.practice.backToModes}
@@ -295,6 +244,44 @@ export function ScenarioPlayer() {
           </div>
         </Card>
       )}
+    </>
+  );
+}
+
+export function ScenarioPlayer() {
+  const { hydrated, locale, localHref, activities, activity, select } = useActivityPlayer(
+    getScenariosByCareer,
+    SCENARIOS
+  );
+
+  if (!hydrated) return <PracticeLoading screen="scenario" locale={locale} />;
+
+  if (!activity) {
+    return (
+      <PlayerEmptyState
+        locale={locale}
+        backHref={localHref("/modes")}
+        title={getDictionary(locale).practice.simulationTitle}
+      />
+    );
+  }
+
+  return (
+    <div className="max-w-4xl mx-auto py-4 space-y-6 animate-fade-in">
+      <PlayerToolbar
+        locale={locale}
+        backHref={localHref("/modes")}
+        pickerLabel={copy[locale].picker.scenario}
+        activities={activities}
+        selectedId={activity.id}
+        onSelect={select}
+      />
+      <ScenarioSession
+        key={activity.id}
+        scenario={activity}
+        locale={locale}
+        backHref={localHref("/modes")}
+      />
     </div>
   );
 }

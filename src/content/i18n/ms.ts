@@ -26,7 +26,7 @@ export const ms: UiDictionary = {
   },
   dashboard: {
     greetingPrefix: "Selamat kembali",
-    heroBadge: "Tahap Nebula · Umur 13–15",
+    heroBadge: "Tahap Nebula · Umur 13–17",
     heroTitle: "Teroka Kerjaya Masa Depan Anda",
     heroSubtitle:
       "Bina kemahiran sebenar melalui nota ringkas, kuiz 5 soalan, dan simulasi tempat kerja interaktif.",
@@ -56,6 +56,24 @@ export const ms: UiDictionary = {
     entryLevel: "Permulaan",
     midLevel: "Pertengahan",
     seniorLevel: "Kanan",
+    startingSalary: "Gaji permulaan",
+    marketDemand: "Permintaan pasaran",
+    growthTrend: "Trend pertumbuhan",
+    topSkills: "3 kemahiran utama",
+    degreePathway: "Laluan ijazah",
+    launchSimulation: "Mula Simulasi",
+    allTracksTitle: "Semua laluan kerjaya (2026–2027)",
+    allTracksSubtitle:
+      "Tukar laluan kerjaya aktif pada bila-bila masa untuk berlatih pelajaran, kuiz, dan senarionya.",
+    families: {
+      technology: "Teknologi",
+      engineering: "Kejuruteraan",
+      healthcare: "Kesihatan",
+      finance: "Kewangan",
+      sustainability: "Kelestarian",
+      construction: "Pembinaan",
+      business: "Perniagaan",
+    },
   },
   practice: {
     pageTitle: "Mod Latihan",
@@ -71,7 +89,7 @@ export const ms: UiDictionary = {
     stopReading: "Henti Bacaan",
     markComplete: "Tanda Selesai (+30 XP)",
     completedBadge: "Selesai",
-    replayNotice: "Sudah selesai — ulang tayang untuk latihan memberi 0 XP.",
+    replayNotice: "Sudah selesai. Ulang untuk latihan tidak memberi XP.",
     nextQuestion: "Soalan Seterusnya",
     finishQuiz: "Lihat Keputusan",
     retake: "Ambil Semula Kuiz",
@@ -99,7 +117,7 @@ export const ms: UiDictionary = {
   },
   profile: {
     pageTitle: "Profil Pelajar",
-    nebulaBadge: "Tahap Nebula (Tingkatan 1–3)",
+    nebulaBadge: "Tahap Nebula (Tingkatan 1–5)",
     targetCareer: "Kerjaya Sasaran",
     retakeQuiz: "Ambil Semula Kuiz Personaliti",
     switchCareer: "Tukar Kerjaya",

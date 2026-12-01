@@ -26,7 +26,7 @@ export const en: UiDictionary = {
   },
   dashboard: {
     greetingPrefix: "Welcome back",
-    heroBadge: "Nebula Tier · Ages 13–15",
+    heroBadge: "Nebula Tier · Ages 13–17",
     heroTitle: "Explore Your Future Career",
     heroSubtitle:
       "Build real skills through short lessons, 5-question quizzes, and interactive workplace scenarios.",
@@ -56,6 +56,24 @@ export const en: UiDictionary = {
     entryLevel: "Entry",
     midLevel: "Mid",
     seniorLevel: "Senior",
+    startingSalary: "Starting salary",
+    marketDemand: "Market demand",
+    growthTrend: "Growth trend",
+    topSkills: "Top 3 skills",
+    degreePathway: "Degree pathway",
+    launchSimulation: "Launch Simulation",
+    allTracksTitle: "All career tracks (2026–2027)",
+    allTracksSubtitle:
+      "Switch your active career track anytime to practise its lessons, quizzes, and scenarios.",
+    families: {
+      technology: "Technology",
+      engineering: "Engineering",
+      healthcare: "Healthcare",
+      finance: "Finance",
+      sustainability: "Sustainability",
+      construction: "Construction",
+      business: "Business",
+    },
   },
   practice: {
     pageTitle: "Practice Modes",
@@ -86,8 +104,7 @@ export const en: UiDictionary = {
   },
   leaderboard: {
     pageTitle: "Dreamers Leaderboard",
-    pageSubtitle:
-      "See how fellow opted-in students progress across Malaysian career tracks.",
+    pageSubtitle: "See how fellow opted-in students progress across Malaysian career tracks.",
     allCareers: "All Careers",
     rankHeader: "Rank",
     playerHeader: "Dreamer",
@@ -99,7 +116,7 @@ export const en: UiDictionary = {
   },
   profile: {
     pageTitle: "Student Profile",
-    nebulaBadge: "Nebula Tier (Form 1–3)",
+    nebulaBadge: "Nebula Tier (Form 1–5)",
     targetCareer: "Target Career",
     retakeQuiz: "Retake Personality Quiz",
     switchCareer: "Switch Career",

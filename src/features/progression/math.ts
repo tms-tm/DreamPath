@@ -1,4 +1,4 @@
-import type { SkillId } from '@/types/career';
+import type { SkillId } from "@/types/career";
 
 export const STUDY_LESSON_XP = 30;
 export const DAILY_QUEST_XP = 80;
@@ -69,7 +69,7 @@ export function computeQuizStars(correctCount: number, totalQuestions = 5): 1 | 
 export function computeSimulatedSalary(
   baseSalary: number,
   totalXp: number,
-  skills: Record<string, Pick<SkillProgress, 'competency'>>
+  skills: Record<string, Pick<SkillProgress, "competency">>
 ): number {
   const skillBonus = Object.values(skills).reduce(
     (sum, skill) => sum + clampCompetency(skill.competency) * 3,

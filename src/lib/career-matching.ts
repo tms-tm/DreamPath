@@ -112,10 +112,7 @@ export function matchCareers(input: {
     // Top matching subjects sorted by weight descending
     const matchingSubjects = uniqueSubjects
       .filter((subj) => (item.entry.subjectWeights?.[subj] ?? 0) > 0)
-      .sort(
-        (a, b) =>
-          (item.entry.subjectWeights?.[b] ?? 0) - (item.entry.subjectWeights?.[a] ?? 0)
-      )
+      .sort((a, b) => (item.entry.subjectWeights?.[b] ?? 0) - (item.entry.subjectWeights?.[a] ?? 0))
       .slice(0, 2);
 
     // Highest-product trait (fallback to highest career trait weight)

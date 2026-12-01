@@ -1,4 +1,4 @@
-import { ConfirmView } from '@/features/onboarding/ConfirmView';
+import { ConfirmView } from "@/features/onboarding/ConfirmView";
 
 export default function OnboardingConfirmPage() {
   return <ConfirmView />;
