@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
-  CheckCircle2,
   ChevronRight,
   Compass,
   ShieldCheck,
@@ -139,22 +138,6 @@ export function LandingView() {
               {errors[demo.error]}
             </p>
           )}
-
-          {/* Value Badges */}
-          <div className="pt-6 flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs text-on-surface-variant">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low border border-hairline">
-              <CheckCircle2 className="w-3.5 h-3.5 text-secondary" aria-hidden="true" />
-              {t.careerCount(CAREERS.length)}
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low border border-hairline">
-              <CheckCircle2 className="w-3.5 h-3.5 text-secondary" aria-hidden="true" />
-              {t.noAds}
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low border border-hairline">
-              <CheckCircle2 className="w-3.5 h-3.5 text-secondary" aria-hidden="true" />
-              {t.spmPathways}
-            </span>
-          </div>
         </div>
       </section>
 
@@ -283,7 +266,7 @@ export function LandingView() {
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-on-surface-variant text-center sm:text-left">
-            <p>© 2026 DreamPath Malaysia · {t.spmPathways}</p>
+            <p>© 2026 DreamPath Malaysia</p>
             <div className="flex items-center gap-4">
               <Link
                 href="/onboarding?mode=signin"

@@ -16,9 +16,6 @@ interface LandingCopy {
   start: string;
   demo: string;
   demoLoading: string;
-  careerCount: (count: number) => string;
-  noAds: string;
-  spmPathways: string;
   featuresTitle: string;
   featuresSubtitle: string;
   match: Feature;
@@ -43,9 +40,6 @@ export const copy: Record<Locale, LandingCopy> = {
     start: "Start Your Career Adventure",
     demo: "Try Demo Student",
     demoLoading: "Loading Demo...",
-    careerCount: (count) => `${count} Malaysian Career Tracks`,
-    noAds: "No Ads",
-    spmPathways: "SPM & University Pathways",
     featuresTitle: "Everything You Need to Explore Your Future",
     featuresSubtitle:
       "Tailored specifically for Malaysian secondary students choosing subjects and planning what comes after SPM.",
@@ -86,9 +80,6 @@ export const copy: Record<Locale, LandingCopy> = {
     start: "Mulakan Pengembaraan Kerjaya",
     demo: "Cuba Sebagai Pelajar Demo",
     demoLoading: "Memuatkan Demo...",
-    careerCount: (count) => `${count} Kerjaya Malaysia`,
-    noAds: "Tiada Iklan",
-    spmPathways: "Laluan SPM & Universiti",
     featuresTitle: "Segala Yang Anda Perlukan Untuk Meneroka Masa Depan",
     featuresSubtitle:
       "Direka khusus untuk pelajar Tingkatan 1–5 memilih subjek dan merancang masa depan selepas SPM.",
