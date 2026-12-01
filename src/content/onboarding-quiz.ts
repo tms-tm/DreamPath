@@ -128,12 +128,12 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
         },
         {
           id: "oq-3-b",
-          icon: "Utensils",
+          icon: "Hammer",
           primaryTrait: "CR",
           secondaryTrait: "EN",
           i18n: {
-            en: { label: "Testing a new recipe or crafting something by hand" },
-            ms: { label: "Mencuba resipi baharu atau menghasilkan kraf tangan" },
+            en: { label: "Planning a small DIY project and crafting it by hand" },
+            ms: { label: "Merancang projek DIY kecil dan menghasilkannya sendiri" },
           },
         },
         {
@@ -240,18 +240,18 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
           primaryTrait: "AN",
           secondaryTrait: "SO",
           i18n: {
-            en: { label: "A courtroom, council room, or advocacy office" },
-            ms: { label: "Mahkamah, bilik rundingan, atau pejabat guaman" },
+            en: { label: "A bank, data office, or cybersecurity operations room" },
+            ms: { label: "Bank, pejabat data, atau bilik operasi keselamatan siber" },
           },
         },
         {
           id: "oq-5-d",
-          icon: "Flame",
+          icon: "HardHat",
           primaryTrait: "CR",
           secondaryTrait: "EN",
           i18n: {
-            en: { label: "A lively design studio or bustling culinary kitchen" },
-            ms: { label: "Studio reka bentuk yang rancak atau dapur kulinari yang sibuk" },
+            en: { label: "A construction site, solar farm, or busy logistics hub" },
+            ms: { label: "Tapak pembinaan, ladang solar, atau hab logistik yang sibuk" },
           },
         },
       ],
@@ -387,18 +387,18 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
           primaryTrait: "AN",
           secondaryTrait: "SO",
           i18n: {
-            en: { label: "Fairer rules and clearer rights for everyday citizens" },
-            ms: { label: "Peraturan yang lebih adil dan hak yang jelas untuk rakyat" },
+            en: { label: "Fairer money services and stronger protection from online scams" },
+            ms: { label: "Perkhidmatan kewangan lebih adil dan perlindungan daripada penipuan" },
           },
         },
         {
           id: "oq-8-d",
-          icon: "ChefHat",
+          icon: "Leaf",
           primaryTrait: "CR",
           secondaryTrait: "EN",
           i18n: {
-            en: { label: "Creative spaces, accessible design, and healthier local food" },
-            ms: { label: "Ruang kreatif, reka bentuk inklusif, dan makanan tempatan sihat" },
+            en: { label: "Cleaner energy and smarter, greener towns to live in" },
+            ms: { label: "Tenaga lebih bersih serta bandar yang lebih pintar dan hijau" },
           },
         },
       ],
