@@ -363,37 +363,216 @@ html[data-reduce-motion="true"] *::after {
   --color-backdrop-6: #f472b6;
 }
 
-/* Landing page dream sky (stopped by Settings → Reduce motion and the device preference) */
+/* ------------------------------------------------------------------ Motion
+   Entrances move with the separate "translate" and "scale" properties and use "backwards" fill,
+   so nothing keeps a transform afterwards (which would trap fixed dialogs inside it). */
+@keyframes pageFade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+@keyframes popIn {
+  from {
+    opacity: 0;
+    scale: 0.94;
+    translate: 0 10px;
+  }
+}
+@keyframes growBar {
+  from {
+    width: 0;
+  }
+}
+.animate-fade-in {
+  animation: pageFade 0.3s ease-out backwards;
+}
+.animate-fade-in > * {
+  animation: riseIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.animate-fade-in > :nth-child(2) {
+  animation-delay: 0.07s;
+}
+.animate-fade-in > :nth-child(3) {
+  animation-delay: 0.14s;
+}
+.animate-fade-in > :nth-child(4) {
+  animation-delay: 0.21s;
+}
+.animate-fade-in > :nth-child(n + 5) {
+  animation-delay: 0.28s;
+}
+.animate-rise {
+  animation: riseIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.animate-pop {
+  animation: popIn 0.3s cubic-bezier(0.34, 1.4, 0.64, 1) backwards;
+}
+.animate-grow {
+  animation: growBar 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* Cards, buttons and links respond to the pointer. In a layer so utilities can override. */
+@layer components {
+  .ui-card {
+    transition:
+      translate 0.25s ease,
+      box-shadow 0.25s ease,
+      border-color 0.25s ease,
+      background-color 0.25s ease;
+  }
+  @media (hover: hover) {
+    .ui-card:hover {
+      translate: 0 -2px;
+      box-shadow: var(--shadow-card);
+    }
+    button:not(:disabled):not([role="switch"]):hover {
+      translate: 0 -1px;
+    }
+    main a {
+      transition:
+        translate 0.2s ease,
+        color 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+    main a:hover {
+      translate: 0 -1px;
+    }
+    nav a:hover > svg {
+      scale: 1.15;
+    }
+  }
+  nav a > svg {
+    transition: scale 0.2s ease;
+  }
+  nav a[aria-current="page"] > svg {
+    animation: popIn 0.4s cubic-bezier(0.34, 1.6, 0.64, 1) backwards;
+  }
+}
+
+/* Sections slide in as they are scrolled to, where the browser supports it */
+@supports (animation-timeline: view()) {
+  .reveal-on-scroll > * {
+    animation: riseIn linear backwards;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+}
+
+/* Landing page headline and dream sky */
+.text-dream-gradient {
+  background-image: linear-gradient(
+    100deg,
+    var(--primary),
+    var(--tertiary),
+    var(--secondary),
+    var(--primary)
+  );
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: dreamShimmer 9s linear infinite;
+}
+@keyframes dreamShimmer {
+  to {
+    background-position: -300% 0;
+  }
+}
 @keyframes dreamDrift {
   0%,
   100% {
     transform: translate(0, 0) scale(1);
   }
-  50% {
-    transform: translate(28px, 18px) scale(1.08);
+  33% {
+    transform: translate(60px, 30px) scale(1.18);
+  }
+  66% {
+    transform: translate(-40px, 50px) scale(0.92);
   }
 }
 .animate-drift {
-  animation: dreamDrift 18s ease-in-out infinite;
+  animation: dreamDrift 16s ease-in-out infinite;
 }
 @keyframes dreamTwinkle {
   0%,
   100% {
-    opacity: 0.35;
-    transform: scale(0.8);
+    opacity: 0.2;
+    transform: scale(0.65) rotate(0deg);
   }
   50% {
     opacity: 1;
-    transform: scale(1.1);
+    transform: scale(1.25) rotate(45deg);
   }
 }
 .animate-twinkle {
-  animation: dreamTwinkle 4s ease-in-out infinite;
+  animation: dreamTwinkle 3.5s ease-in-out infinite;
 }
+@keyframes dreamBob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-16px) rotate(6deg);
+  }
+}
+.animate-bob {
+  animation: dreamBob 7s ease-in-out infinite;
+}
+@keyframes hillSway {
+  0%,
+  100% {
+    transform: translateX(-2%) scaleX(1.06);
+  }
+  50% {
+    transform: translateX(2%) scaleX(1.06);
+  }
+}
+.animate-sway {
+  transform-origin: center;
+  animation: hillSway 12s ease-in-out infinite;
+}
+.animate-path {
+  animation: pathFlow 1.6s linear infinite;
+}
+@keyframes pathFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+@keyframes shootingStar {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(18deg);
+  }
+  3% {
+    opacity: 1;
+  }
+  14%,
+  100% {
+    opacity: 0;
+    transform: translate(260px, 85px) rotate(18deg);
+  }
+}
+.animate-shoot {
+  opacity: 0;
+  animation: shootingStar 9s ease-in infinite;
+}
+
+/* The device preference stops all motion, as Settings → Reduce motion does */
 @media (prefers-reduced-motion: reduce) {
-  .animate-drift,
-  .animate-twinkle,
-  .animate-float {
-    animation: none;
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
 }

@@ -25,7 +25,7 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
       <div
         ref={ref}
         className={cn(
-          "rounded-2xl text-on-surface transition-colors",
+          "ui-card rounded-2xl text-on-surface",
           variantClasses[variant],
           paddingClasses[padding],
           className

@@ -70,8 +70,12 @@ export function LandingBackdrop() {
         />
       ))}
 
+      {/* Shooting stars */}
+      <span className="absolute left-[12%] top-[8%] h-0.5 w-20 rounded-full bg-gradient-to-r from-transparent to-primary/70 animate-shoot [animation-delay:1.5s]" />
+      <span className="absolute left-[58%] top-[4%] h-0.5 w-14 rounded-full bg-gradient-to-r from-transparent to-tertiary/70 animate-shoot [animation-delay:6s]" />
+
       {/* Ringed planet and crescent moon, kept to the edges away from the text */}
-      <div className="absolute hidden md:block left-[7%] top-[30%] animate-float">
+      <div className="absolute hidden md:block left-[7%] top-[30%] animate-bob">
         <div className="relative w-24 h-24 flex items-center justify-center">
           <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-tertiary-fixed-dim to-tertiary-container shadow-card" />
           <div className="absolute w-24 h-7 rounded-full border-2 border-tertiary/40 -rotate-12" />
@@ -79,7 +83,7 @@ export function LandingBackdrop() {
       </div>
       <svg
         viewBox="0 0 64 64"
-        className="absolute hidden md:block right-[9%] top-[18%] w-16 h-16 text-primary-fixed-dim animate-float [animation-delay:-3s]"
+        className="absolute hidden md:block right-[9%] top-[18%] w-16 h-16 text-primary-fixed-dim animate-bob [animation-delay:-3s]"
       >
         <path d="M44 6a28 28 0 1 0 14 40A24 24 0 0 1 44 6Z" fill="currentColor" />
       </svg>
@@ -92,11 +96,11 @@ export function LandingBackdrop() {
       >
         <path
           d="M0 150C220 80 420 110 640 150s470 20 800-70v140H0Z"
-          className="fill-primary-container/50"
+          className="fill-primary-container/50 animate-sway"
         />
         <path
           d="M0 190c260-60 520-20 760 0s440-30 680-60v90H0Z"
-          className="fill-secondary-container/60"
+          className="fill-secondary-container/60 animate-sway [animation-delay:-5s]"
         />
         <path d="M0 214c300-34 640-6 900-4s380-18 540-34v44H0Z" className="fill-surface" />
         <path
@@ -105,7 +109,7 @@ export function LandingBackdrop() {
           strokeWidth="2"
           strokeDasharray="2 10"
           strokeLinecap="round"
-          className="stroke-primary/40"
+          className="stroke-primary/40 animate-path"
         />
       </svg>
     </div>

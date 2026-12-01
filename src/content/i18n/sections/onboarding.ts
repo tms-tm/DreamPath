@@ -85,7 +85,7 @@ interface OnboardingCopy {
 export const copy: Record<Locale, OnboardingCopy> = {
   en: {
     shell: {
-      tierStep: (step, total) => `Nebula Tier (Form 1–3) · Step ${step} of ${total}`,
+      tierStep: (step, total) => `Nebula Tier (Form 1–5) · Step ${step} of ${total}`,
       stepProgress: (step, total) => `Step ${step} of ${total}`,
     },
     entry: {
@@ -125,7 +125,7 @@ export const copy: Record<Locale, OnboardingCopy> = {
     },
     profile: {
       title: "Your Academic Profile",
-      subtitle: "Choose your Form level (ages 13–15) and 2 to 3 favourite subjects.",
+      subtitle: "Choose your Form level (ages 13–17) and 2 to 3 favourite subjects.",
       formLevelHeading: "1. Current Form Level",
       subjectsHeading: "2. Favourite Subjects (Pick 2–3)",
       selectedCount: (count, max) => `${count} / ${max} selected`,
@@ -177,7 +177,7 @@ export const copy: Record<Locale, OnboardingCopy> = {
   },
   ms: {
     shell: {
-      tierStep: (step, total) => `Tahap Nebula (Tingkatan 1–3) · Langkah ${step} daripada ${total}`,
+      tierStep: (step, total) => `Tahap Nebula (Tingkatan 1–5) · Langkah ${step} daripada ${total}`,
       stepProgress: (step, total) => `Langkah ${step} daripada ${total}`,
     },
     entry: {
@@ -219,7 +219,7 @@ export const copy: Record<Locale, OnboardingCopy> = {
     },
     profile: {
       title: "Profil Akademik Anda",
-      subtitle: "Pilih Tingkatan anda (umur 13–15) dan 2 hingga 3 subjek kegemaran.",
+      subtitle: "Pilih Tingkatan anda (umur 13–17) dan 2 hingga 3 subjek kegemaran.",
       formLevelHeading: "1. Tingkatan Sekarang",
       subjectsHeading: "2. Subjek Kegemaran (Pilih 2–3)",
       selectedCount: (count, max) => `${count} / ${max} dipilih`,

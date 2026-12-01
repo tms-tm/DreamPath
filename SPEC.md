@@ -2,7 +2,7 @@
 
 ## 1. Goal
 
-Build a working, maintainable, bilingual (English & Bahasa Malaysia) career exploration web app for **Malaysian secondary school students aged 13–15 (Nebula tier only)** within a 2–4 week solo university assignment. Every career and learning activity is data-driven, backed by Supabase accounts tested strictly with dummy data, and validated through a polished live demo and real-student testing.
+Build a working, maintainable, bilingual (English & Bahasa Malaysia) career exploration web app for **Malaysian secondary school students aged 13–17 (Nebula tier only)** within a 2–4 week solo university assignment. Every career and learning activity is data-driven, backed by Supabase accounts tested strictly with dummy data, and validated through a polished live demo and real-student testing.
 
 ---
 
@@ -10,7 +10,7 @@ Build a working, maintainable, bilingual (English & Bahasa Malaysia) career expl
 
 ### In Scope
 
-- **Single Tier:** Nebula only (ages 13–15, Form 1–3).
+- **Single Tier:** Nebula only (ages 13–17, Form 1–5).
 - **Careers (Data-Driven):** the researched **Top 10 High-Demand Malaysian Careers (2026–2027)**, listed with their figures in Section 7.1.
   - **3 Core Tracks:** _Software Development & Cloud Computing_ (**3 / 3 / 3**: scenarios, 5-question quizzes, study lessons per language), _Artificial Intelligence & Data Scientist_ and _Healthcare & Nursing_ (**2 / 2 / 2**); expanding toward **10 / 10 / 10** in rounds.
   - **7 Starter Tracks:** the other careers each have at least **1 / 1 / 1** in both languages.
@@ -29,7 +29,7 @@ Build a working, maintainable, bilingual (English & Bahasa Malaysia) career expl
 
 ---
 
-## 3. Personas (Malaysian Lower Secondary, Ages 13–15)
+## 3. Personas (Malaysian Secondary, Ages 13–17)
 
 1. **Aiman Hakim (14, Form 2, Kuala Lumpur):** Curious about Software & Cloud vs. Cybersecurity; learns best through short interactive scenarios and seeing how SPM subject choices connect to careers.
 2. **Nurul Izzah / Mei Ling (15, Form 3, Penang):** Choosing Form 4 Science vs. Arts stream soon; switches between English and Bahasa Malaysia and checks estimated Malaysian university routes and salaries with Ask Dreamy.
@@ -63,7 +63,7 @@ Build a working, maintainable, bilingual (English & Bahasa Malaysia) career expl
 | `/resume-builder`          | **Done**    | Student types the details and prints or saves a PDF. Dummy accounts are prefilled with a made-up persona. Typed details are never saved (Section 9).                                                               |
 | `/notifications`           | **Done**    | Alerts built only from the student's own progress (next lesson, quiz and scenario, daily quest, level, career complete). Read state is kept in the browser.                                                        |
 | `/onboarding`              | **Done**    | Step 1: sign in, register with consent, or **Demo Student**.                                                                                                                                                       |
-| `/onboarding/profile`      | **Done**    | Step 2: **Form 1–3** and 2–3 favourite subjects.                                                                                                                                                                   |
+| `/onboarding/profile`      | **Done**    | Step 2: **Form 1–5** and 2–3 favourite subjects.                                                                                                                                                                   |
 | `/onboarding/invite`       | **Done**    | Step 3: invitation and profile recap; dev-only shortcut behind `NEXT_PUBLIC_DEV_SHORTCUTS`.                                                                                                                        |
 | `/onboarding/quiz`         | **Done**    | Step 4: 8 bilingual questions.                                                                                                                                                                                     |
 | `/onboarding/results`      | **Done**    | Step 5: top 3 matches. Sends the student to the quiz if there are fewer than 8 answers.                                                                                                                            |
@@ -108,7 +108,7 @@ $$\text{Simulated Salary (RM)} = \text{round}\Big(\text{baseSalary} \times 0.30 
 
 ### 6.3 Onboarding Career Matching Rules
 
-- **Allowed Education Levels:** **Form 1, Form 2, Form 3 only.** _Reason:_ All Nebula-tier content is written for ages 13–15 before Form 4 stream selection; excluding Form 4–5 / Pre-U prevents out-of-scope expectations.
+- **Allowed Education Levels:** **Form 1 to Form 5** (ages 13–17). The owner widened the audience from Form 1–5. Practice content was first written for ages 13–17 and needs review for Form 4–5.
 - **Subjects & Quiz Inputs:** Student picks 2–3 of 6 subjects (`Mathematics`, `Science`, `Computing & Tech`, `Languages`, `Art & Design`, `Business & Economics`) and answers 8 scenario-style questions covering work preferences, problem-solving style, and interests. Each chosen option adds `+2` to its primary trait and `+1` to its secondary trait across 5 traits: `AN` (Analytical), `CR` (Creative), `SO` (Social), `BU` (Builder), `EN` (Entrepreneurial).
 - **Scoring Formula (All 10 App Careers):**
   1. `traitDot = sum(userTraits[t] * career.traitWeights[t])`; `traitNorm = maxTraitDot > 0 ? traitDot / maxTraitDot : 0`.
@@ -138,7 +138,7 @@ $$\text{Simulated Salary (RM)} = \text{round}\Big(\text{baseSalary} \times 0.30 
 - **Default & Retired Careers:** new students start on `software-cloud-engineer`. Saved ids from the first catalog are remapped on load (`software-engineer` → `software-cloud-engineer`, `future-doctor` → `healthcare-nursing`, all others → the default); `supabase/migrations/002_career_catalog_2026.sql` does the same for stored rows.
 - **6-Step Flow & Transitions:**
   1. `/onboarding` (Entry): Sign In / Create Account (`nickname`, `email`, `password`, mandatory parental-consent checkbox) or **Demo Student** quick entry (authenticates seeded demo account, pre-fills `Form 2` + `["Mathematics", "Computing & Tech"]`, and lands on `/onboarding/invite`).
-  2. `/onboarding/profile` (Academic Profile): Select `Form 1`, `Form 2`, or `Form 3` (`Nebula` only) and `2–3` favourite subjects.
+  2. `/onboarding/profile` (Academic Profile): Select `Form 1` to `Form 5` (single `Nebula` tier) and `2–3` favourite subjects.
   3. `/onboarding/invite` (Quiz Invitation): CSS planet intro + profile recap; **Start Personality Quiz** → `/onboarding/quiz`, **Skip to Dashboard** → `/onboarding/confirm` (unselected state) or `/`; dev-only "Jump to Step 3" shortcut renders strictly when `NEXT_PUBLIC_DEV_SHORTCUTS === 'true'`.
   4. `/onboarding/quiz` (Personality Quiz): 8 bilingual questions (4 options each) with progress bar, keyboard arrow navigation and Back/Next → `/onboarding/results`.
   5. `/onboarding/results` (Career Matching): Top 3 career cards (`#1 Best Match`, `#2`, `#3`) with `%` match, `"Estimated (MY)"` salary range + `salarySource`, top 3 skills, bilingual template match reason, **Choose This Career** → `/onboarding/confirm`, or **Retake the quiz** → `/onboarding/quiz`.
@@ -199,7 +199,7 @@ Source: Edstellar / JobStreet MY / BNM / MOH / PIKOM 2025–2026. The dataset ci
 
 ---
 
-## 9. Privacy & Data Protection Rules (Minors, Ages 13–15, PDPA)
+## 9. Privacy & Data Protection Rules (Minors, Ages 13–17, PDPA)
 
 - **Minimal Collection:** Registration collects only `nickname` (`username`), `email`, `password`, and `consent_accepted_at` (`TIMESTAMPTZ`). Onboarding stores only `education_level`, `favourite_subjects`, and `active_career_id` (**never** raw quiz answers). Zero real-name, school, phone, age, or parent-contact fields in the database; none in the UI except the unsaved Resume Builder fields below.
 - **Consent:** Mandatory registration checkbox: _"I confirm I have my parent or guardian's permission to use DreamPath."_ Timestamp stored in `profiles.consent_accepted_at`. Report documents that production requires verified parental consent and university ethics sign-off prior to under-18 testing.

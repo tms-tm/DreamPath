@@ -40,7 +40,10 @@ export function ProgressBar({
       {...props}
     >
       <div
-        className={cn("h-full rounded-full transition-all duration-300", fillToneClasses[tone])}
+        className={cn(
+          "h-full rounded-full transition-all duration-700 ease-out animate-grow",
+          fillToneClasses[tone]
+        )}
         style={{ width: `${percent}%` }}
       />
     </div>

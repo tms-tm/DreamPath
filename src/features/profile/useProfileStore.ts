@@ -1,9 +1,10 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import { DEFAULT_CAREER_ID, resolveCareerId } from "@/content/careers";
+import type { FormLevel } from "@/content/formLevels";
 import { syncProfileToSupabase } from "@/features/progression/sync";
 
-export type EducationLevel = "Form 1" | "Form 2" | "Form 3";
+export type EducationLevel = FormLevel;
 
 export interface MinimalProfileState {
   nickname: string;

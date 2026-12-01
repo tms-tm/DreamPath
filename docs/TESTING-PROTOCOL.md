@@ -1,8 +1,8 @@
-# DreamPath: Student Testing Protocol (Nebula Tier, Ages 13–15)
+# DreamPath: Student Testing Protocol (Nebula Tier, Ages 13–17)
 
 ## 1. Purpose
 
-A repeatable, privacy-preserving way to test DreamPath with Malaysian Form 1–3 students. It checks:
+A repeatable, privacy-preserving way to test DreamPath with Malaysian Form 1–5 students. It checks:
 
 1. **Comprehension:** career pathways, SPM subjects and estimated salaries.
 2. **Usability:** onboarding, lessons, quizzes, simulations, Ask Dreamy, notifications and resume.
@@ -40,6 +40,8 @@ facilitator, not in this repository.
 | Student B   | Form 2, software and technology   | `tester.form2@dreampath.example` |
 | Student C   | Form 3, choosing a Form 4 stream  | `tester.form3@dreampath.example` |
 | Quick demo  | Any (the **Demo Student** button) | `demo.student@dreampath.example` |
+
+For Form 4 or Form 5 participants, use a test account and let the student change the Form level in step 2.
 
 For the account creation task use a made-up address such as `session1@dreampath.example`, and delete
 that account in Task 7. `npm run seed` does not remove it.

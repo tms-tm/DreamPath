@@ -74,7 +74,7 @@ export function QuizView() {
           <ProgressBar value={progressPercent} label={t.progressLabel} />
         </div>
 
-        <h2 className="text-lg font-bold text-on-surface">
+        <h2 key={currentQuestion.id} className="animate-rise text-lg font-bold text-on-surface">
           {pickLocalized(currentQuestion.i18n, locale).prompt}
         </h2>
 

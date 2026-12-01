@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { copy as shellCopy } from "@/content/i18n/sections/shell";
 import { useLocale } from "@/lib/useLocale";
@@ -51,7 +52,8 @@ export function Modal({ open, onClose, title, description, children, className }
 
   if (!open) return null;
 
-  return (
+  // Rendered on the page body, so a moving card around the caller cannot pull the dialog with it.
+  return createPortal(
     <div
       className="fixed inset-0 z-[60] flex items-center justify-center bg-on-surface/40 p-4 backdrop-blur-xs"
       onClick={onClose}
@@ -66,7 +68,7 @@ export function Modal({ open, onClose, title, description, children, className }
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
         className={cn(
-          "w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl border border-hairline bg-surface-container-lowest p-6 shadow-float outline-none",
+          "animate-pop w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl border border-hairline bg-surface-container-lowest p-6 shadow-float outline-none",
           className
         )}
       >
@@ -93,6 +95,7 @@ export function Modal({ open, onClose, title, description, children, className }
 
         <div className="mt-4">{children}</div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

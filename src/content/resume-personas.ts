@@ -41,7 +41,7 @@ export const RESUME_PERSONAS: Record<PersonaId, Record<Locale, ResumeFields>> = 
       location: "Kuala Lumpur, Malaysia",
       summary:
         "Curious student who enjoys solving problems and building small projects. Learning how technology can help people in my community.",
-      education: "Form 2, lower secondary (2026)",
+      education: "Form 2, secondary (2026)",
       gradYear: "2029",
       achievements: "Built a simple quiz web page for a class project\nClass prefect, 2026",
       activities: "Computer Club member\nBadminton",
@@ -56,7 +56,7 @@ export const RESUME_PERSONAS: Record<PersonaId, Record<Locale, ResumeFields>> = 
       location: "Kuala Lumpur, Malaysia",
       summary:
         "Pelajar yang suka menyelesaikan masalah dan membina projek kecil. Sedang belajar bagaimana teknologi boleh membantu komuniti saya.",
-      education: "Tingkatan 2, menengah rendah (2026)",
+      education: "Tingkatan 2, menengah (2026)",
       gradYear: "2029",
       achievements: "Membina laman web kuiz ringkas untuk projek kelas\nPengawas kelas, 2026",
       activities: "Ahli Kelab Komputer\nBadminton",
@@ -73,7 +73,7 @@ export const RESUME_PERSONAS: Record<PersonaId, Record<Locale, ResumeFields>> = 
       location: "Kuala Lumpur, Malaysia",
       summary:
         "Caring student who likes Science and helping others. Keen to learn how nurses look after patients.",
-      education: "Form 1, lower secondary (2026)",
+      education: "Form 1, secondary (2026)",
       gradYear: "2030",
       achievements: "Completed a basic first aid awareness talk\nScience fair participant",
       activities: "Red Crescent Society\nChoir",
@@ -88,7 +88,7 @@ export const RESUME_PERSONAS: Record<PersonaId, Record<Locale, ResumeFields>> = 
       location: "Kuala Lumpur, Malaysia",
       summary:
         "Pelajar prihatin yang suka Sains dan membantu orang lain. Ingin belajar cara jururawat menjaga pesakit.",
-      education: "Tingkatan 1, menengah rendah (2026)",
+      education: "Tingkatan 1, menengah (2026)",
       gradYear: "2030",
       achievements: "Menghadiri ceramah asas pertolongan cemas\nPeserta pesta sains",
       activities: "Persatuan Bulan Sabit Merah\nKoir",
@@ -105,7 +105,7 @@ export const RESUME_PERSONAS: Record<PersonaId, Record<Locale, ResumeFields>> = 
       location: "Kuala Lumpur, Malaysia",
       summary:
         "Enjoys Mathematics and computing, and likes finding out why something does not work.",
-      education: "Form 2, lower secondary (2026)",
+      education: "Form 2, secondary (2026)",
       gradYear: "2029",
       achievements: "Made a small game in a coding workshop\nMathematics quiz team member",
       activities: "Robotics Club\nFutsal",
@@ -120,7 +120,7 @@ export const RESUME_PERSONAS: Record<PersonaId, Record<Locale, ResumeFields>> = 
       location: "Kuala Lumpur, Malaysia",
       summary:
         "Gemar Matematik dan pengkomputeran, serta suka mencari punca sesuatu tidak berfungsi.",
-      education: "Tingkatan 2, menengah rendah (2026)",
+      education: "Tingkatan 2, menengah (2026)",
       gradYear: "2029",
       achievements:
         "Menghasilkan permainan kecil dalam bengkel pengaturcaraan\nAhli pasukan kuiz Matematik",
@@ -138,7 +138,7 @@ export const RESUME_PERSONAS: Record<PersonaId, Record<Locale, ResumeFields>> = 
       location: "Kuala Lumpur, Malaysia",
       summary:
         "Organised student who enjoys charts, art and business ideas. Preparing to choose a Form 4 stream.",
-      education: "Form 3, lower secondary (2026)",
+      education: "Form 3, secondary (2026)",
       gradYear: "2028",
       achievements: "Treasurer for a class fundraising stall\nDesigned posters for school events",
       activities: "Entrepreneur Club\nNetball",
@@ -153,7 +153,7 @@ export const RESUME_PERSONAS: Record<PersonaId, Record<Locale, ResumeFields>> = 
       location: "Kuala Lumpur, Malaysia",
       summary:
         "Pelajar teratur yang suka carta, seni dan idea perniagaan. Sedang bersiap memilih aliran Tingkatan 4.",
-      education: "Tingkatan 3, menengah rendah (2026)",
+      education: "Tingkatan 3, menengah (2026)",
       gradYear: "2028",
       achievements: "Bendahari gerai kutipan dana kelas\nMereka poster untuk acara sekolah",
       activities: "Kelab Usahawan\nBola jaring",

@@ -94,7 +94,7 @@ export function LandingView() {
       {/* Hero Banner */}
       <section className="relative overflow-hidden pt-12 pb-16 sm:pt-16 sm:pb-20 border-b border-hairline/60">
         <LandingBackdrop />
-        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-6">
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-6 animate-fade-in">
           <div className="inline-flex items-center gap-2">
             <Badge variant="sky">
               <Sparkles className="w-3.5 h-3.5 mr-1" aria-hidden="true" />
@@ -102,7 +102,7 @@ export function LandingView() {
             </Badge>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-on-surface leading-[1.15]">
+          <h1 className="text-5xl sm:text-7xl font-extrabold tracking-tight leading-tight pb-1 text-dream-gradient">
             {t.heroTitle}
           </h1>
 
@@ -156,7 +156,7 @@ export function LandingView() {
       </section>
 
       {/* 3 Feature Cards */}
-      <section className="py-16 px-4 sm:px-6 max-w-6xl mx-auto w-full space-y-10">
+      <section className="reveal-on-scroll py-16 px-4 sm:px-6 max-w-6xl mx-auto w-full space-y-10">
         <div className="text-center max-w-2xl mx-auto space-y-2">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-on-surface">{t.featuresTitle}</h2>
           <p className="text-sm sm:text-base text-on-surface-variant">{t.featuresSubtitle}</p>
@@ -220,7 +220,7 @@ export function LandingView() {
       </section>
 
       {/* Malaysian Careers Spotlight */}
-      <section className="py-12 px-4 sm:px-6 max-w-6xl mx-auto w-full">
+      <section className="reveal-on-scroll py-12 px-4 sm:px-6 max-w-6xl mx-auto w-full">
         <div className="p-6 sm:p-8 rounded-3xl bg-surface-container-low border border-hairline space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>

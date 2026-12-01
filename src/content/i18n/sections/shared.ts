@@ -1,3 +1,4 @@
+import type { FormLevel } from "@/content/formLevels";
 import type { Locale, SubjectId } from "@/content/schemas";
 import type { SkillId } from "@/types/career";
 
@@ -5,7 +6,7 @@ import type { SkillId } from "@/types/career";
 interface SharedCopy {
   subjects: Record<SubjectId, string>;
   skills: Record<SkillId, string>;
-  formLevels: Record<"Form 1" | "Form 2" | "Form 3", string>;
+  formLevels: Record<FormLevel, string>;
   estimatedMy: string;
   source: string;
   perMonth: string;
@@ -29,7 +30,13 @@ export const copy: Record<Locale, SharedCopy> = {
       communication: "Communication",
       accessibility: "Accessibility",
     },
-    formLevels: { "Form 1": "Form 1", "Form 2": "Form 2", "Form 3": "Form 3" },
+    formLevels: {
+      "Form 1": "Form 1",
+      "Form 2": "Form 2",
+      "Form 3": "Form 3",
+      "Form 4": "Form 4",
+      "Form 5": "Form 5",
+    },
     estimatedMy: "Estimated (MY)",
     source: "Source",
     perMonth: "/mo",
@@ -51,7 +58,13 @@ export const copy: Record<Locale, SharedCopy> = {
       communication: "Komunikasi",
       accessibility: "Kebolehcapaian",
     },
-    formLevels: { "Form 1": "Tingkatan 1", "Form 2": "Tingkatan 2", "Form 3": "Tingkatan 3" },
+    formLevels: {
+      "Form 1": "Tingkatan 1",
+      "Form 2": "Tingkatan 2",
+      "Form 3": "Tingkatan 3",
+      "Form 4": "Tingkatan 4",
+      "Form 5": "Tingkatan 5",
+    },
     estimatedMy: "Anggaran (MY)",
     source: "Sumber",
     perMonth: "/bln",

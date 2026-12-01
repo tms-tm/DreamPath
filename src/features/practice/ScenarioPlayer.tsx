@@ -173,7 +173,9 @@ function ScenarioSession({ scenario, locale, backHref }: ScenarioSessionProps) {
           )}
 
           <div className="space-y-3">
-            <h2 className="text-base font-bold text-on-surface">{nodeI18n.prompt}</h2>
+            <h2 key={nodeI18n.prompt} className="animate-rise text-base font-bold text-on-surface">
+              {nodeI18n.prompt}
+            </h2>
             <div className="grid gap-3">
               {(currentNode.choices ?? []).map((choice) => {
                 const choiceText = pickLocalized(choice.i18n, locale);

@@ -22,7 +22,19 @@ function getBaseSalary(careerId: string): number {
   return getCareerById(resolveCareerId(careerId))!.baseSalary;
 }
 
-export async function syncProfileToSupabase(fields: {
+/** Saves still on their way. An account is only read once they have landed. */
+let pendingSaves: Promise<unknown> = Promise.resolve();
+
+function trackSave(save: Promise<void>): Promise<void> {
+  pendingSaves = Promise.allSettled([pendingSaves, save]);
+  return save;
+}
+
+export function syncProfileToSupabase(fields: Parameters<typeof saveProfile>[0]): Promise<void> {
+  return trackSave(saveProfile(fields));
+}
+
+async function saveProfile(fields: {
   username?: string;
   avatar_char?: string;
   education_level?: EducationLevel;
@@ -44,7 +56,11 @@ export async function syncProfileToSupabase(fields: {
   await supabase.from("profiles").update(fields).eq("id", user.id);
 }
 
-export async function syncProgressToSupabase(payload: {
+export function syncProgressToSupabase(payload: Parameters<typeof saveProgress>[0]): Promise<void> {
+  return trackSave(saveProgress(payload));
+}
+
+async function saveProgress(payload: {
   totalXp: number;
   simulatedSalary: number;
   currentLevel: number;
@@ -133,6 +149,9 @@ async function loadAccount(userId: string, keepLocale: boolean): Promise<boolean
   if (!isSupabaseConfigured()) return false;
   const supabase = createSupabaseBrowserClient();
   if (!supabase) return false;
+
+  // Otherwise a choice made a moment ago could be replaced by the older saved one.
+  await pendingSaves;
 
   const [profileResult, progressResult, skillsResult] = await Promise.all([
     supabase

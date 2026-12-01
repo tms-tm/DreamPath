@@ -26,7 +26,7 @@ export const en: UiDictionary = {
   },
   dashboard: {
     greetingPrefix: "Welcome back",
-    heroBadge: "Nebula Tier · Ages 13–15",
+    heroBadge: "Nebula Tier · Ages 13–17",
     heroTitle: "Explore Your Future Career",
     heroSubtitle:
       "Build real skills through short lessons, 5-question quizzes, and interactive workplace scenarios.",
@@ -116,7 +116,7 @@ export const en: UiDictionary = {
   },
   profile: {
     pageTitle: "Student Profile",
-    nebulaBadge: "Nebula Tier (Form 1–3)",
+    nebulaBadge: "Nebula Tier (Form 1–5)",
     targetCareer: "Target Career",
     retakeQuiz: "Retake Personality Quiz",
     switchCareer: "Switch Career",

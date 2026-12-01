@@ -36,10 +36,10 @@ export const copy: Record<Locale, LandingCopy> = {
   en: {
     signIn: "Sign In",
     getStarted: "Get Started",
-    tierBadge: "Nebula Tier · Form 1–3 (Ages 13–15)",
-    heroTitle: "Discover Your Future Career in Malaysia Before Form 4",
+    tierBadge: "Nebula Tier · Form 1–5 (Ages 13–17)",
+    heroTitle: "DreamPath",
     heroBody:
-      "An encouraging, gamified career exploration journey tailored for Malaysian lower-secondary students. Experience realistic workplace simulations, test your skills, and plan your SPM subject pathways.",
+      "An encouraging, gamified career exploration journey tailored for Malaysian secondary students. Experience realistic workplace simulations, test your skills, and plan your SPM subject pathways.",
     start: "Start Your Career Adventure",
     demo: "Try Demo Student",
     demoLoading: "Loading Demo...",
@@ -48,7 +48,7 @@ export const copy: Record<Locale, LandingCopy> = {
     spmPathways: "SPM & University Pathways",
     featuresTitle: "Everything You Need to Explore Your Future",
     featuresSubtitle:
-      "Tailored specifically for Malaysian lower-secondary students preparing for upper-secondary streaming.",
+      "Tailored specifically for Malaysian secondary students choosing subjects and planning what comes after SPM.",
     match: {
       badge: "10 Careers",
       title: "8-Question Personality Match",
@@ -73,16 +73,16 @@ export const copy: Record<Locale, LandingCopy> = {
     startExploring: "Start Exploring",
     privacyTitle: "Built with Student Privacy in Mind",
     privacyBody:
-      "DreamPath is made for Malaysian students aged 13–15 (Form 1–3). An account needs your parent or guardian's permission and saves only a nickname, email, learning choices and progress. There are no third-party ads, and you can delete your account at any time in Settings.",
+      "DreamPath is made for Malaysian students aged 13–17 (Form 1–5). An account needs your parent or guardian's permission and saves only a nickname, email, learning choices and progress. There are no third-party ads, and you can delete your account at any time in Settings.",
     register: "Register",
   },
   ms: {
     signIn: "Log Masuk",
     getStarted: "Mula Sekarang",
-    tierBadge: "Tahap Nebula · Tingkatan 1–3 (Umur 13–15)",
-    heroTitle: "Terokai Kerjaya Masa Depan Anda Sebelum Tingkatan 4",
+    tierBadge: "Tahap Nebula · Tingkatan 1–5 (Umur 13–17)",
+    heroTitle: "DreamPath",
     heroBody:
-      "Perjalanan penerokaan kerjaya interaktif yang direka khas untuk pelajar sekolah menengah rendah di Malaysia. Alami simulasi tempat kerja realistik, uji kemahiran anda, dan rancang laluan subjek SPM dengan yakin.",
+      "Perjalanan penerokaan kerjaya interaktif yang direka khas untuk pelajar sekolah menengah di Malaysia. Alami simulasi tempat kerja realistik, uji kemahiran anda, dan rancang laluan subjek SPM dengan yakin.",
     start: "Mulakan Pengembaraan Kerjaya",
     demo: "Cuba Sebagai Pelajar Demo",
     demoLoading: "Memuatkan Demo...",
@@ -91,7 +91,7 @@ export const copy: Record<Locale, LandingCopy> = {
     spmPathways: "Laluan SPM & Universiti",
     featuresTitle: "Segala Yang Anda Perlukan Untuk Meneroka Masa Depan",
     featuresSubtitle:
-      "Direka khusus untuk pelajar Tingkatan 1–3 membuat persediaan sebelum pemilihan aliran Tingkatan 4.",
+      "Direka khusus untuk pelajar Tingkatan 1–5 memilih subjek dan merancang masa depan selepas SPM.",
     match: {
       badge: "10 Kerjaya",
       title: "Padanan Personaliti 8 Soalan",
@@ -116,7 +116,7 @@ export const copy: Record<Locale, LandingCopy> = {
     startExploring: "Mula Meneroka",
     privacyTitle: "Dibina dengan Mengutamakan Privasi Pelajar",
     privacyBody:
-      "DreamPath dibuat untuk pelajar Malaysia berumur 13–15 tahun (Tingkatan 1–3). Akaun memerlukan kebenaran ibu bapa atau penjaga dan hanya menyimpan nama panggilan, e-mel, pilihan pembelajaran dan kemajuan. Tiada iklan pihak ketiga, dan anda boleh memadam akaun pada bila-bila masa di Tetapan.",
+      "DreamPath dibuat untuk pelajar Malaysia berumur 13–17 tahun (Tingkatan 1–5). Akaun memerlukan kebenaran ibu bapa atau penjaga dan hanya menyimpan nama panggilan, e-mel, pilihan pembelajaran dan kemajuan. Tiada iklan pihak ketiga, dan anda boleh memadam akaun pada bila-bila masa di Tetapan.",
     register: "Daftar",
   },
 };

@@ -1,7 +1,9 @@
 import { ONBOARDING_QUIZ, SUBJECT_OPTIONS } from "@/content/onboarding-quiz";
 import type { SubjectId } from "@/content/schemas";
 
-export type FormLevel = "Form 1" | "Form 2" | "Form 3";
+import type { FormLevel } from "@/content/formLevels";
+
+export type { FormLevel };
 
 export interface AcademicProfile {
   educationLevel: FormLevel;

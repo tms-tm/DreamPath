@@ -111,7 +111,9 @@ function QuizSession({ quiz, locale, backHref }: QuizSessionProps) {
             />
           </div>
 
-          <h2 className="text-lg font-bold text-on-surface">{questionI18n.question}</h2>
+          <h2 key={currentQuestion.id} className="animate-rise text-lg font-bold text-on-surface">
+            {questionI18n.question}
+          </h2>
           <ReadAloudButton text={spokenText} locale={locale} />
 
           <div className="grid gap-3">
@@ -147,7 +149,7 @@ function QuizSession({ quiz, locale, backHref }: QuizSessionProps) {
           </div>
 
           {isAnswered && pickedOption && (
-            <div className="p-4 rounded-xl bg-surface-container-low border border-hairline flex items-start gap-3">
+            <div className="animate-pop p-4 rounded-xl bg-surface-container-low border border-hairline flex items-start gap-3">
               {isCurrentCorrect ? (
                 <CheckCircle2
                   className="w-5 h-5 text-secondary shrink-0 mt-0.5"

@@ -26,7 +26,7 @@ export const ms: UiDictionary = {
   },
   dashboard: {
     greetingPrefix: "Selamat kembali",
-    heroBadge: "Tahap Nebula · Umur 13–15",
+    heroBadge: "Tahap Nebula · Umur 13–17",
     heroTitle: "Teroka Kerjaya Masa Depan Anda",
     heroSubtitle:
       "Bina kemahiran sebenar melalui nota ringkas, kuiz 5 soalan, dan simulasi tempat kerja interaktif.",
@@ -117,7 +117,7 @@ export const ms: UiDictionary = {
   },
   profile: {
     pageTitle: "Profil Pelajar",
-    nebulaBadge: "Tahap Nebula (Tingkatan 1–3)",
+    nebulaBadge: "Tahap Nebula (Tingkatan 1–5)",
     targetCareer: "Kerjaya Sasaran",
     retakeQuiz: "Ambil Semula Kuiz Personaliti",
     switchCareer: "Tukar Kerjaya",

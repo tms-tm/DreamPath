@@ -1,6 +1,6 @@
 # DreamPath
 
-A bilingual (English & Bahasa Malaysia) career exploration web app for Malaysian secondary school students aged 13–15 (Nebula tier). Built with Next.js App Router, React 19, TypeScript, Tailwind CSS v4, Zustand, Zod, and Supabase.
+A bilingual (English & Bahasa Malaysia) career exploration web app for Malaysian secondary school students aged 13–17 (Nebula tier). Built with Next.js App Router, React 19, TypeScript, Tailwind CSS v4, Zustand, Zod, and Supabase.
 
 ## Setup
 

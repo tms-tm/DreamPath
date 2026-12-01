@@ -8,14 +8,12 @@ import { copy } from "@/content/i18n/sections/onboarding";
 import { copy as sharedCopy } from "@/content/i18n/sections/shared";
 import { SUBJECT_OPTIONS } from "@/content/onboarding-quiz";
 import type { SubjectId } from "@/content/schemas";
-import type { FormLevel } from "@/features/onboarding/draftLogic";
+import { FORM_LEVELS } from "@/content/formLevels";
 import { OnboardingShell } from "@/features/onboarding/OnboardingShell";
 import { useAcademicProfile } from "@/features/onboarding/useAcademicProfile";
 import { useOnboardingDraft } from "@/features/onboarding/useOnboardingDraft";
 import { useProfileStore } from "@/features/profile/useProfileStore";
 import { useLocale } from "@/lib/useLocale";
-
-const FORM_LEVELS: FormLevel[] = ["Form 1", "Form 2", "Form 3"];
 
 export function AcademicProfileView() {
   const router = useRouter();
@@ -48,7 +46,7 @@ export function AcademicProfileView() {
       <Card className="space-y-6">
         <div className="space-y-3">
           <h2 className="text-sm font-bold text-on-surface">{t.formLevelHeading}</h2>
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-3 sm:grid-cols-5 gap-3">
             {FORM_LEVELS.map((level) => {
               const isSelected = educationLevel === level;
               return (

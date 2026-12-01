@@ -8,8 +8,9 @@ Follow these steps once, in order. Use only dummy data.
 2. Open **SQL Editor** and run, in this order, each file's full contents once:
    1. `supabase/migrations/001_init.sql`
    2. `supabase/migrations/002_career_catalog_2026.sql`
+   3. `supabase/migrations/003_form_1_to_5.sql`
 
-   A database that already ran `001_init.sql` needs only `002_career_catalog_2026.sql`.
+   A database that already ran `001_init.sql` needs only the later files it has not run.
 
 3. Open **Authentication → Sign In / Providers → Email** and turn **Confirm email** off. The app
    signs a new student in immediately; with confirmation on, registration shows an error instead.

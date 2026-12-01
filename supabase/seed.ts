@@ -5,7 +5,7 @@ interface SeedUser {
   password: string;
   username: string;
   avatarChar: string;
-  educationLevel: "Form 1" | "Form 2" | "Form 3";
+  educationLevel: "Form 1" | "Form 2" | "Form 3" | "Form 4" | "Form 5";
   favouriteSubjects: string[];
   activeCareerId: string;
   totalXp: number;
