@@ -70,10 +70,6 @@ export function LandingBackdrop() {
         />
       ))}
 
-      {/* Shooting stars */}
-      <span className="absolute left-[12%] top-[8%] h-0.5 w-20 rounded-full bg-gradient-to-r from-transparent to-primary/70 animate-shoot [animation-delay:1.5s]" />
-      <span className="absolute left-[58%] top-[4%] h-0.5 w-14 rounded-full bg-gradient-to-r from-transparent to-tertiary/70 animate-shoot [animation-delay:6s]" />
-
       {/* Ringed planet and crescent moon, kept to the edges away from the text */}
       <div className="absolute hidden md:block left-[7%] top-[30%] animate-bob">
         <div className="relative w-24 h-24 flex items-center justify-center">
@@ -96,11 +92,11 @@ export function LandingBackdrop() {
       >
         <path
           d="M0 150C220 80 420 110 640 150s470 20 800-70v140H0Z"
-          className="fill-primary-container/50 animate-sway"
+          className="fill-primary-container/50"
         />
         <path
           d="M0 190c260-60 520-20 760 0s440-30 680-60v90H0Z"
-          className="fill-secondary-container/60 animate-sway [animation-delay:-5s]"
+          className="fill-secondary-container/60"
         />
         <path d="M0 214c300-34 640-6 900-4s380-18 540-34v44H0Z" className="fill-surface" />
         <path

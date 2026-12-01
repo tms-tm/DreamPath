@@ -3,6 +3,7 @@
 import React from "react";
 import { Sparkles } from "lucide-react";
 import { LanguageToggle } from "@/components/layout/LanguageToggle";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { Badge } from "@/components/ui";
 import { copy } from "@/content/i18n/sections/onboarding";
 import { useLocale } from "@/lib/useLocale";
@@ -51,6 +52,7 @@ export function OnboardingShell({ step, title, subtitle, children }: OnboardingS
               );
             })}
           </div>
+          <ThemeToggle className="inline-flex" />
           <LanguageToggle />
         </div>
       </div>

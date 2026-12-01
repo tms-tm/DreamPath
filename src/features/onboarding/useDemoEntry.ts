@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { OnboardingErrorCode } from "@/content/i18n/sections/onboarding";
 import { signInDemoStudent } from "@/features/auth/authActions";
+import { resetStudentStores } from "@/features/onboarding/resetStudentStores";
 import { useOnboardingDraft } from "@/features/onboarding/useOnboardingDraft";
 import { useProfileStore } from "@/features/profile/useProfileStore";
 import { useProgressionStore } from "@/features/progression/useProgressionStore";
@@ -26,6 +27,8 @@ export function useDemoEntry() {
       return;
     }
 
+    // Without an account the browser may still hold the previous student's progress.
+    if (!result.usedSupabase) resetStudentStores();
     loadDemoStudent();
     updateProfile({
       nickname: "Demo Student",
@@ -33,7 +36,6 @@ export function useDemoEntry() {
       educationLevel: "Form 2",
       favouriteSubjects: ["Mathematics", "Computing & Tech"],
       leaderboardOptIn: false,
-      isOnboarded: true,
     });
     if (!result.usedSupabase) {
       updateProgressionProfile({

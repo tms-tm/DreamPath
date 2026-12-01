@@ -41,7 +41,7 @@ export function ResumeBuilderView() {
   const CertificateIcon = draft.includeProgress ? SquareCheck : Square;
 
   return (
-    <div className="flex flex-col w-full animate-fade-in pb-16">
+    <div className="resume-ink flex flex-col w-full animate-fade-in pb-16">
       {/* Sub-Navigation Header Bar */}
       <div className="w-full bg-white border border-slate-200 rounded-2xl p-4 mb-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4 print:hidden">
         {/* Left: Return navigation */}

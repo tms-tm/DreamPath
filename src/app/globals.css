@@ -355,6 +355,9 @@ html[data-reduce-motion="true"] *::after {
   --color-notice-button: #1b2531;
   --color-notice-button-hover: #2b384a;
   --color-notice-button-line: #cbd5e1;
+  --color-notice-button-ink: #ffffff;
+  --color-notice-card: #ffffff;
+  --color-notice-card-hover: #fafafa;
   --color-backdrop-1: #94a3b8;
   --color-backdrop-2: #cfe2fa;
   --color-backdrop-3: #e6eef7;
@@ -364,24 +367,20 @@ html[data-reduce-motion="true"] *::after {
 }
 
 /* ------------------------------------------------------------------ Motion
-   Entrances move with the separate "translate" and "scale" properties and use "backwards" fill,
+   Kept small on purpose: a page settles in, things the student acts on respond, and the landing
+   sky drifts. Entrances use the separate "translate" and "scale" properties with "backwards" fill,
    so nothing keeps a transform afterwards (which would trap fixed dialogs inside it). */
-@keyframes pageFade {
-  from {
-    opacity: 0;
-  }
-}
 @keyframes riseIn {
   from {
     opacity: 0;
-    translate: 0 14px;
+    translate: 0 8px;
   }
 }
 @keyframes popIn {
   from {
     opacity: 0;
-    scale: 0.94;
-    translate: 0 10px;
+    scale: 0.96;
+    translate: 0 6px;
   }
 }
 @keyframes growBar {
@@ -389,80 +388,33 @@ html[data-reduce-motion="true"] *::after {
     width: 0;
   }
 }
+@keyframes spinIn {
+  from {
+    opacity: 0;
+    rotate: -90deg;
+    scale: 0.6;
+  }
+}
 .animate-fade-in {
-  animation: pageFade 0.3s ease-out backwards;
-}
-.animate-fade-in > * {
-  animation: riseIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-}
-.animate-fade-in > :nth-child(2) {
-  animation-delay: 0.07s;
-}
-.animate-fade-in > :nth-child(3) {
-  animation-delay: 0.14s;
-}
-.animate-fade-in > :nth-child(4) {
-  animation-delay: 0.21s;
-}
-.animate-fade-in > :nth-child(n + 5) {
-  animation-delay: 0.28s;
-}
-.animate-rise {
   animation: riseIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
+.animate-rise {
+  animation: riseIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
 .animate-pop {
-  animation: popIn 0.3s cubic-bezier(0.34, 1.4, 0.64, 1) backwards;
+  animation: popIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 .animate-grow {
-  animation: growBar 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation: growBar 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.animate-spin-in {
+  animation: spinIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
-/* Cards, buttons and links respond to the pointer. In a layer so utilities can override. */
-@layer components {
-  .ui-card {
-    transition:
-      translate 0.25s ease,
-      box-shadow 0.25s ease,
-      border-color 0.25s ease,
-      background-color 0.25s ease;
-  }
-  @media (hover: hover) {
-    .ui-card:hover {
-      translate: 0 -2px;
-      box-shadow: var(--shadow-card);
-    }
-    button:not(:disabled):not([role="switch"]):hover {
-      translate: 0 -1px;
-    }
-    main a {
-      transition:
-        translate 0.2s ease,
-        color 0.2s ease,
-        background-color 0.2s ease,
-        box-shadow 0.2s ease;
-    }
-    main a:hover {
-      translate: 0 -1px;
-    }
-    nav a:hover > svg {
-      scale: 1.15;
-    }
-  }
-  nav a > svg {
-    transition: scale 0.2s ease;
-  }
-  nav a[aria-current="page"] > svg {
-    animation: popIn 0.4s cubic-bezier(0.34, 1.6, 0.64, 1) backwards;
-  }
-}
-
-/* Sections slide in as they are scrolled to, where the browser supports it */
-@supports (animation-timeline: view()) {
-  .reveal-on-scroll > * {
-    animation: riseIn linear backwards;
-    animation-timeline: view();
-    animation-range: entry 0% entry 45%;
-  }
+/* Theme switch crossfade */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
 }
 
 /* Landing page headline and dream sky */
@@ -478,7 +430,7 @@ html[data-reduce-motion="true"] *::after {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: dreamShimmer 9s linear infinite;
+  animation: dreamShimmer 14s linear infinite;
 }
 @keyframes dreamShimmer {
   to {
@@ -491,10 +443,10 @@ html[data-reduce-motion="true"] *::after {
     transform: translate(0, 0) scale(1);
   }
   33% {
-    transform: translate(60px, 30px) scale(1.18);
+    transform: translate(40px, 24px) scale(1.12);
   }
   66% {
-    transform: translate(-40px, 50px) scale(0.92);
+    transform: translate(-30px, 36px) scale(0.95);
   }
 }
 .animate-drift {
@@ -526,19 +478,6 @@ html[data-reduce-motion="true"] *::after {
 .animate-bob {
   animation: dreamBob 7s ease-in-out infinite;
 }
-@keyframes hillSway {
-  0%,
-  100% {
-    transform: translateX(-2%) scaleX(1.06);
-  }
-  50% {
-    transform: translateX(2%) scaleX(1.06);
-  }
-}
-.animate-sway {
-  transform-origin: center;
-  animation: hillSway 12s ease-in-out infinite;
-}
 .animate-path {
   animation: pathFlow 1.6s linear infinite;
 }
@@ -546,24 +485,6 @@ html[data-reduce-motion="true"] *::after {
   to {
     stroke-dashoffset: -24;
   }
-}
-@keyframes shootingStar {
-  0% {
-    opacity: 0;
-    transform: translate(0, 0) rotate(18deg);
-  }
-  3% {
-    opacity: 1;
-  }
-  14%,
-  100% {
-    opacity: 0;
-    transform: translate(260px, 85px) rotate(18deg);
-  }
-}
-.animate-shoot {
-  opacity: 0;
-  animation: shootingStar 9s ease-in infinite;
 }
 
 /* The device preference stops all motion, as Settings → Reduce motion does */
@@ -574,5 +495,143 @@ html[data-reduce-motion="true"] *::after {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ------------------------------------------------------------------ Dark theme: lavender dusk
+   A soft pastel purple, lighter than a usual dark mode. Cards sit lighter than the page. Screen only,
+   so printing is always light. */
+@media screen {
+  html[data-theme="dark"] {
+    color-scheme: dark;
+
+    --surface: #3b3452;
+    --surface-dim: #352f4a;
+    --surface-bright: #4a4265;
+    --surface-container-lowest: #463e60;
+    --surface-container-low: #413a5a;
+    --surface-container: #4a4265;
+    --surface-container-high: #524a6f;
+    --surface-container-highest: #5a5178;
+    --surface-variant: #524a6f;
+    --surface-tint: #d4c2ff;
+    --background: #3b3452;
+
+    --on-surface: #f4effd;
+    --on-surface-variant: #d6cdea;
+    --on-background: #f4effd;
+    --inverse-surface: #2a2440;
+    --inverse-on-surface: #ece6f7;
+    --outline: #ab9fca;
+    --outline-variant: #6e6491;
+    --hairline: #5d5479;
+
+    --primary: #d4c2ff;
+    --on-primary: #2b2142;
+    --primary-container: #6f5ca3;
+    --on-primary-container: #ebe2ff;
+    --primary-fixed: #66579a;
+    --primary-fixed-dim: #7a6bb0;
+    --on-primary-fixed: #f6f0ff;
+    --on-primary-fixed-variant: #e2d7ff;
+    --inverse-primary: #4e3f80;
+
+    --secondary: #b9e6d0;
+    --on-secondary: #1d3a2e;
+    --secondary-container: #43615a;
+    --on-secondary-container: #d7f3e6;
+    --secondary-fixed: #43615a;
+    --secondary-fixed-dim: #557469;
+    --on-secondary-fixed: #e6faf0;
+    --on-secondary-fixed-variant: #c9ecdb;
+
+    --tertiary: #f6c3dc;
+    --on-tertiary: #42253a;
+    --tertiary-container: #6e4c69;
+    --on-tertiary-container: #fbe2ef;
+    --tertiary-fixed: #6e4c69;
+    --tertiary-fixed-dim: #86607f;
+    --on-tertiary-fixed: #fff0f7;
+    --on-tertiary-fixed-variant: #f7d6e7;
+
+    --sunshine-container: #6a5a3a;
+    --on-sunshine-container: #fbe7b0;
+
+    --error: #ffb4ab;
+    --on-error: #690005;
+    --error-container: #7d3542;
+    --on-error-container: #ffdad6;
+
+    --shadow-soft: 0 2px 14px -3px rgba(20, 12, 40, 0.22), 0 1px 4px -1px rgba(20, 12, 40, 0.14);
+    --shadow-card: 0 8px 20px -4px rgba(20, 12, 40, 0.28), 0 2px 6px -2px rgba(20, 12, 40, 0.16);
+    --shadow-float: 0 16px 36px -6px rgba(16, 8, 34, 0.42), 0 6px 12px -3px rgba(16, 8, 34, 0.24);
+
+    --color-notice-ink: #f4effd;
+    --color-notice-muted: #cfc6e3;
+    --color-notice-action: #d6cdea;
+    --color-notice-body: #d6cdea;
+    --color-notice-time: #b5a9d2;
+    --color-notice-line: #5d5479;
+    --color-notice-line-hover: #7a6f9a;
+    --color-notice-tab: #6f5ca3;
+    --color-notice-tab-ink: #f1eaff;
+    --color-notice-tab-line: #5d5479;
+    --color-notice-tab-text: #d6cdea;
+    --color-notice-dot: #c4b0ff;
+    --color-notice-blue: #d4c2ff;
+    --color-notice-blue-bg: #574a86;
+    --color-notice-amber: #fbd98a;
+    --color-notice-amber-bg: #6a5a3a;
+    --color-notice-green: #a8e6c4;
+    --color-notice-green-bg: #3f5f52;
+    --color-notice-button: #e8deff;
+    --color-notice-button-hover: #ffffff;
+    --color-notice-button-line: #7a6f9a;
+    --color-notice-button-ink: #2b2142;
+    --color-notice-card: #463e60;
+    --color-notice-card-hover: #524a6f;
+
+    --color-backdrop-1: #b7aad6;
+    --color-backdrop-2: #6f5ca3;
+    --color-backdrop-3: #4f4670;
+    --color-backdrop-4: #574d7a;
+    --color-backdrop-5: #8e80bd;
+    --color-backdrop-6: #f6a9cb;
+  }
+
+  /* Resume Builder keeps its own slate and blue design; in the dark theme those shades turn to
+     lavender. The resume sheet itself stays paper white. */
+  html[data-theme="dark"] .resume-ink {
+    --color-white: #463e60;
+    --color-slate-50: #4a4265;
+    --color-slate-100: #524a6f;
+    --color-slate-200: #5d5479;
+    --color-slate-300: #6e6491;
+    --color-slate-400: #a99dc8;
+    --color-slate-500: #c6bcde;
+    --color-slate-600: #d6cdea;
+    --color-slate-700: #e4dcf3;
+    --color-slate-800: #f4effd;
+    --color-slate-900: #faf7ff;
+    --color-blue-100: #6f5ca3;
+    --color-blue-200: #7a6bb0;
+    --color-blue-300: #9d8bd8;
+    --color-blue-400: #b9a6f0;
+    --color-blue-500: #d4c2ff;
+    --color-blue-600: #d4c2ff;
+    --color-blue-800: #e8deff;
+    --color-blue-900: #f1eaff;
+  }
+  html[data-theme="dark"] .resume-paper {
+    --color-white: #ffffff;
+    --color-slate-50: oklch(98.4% 0.003 247.858);
+    --color-slate-200: oklch(92.9% 0.013 255.508);
+    --color-slate-300: oklch(86.9% 0.022 252.894);
+    --color-slate-600: oklch(44.6% 0.043 257.281);
+    --color-slate-800: oklch(27.9% 0.041 260.031);
+    --color-slate-900: oklch(20.8% 0.042 265.755);
+    --color-blue-400: oklch(70.7% 0.165 254.624);
+    --color-blue-900: oklch(37.9% 0.146 265.522);
+    color: var(--color-slate-900);
   }
 }

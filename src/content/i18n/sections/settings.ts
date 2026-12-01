@@ -15,6 +15,9 @@ interface SettingsCopy {
   soundEffectsHint: string;
   reduceMotion: string;
   reduceMotionHint: string;
+  theme: string;
+  themeHint: string;
+  themes: Record<"light" | "dark" | "system", string>;
   accountTitle: string;
   identity: string;
   identityHint: string;
@@ -66,6 +69,9 @@ export const copy: Record<Locale, SettingsCopy> = {
     soundEffectsHint: "Sounds when you finish activities and reach milestones",
     reduceMotion: "Reduce motion",
     reduceMotionHint: "Fewer animations and moving effects",
+    theme: "Theme",
+    themeHint: "Light, or a soft pastel purple for the evening",
+    themes: { light: "Light", dark: "Dark", system: "Match device" },
     accountTitle: "Account & Security",
     identity: "Student profile",
     identityHint: "We keep very little about you to protect your privacy",
@@ -118,6 +124,9 @@ export const copy: Record<Locale, SettingsCopy> = {
     soundEffectsHint: "Bunyi apabila anda menamatkan aktiviti dan mencapai sasaran",
     reduceMotion: "Kurangkan animasi",
     reduceMotionHint: "Kurangkan animasi dan kesan bergerak",
+    theme: "Tema",
+    themeHint: "Tema cerah, atau ungu pastel yang lembut untuk waktu malam",
+    themes: { light: "Cerah", dark: "Gelap", system: "Ikut peranti" },
     accountTitle: "Akaun & Keselamatan",
     identity: "Profil pelajar",
     identityHint: "Kami menyimpan sangat sedikit maklumat untuk melindungi privasi anda",

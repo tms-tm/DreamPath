@@ -1,25 +1,33 @@
 "use client";
 
 import React from "react";
-import { Compass, Globe, Music, Volume2, Wind } from "lucide-react";
+import { Compass, Globe, Music, Palette, Volume2, Wind } from "lucide-react";
 import { LanguageToggle } from "@/components/layout/LanguageToggle";
-import { Badge, Card, PageHeader } from "@/components/ui";
+import { Badge, Button, Card, PageHeader } from "@/components/ui";
 import { copy as settingsCopy } from "@/content/i18n/sections/settings";
 import { copy as sharedCopy } from "@/content/i18n/sections/shared";
 import { useProfileStore } from "@/features/profile/useProfileStore";
 import { useProgressionStore } from "@/features/progression/useProgressionStore";
 import { AccountCard } from "@/features/settings/AccountCard";
 import { SettingRow, Switch } from "@/features/settings/SettingRow";
-import { useSettingsStore } from "@/features/settings/useSettingsStore";
+import { chooseTheme } from "@/features/settings/theme";
+import { useSettingsStore, type ThemeChoice } from "@/features/settings/useSettingsStore";
+import { useHydrated } from "@/lib/useHydrated";
 import { useLocale } from "@/lib/useLocale";
 
+/** Shows saved browser data, so it renders after hydration to match the server. */
 export function SettingsView() {
+  return useHydrated() ? <SettingsViewContent /> : null;
+}
+
+function SettingsViewContent() {
   const locale = useLocale();
   const t = settingsCopy[locale];
   const shared = sharedCopy[locale];
   const currentLevel = useProgressionStore((state) => state.profile.currentLevel);
   const educationLevel = useProfileStore((state) => state.educationLevel);
-  const { readAloudEnabled, soundEffectsEnabled, reduceMotion, setSettings } = useSettingsStore();
+  const { readAloudEnabled, soundEffectsEnabled, reduceMotion, theme, setSettings } =
+    useSettingsStore();
 
   return (
     <div className="max-w-4xl w-full mx-auto py-2 space-y-6 animate-fade-in pb-16">
@@ -51,6 +59,21 @@ export function SettingsView() {
         <div className="divide-y divide-hairline">
           <SettingRow Icon={Globe} tone="secondary" label={t.language} hint={t.languageHint}>
             <LanguageToggle fullNames />
+          </SettingRow>
+          <SettingRow Icon={Palette} tone="tertiary" label={t.theme} hint={t.themeHint}>
+            <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t.theme}>
+              {(["light", "dark", "system"] as ThemeChoice[]).map((choice) => (
+                <Button
+                  key={choice}
+                  size="sm"
+                  variant={theme === choice ? "primary" : "secondary"}
+                  aria-pressed={theme === choice}
+                  onClick={() => chooseTheme(choice)}
+                >
+                  {t.themes[choice]}
+                </Button>
+              ))}
+            </div>
           </SettingRow>
           <SettingRow Icon={Volume2} tone="primary" label={t.readAloud} hint={t.readAloudHint}>
             <Switch

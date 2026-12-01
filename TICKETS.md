@@ -4,12 +4,9 @@
 
 - **Content Freeze Date:** `______` _(Set ~1 week before assignment due date. Only owner-reviewed EN + BM content ships after freeze; unreviewed content does not ship.)_
 - **Pre-Agreed Cut Order (if time runs short):**
-  1. Dark mode
-  2. LLM follow-ups for Ask Dreamy
-  3. Core content beyond 6 per type per career
-  4. Malay content beyond 3 per type per core career
-  5. Resume builder
-  6. Notifications
+  1. LLM follow-ups for Ask Dreamy
+  2. Core content beyond 6 per type per career
+  3. Malay content beyond 3 per type per core career
 - **Never Cut:** Working core loop (Study → 5-Q Quiz → Scenario → XP/Salary/Profile/Leaderboard), real-student testing, consent & privacy basics, and Vitest tests for game maths.
 
 ---
@@ -454,7 +451,6 @@
 
 Per the Cut Order in `docs/INTERVIEW-NOTES.md`, the following stretch/polish items are deferred until after `T-21`–`T-31` are complete:
 
-- **Cut #1 — Warm Dark Mode:** `.dark` palette in `globals.css` and Settings toggle (old `T-86`).
 - **Cut #2 — Ask Dreamy Gemini Follow-Ups:** Server-side `POST /api/dreamy` via Firebase AI Logic with minor-safe guardrails and zero PII (old `T-85`).
 - **Cut #3 & #4 — Core Content Expansion Beyond `3/3/3`:** Expanding `software-engineer`, `junior-lawyer`, and `future-doctor` from `3/3/3` to `6/6/6` and `10/10/10` (old `T-51`–`T-68`).
 - **Polish — Confetti & Micro-Interactions / Copy Pass:** `CelebrationBurst` (`framer-motion` + `canvas-confetti` respecting `reduceMotion`, old `T-87`) and final Standard Technical English / BM copy pass (old `T-88`).

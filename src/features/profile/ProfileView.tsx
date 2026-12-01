@@ -9,10 +9,12 @@ import { copy as profileCopy } from "@/content/i18n/sections/profile";
 import { copy as sharedCopy } from "@/content/i18n/sections/shared";
 import { copy as shellCopy } from "@/content/i18n/sections/shell";
 import type { SubjectId } from "@/content/schemas";
+import { useOnboardingDraft } from "@/features/onboarding/useOnboardingDraft";
 import { useProfileStore } from "@/features/profile/useProfileStore";
-import { XP_PER_LEVEL } from "@/features/progression/math";
+import { getLevelProgress } from "@/features/progression/levelProgress";
 import { useProgressionStore } from "@/features/progression/useProgressionStore";
 import { Switch } from "@/features/settings/SettingRow";
+import { useHydrated } from "@/lib/useHydrated";
 import { useLocale } from "@/lib/useLocale";
 import type { SkillId } from "@/types/career";
 
@@ -27,7 +29,12 @@ const SKILL_ORDER: SkillId[] = [
 const SECONDARY_LINK =
   "inline-flex items-center gap-1.5 rounded-xl px-4 py-2 min-h-[40px] text-xs font-bold border border-hairline bg-surface-container-lowest hover:bg-surface-container-low text-on-surface transition-colors";
 
+/** Shows saved browser data, so it renders after hydration to match the server. */
 export function ProfileView() {
+  return useHydrated() ? <ProfileViewContent /> : null;
+}
+
+function ProfileViewContent() {
   const { profile, totalXp, simulatedSalary, skills, completedActivityIds } = useProgressionStore();
   const {
     nickname,
@@ -43,9 +50,7 @@ export function ProfileView() {
 
   const activeCareer = getCareerById(resolveCareerId(activeCareerId))!;
 
-  const xpIntoLevel = totalXp % XP_PER_LEVEL;
-  const xpToNextLevel = XP_PER_LEVEL - xpIntoLevel;
-  const levelPct = Math.round((xpIntoLevel / XP_PER_LEVEL) * 100);
+  const { xpToNextLevel, percent: levelPct } = getLevelProgress(totalXp);
 
   return (
     <div className="max-w-6xl mx-auto w-full py-6 px-4 sm:px-6 pb-24 flex flex-col gap-7 animate-fade-in">
@@ -56,7 +61,11 @@ export function ProfileView() {
       />
 
       <div className="flex flex-wrap items-center gap-2.5">
-        <Link href="/onboarding/quiz" className={SECONDARY_LINK}>
+        <Link
+          href="/onboarding/quiz"
+          onClick={() => useOnboardingDraft.getState().resetQuizAnswers()}
+          className={SECONDARY_LINK}
+        >
           <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
           <span>{t.retakeQuiz}</span>
         </Link>

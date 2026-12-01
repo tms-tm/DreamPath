@@ -118,15 +118,16 @@ function ScenarioSession({ scenario, locale, backHref }: ScenarioSessionProps) {
             <p className="text-on-surface-variant">
               {pickLocalized(session.lastChoice.i18n, locale).explanation}
             </p>
-            {session.lastChoice.skillImpacts.length > 0 && (
-              <div className="flex flex-wrap gap-1.5 pt-1">
-                {session.lastChoice.skillImpacts.map((imp, idx) => (
-                  <Badge key={`${imp.skillId}-${idx}`} variant="sky" className="text-[11px]">
-                    {skillLabels[imp.skillId]}: +{imp.xp} XP
-                  </Badge>
-                ))}
-              </div>
-            )}
+            {session.lastChoice.skillImpacts.length > 0 &&
+              (!isAlreadyCompleted || (awardedXp ?? 0) > 0) && (
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {session.lastChoice.skillImpacts.map((imp, idx) => (
+                    <Badge key={`${imp.skillId}-${idx}`} variant="sky" className="text-[11px]">
+                      {skillLabels[imp.skillId]}: +{imp.xp} XP
+                    </Badge>
+                  ))}
+                </div>
+              )}
           </div>
         </Card>
       )}

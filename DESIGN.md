@@ -142,6 +142,23 @@ Every pastel accent is paired with a designated deep-toned text color to guarant
 
 ---
 
+### 3.3 Dark Theme: Lavender Dusk
+
+A soft pastel purple rather than a near-black. Cards sit lighter than the page, accents become light pastels, and the tokens keep their names, so components need no changes. Values live in `src/app/globals.css` under `html[data-theme="dark"]`.
+
+| Token                               | Dark value            | Role                             |
+| ----------------------------------- | --------------------- | -------------------------------- |
+| `surface`                           | `#3b3452`             | Page canvas                      |
+| `surface-container-lowest`          | `#463e60`             | Cards                            |
+| `hairline`                          | `#5d5479`             | Borders                          |
+| `on-surface`                        | `#f4effd`             | Main text                        |
+| `on-surface-variant`                | `#d6cdea`             | Secondary text                   |
+| `primary` / `primary-container`     | `#d4c2ff` / `#6f5ca3` | Lavender accent and soft buttons |
+| `secondary` / `secondary-container` | `#b9e6d0` / `#43615a` | Mint                             |
+| `tertiary` / `tertiary-container`   | `#f6c3dc` / `#6e4c69` | Blush                            |
+
+---
+
 ## 4. Typography: Plus Jakarta Sans
 
 The entire application relies on **Plus Jakarta Sans**, a modern geometric grotesque font with friendly rounded terminals that harmonize with our soft tactile cards.

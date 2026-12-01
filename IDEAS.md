@@ -6,7 +6,6 @@ Items intentionally excluded or deferred from `SPEC.md` so the core Nebula-tier 
 
 ## 1. Stretch Features (Build Last Only If Core + Testing Are Done)
 
-- **Dark Mode:** Add a `.dark` token palette paired with `DESIGN.md` warm surfaces (never raw `#0e1224` legacy styling) and wire a theme toggle in Settings.
 - **Ask Dreamy AI Follow-Ups:** Integrate Gemini via Firebase AI Logic for open-ended career follow-up questions beyond the pre-written knowledge base. Must include strict minor-safety system prompts, rate limiting, and zero PII in prompts.
 - **Micro-Interaction Polish:** Wire installed `framer-motion` and `canvas-confetti` for level-ups, star ratings, and quiz celebrations (respecting `reduceMotion`), and polish copy via `/ste` and motion via `/animate`.
 

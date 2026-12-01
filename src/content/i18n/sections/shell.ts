@@ -16,6 +16,8 @@ interface ShellCopy {
   mobileNavigation: string;
   tier: string;
   closeDialog: string;
+  darkTheme: string;
+  lightTheme: string;
   /** Shorter labels that fit the five tabs on a narrow phone. */
   tabs: {
     home: string;
@@ -42,6 +44,8 @@ export const copy: Record<Locale, ShellCopy> = {
     mobileNavigation: "Mobile navigation",
     tier: "Nebula Tier",
     closeDialog: "Close",
+    darkTheme: "Switch to dark theme",
+    lightTheme: "Switch to light theme",
     tabs: {
       home: "Home",
       careers: "Careers",
@@ -65,6 +69,8 @@ export const copy: Record<Locale, ShellCopy> = {
     mobileNavigation: "Navigasi mudah alih",
     tier: "Tahap Nebula",
     closeDialog: "Tutup",
+    darkTheme: "Tukar ke tema gelap",
+    lightTheme: "Tukar ke tema cerah",
     tabs: {
       home: "Utama",
       careers: "Kerjaya",

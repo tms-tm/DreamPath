@@ -104,7 +104,7 @@ export function ResumePreview({
         {/* The A4 Sheet Simulation Card */}
         <div
           style={{ zoom: ZOOM_STEPS[zoomStep] }}
-          className="resume-print w-full max-w-[620px] bg-white text-slate-900 border border-slate-200 rounded-2xl shadow-card p-6 md:p-8 flex flex-col gap-6 transition-all duration-300"
+          className="resume-print resume-paper w-full max-w-[620px] bg-white text-slate-900 border border-slate-200 rounded-2xl shadow-card p-6 md:p-8 flex flex-col gap-6 transition-all duration-300"
         >
           {/* Header */}
           <div className="flex items-center justify-between gap-4 pb-5 border-b border-slate-200">

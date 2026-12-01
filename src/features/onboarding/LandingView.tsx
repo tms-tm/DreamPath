@@ -12,6 +12,7 @@ import {
   Sparkles,
   UserCheck,
 } from "lucide-react";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { Badge, Button, Card } from "@/components/ui";
 import { CAREERS } from "@/content/careers";
 import { copy as landingCopy } from "@/content/i18n/sections/landing";
@@ -72,6 +73,8 @@ export function LandingView() {
                 BM
               </button>
             </div>
+
+            <ThemeToggle className="hidden sm:inline-flex" />
 
             {/* Sign In link */}
             <Link
@@ -156,7 +159,7 @@ export function LandingView() {
       </section>
 
       {/* 3 Feature Cards */}
-      <section className="reveal-on-scroll py-16 px-4 sm:px-6 max-w-6xl mx-auto w-full space-y-10">
+      <section className="py-16 px-4 sm:px-6 max-w-6xl mx-auto w-full space-y-10">
         <div className="text-center max-w-2xl mx-auto space-y-2">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-on-surface">{t.featuresTitle}</h2>
           <p className="text-sm sm:text-base text-on-surface-variant">{t.featuresSubtitle}</p>
@@ -220,7 +223,7 @@ export function LandingView() {
       </section>
 
       {/* Malaysian Careers Spotlight */}
-      <section className="reveal-on-scroll py-12 px-4 sm:px-6 max-w-6xl mx-auto w-full">
+      <section className="py-12 px-4 sm:px-6 max-w-6xl mx-auto w-full">
         <div className="p-6 sm:p-8 rounded-3xl bg-surface-container-low border border-hairline space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>

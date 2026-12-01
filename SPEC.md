@@ -24,8 +24,8 @@ Build a working, maintainable, bilingual (English & Bahasa Malaysia) career expl
 ### Out of Scope (Removed or Deferred to `IDEAS.md`)
 
 - **Removed:** Moonrise, Starlight, Aurora, Galaxy tiers; `/parent` page, parent PIN/lock, screen-time timers, `parentName`/`parentEmail` fields; `/achievements` page; old 3-question aptitude quiz (`src/data/aptitude.ts`, replaced by the 8-question onboarding personality quiz).
-- **Deferred (see `IDEAS.md`):** Dark mode, Ask Dreamy Gemini/Firebase LLM follow-ups, real O*NET/ESCO API sync, verified parent email workflow.
-- **Pre-Agreed Cut Order (if short on time):** (1) Dark mode → (2) Ask Dreamy LLM → (3) Core content >6/6/6 → (4) Malay content >3/3/3 for core → (5) Resume Builder → (6) Notifications. **Never cut:** core learning loop, real-student testing, consent/privacy basics, game-math tests.
+- **Deferred (see `IDEAS.md`):** Ask Dreamy Gemini/Firebase LLM follow-ups, real O*NET/ESCO API sync, verified parent email workflow.
+- **Pre-Agreed Cut Order (if short on time):** (1) Ask Dreamy LLM → (3) Core content >6/6/6 → (4) Malay content >3/3/3 for core → (5) Resume Builder → (6) Notifications. **Never cut:** core learning loop, real-student testing, consent/privacy basics, game-math tests.
 
 ---
 
@@ -213,7 +213,8 @@ Source: Edstellar / JobStreet MY / BNM / MOH / PIKOM 2025–2026. The dataset ci
 
 ## 10. UI Rules
 
-- **Single Design System (`DESIGN.md`):** Light theme first (`#fbf9f2` warm oat canvas, `#ffffff` cards, `#e8e5dc` hairlines, `#cfe2fa` sky primary, `#d3e8da` sage secondary, `#1b1c18` ink). **No clinical blue** (`#2563EB`, `#F1F5F9`) and no leftover dark-mode pages, except that the owner keeps the original designs of `/resume-builder` and `/notifications`, including their blue and slate colours.
+- **Single Design System (`DESIGN.md`):** Light theme by default (`#fbf9f2` warm oat canvas, `#ffffff` cards, `#e8e5dc` hairlines, `#cfe2fa` sky primary, `#d3e8da` sage secondary, `#1b1c18` ink). **No clinical blue** (`#2563EB`, `#F1F5F9`) and no leftover dark-mode pages, except that the owner keeps the original designs of `/resume-builder` and `/notifications`, including their blue and slate colours. A pastel purple dark theme ("lavender dusk", tokens in `DESIGN.md` section 3.3) is chosen in Settings (Light, Dark or Match device) or with the moon button; it changes tokens only and printing stays light.
+- **Motion:** small and purposeful. A page settles in once, controls answer the student's action (dialogs, quiz questions, theme switch, progress bars), and the landing sky drifts slowly. Settings → Reduce motion and the device preference stop all of it.
 - **Tokens Only & One Component Set:** All shared controls live in `src/components/ui/` using CSS/Tailwind theme tokens — no inline ad-hoc hex colors in pages.
 - **Layout & Typography:** `Plus Jakarta Sans` (`font-sans`), progressive rounding (`rounded-xl`–`rounded-3xl`), fixed 5-item sidebar (`Home`, `Explore Careers`, `Practice`, `Leaderboard`, `Profile` + bottom `Settings`), floating Ask Dreamy mascot/drawer.
 

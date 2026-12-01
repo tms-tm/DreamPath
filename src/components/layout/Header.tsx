@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Bell, ChevronDown, Volume2, VolumeX } from "lucide-react";
 import { LanguageToggle } from "@/components/layout/LanguageToggle";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { Button } from "@/components/ui";
 import { CAREERS, getCareerById, resolveCareerId } from "@/content/careers";
 import { copy as shellCopy } from "@/content/i18n/sections/shell";
@@ -13,14 +14,25 @@ import { useProfileStore } from "@/features/profile/useProfileStore";
 import { useProgressionStore } from "@/features/progression/useProgressionStore";
 import { useSettingsStore } from "@/features/settings/useSettingsStore";
 import { getDictionary } from "@/lib/i18n";
+import { useHydrated } from "@/lib/useHydrated";
 import { useLocale } from "@/lib/useLocale";
 import { speakText, stopSpeaking } from "@/utils/sound";
 
 export function Header() {
   const pathname = usePathname();
   const setProgressionCareer = useProgressionStore((state) => state.setActiveCareer);
-  const { nickname, avatarChar, activeCareerId, setActiveCareer } = useProfileStore();
-  const { readAloudEnabled, setSettings } = useSettingsStore();
+  const hydrated = useHydrated();
+  // Saved values exist only in the browser, so the first render uses the defaults, as the server did.
+  const profileState = useProfileStore();
+  const { nickname, avatarChar, activeCareerId } = hydrated
+    ? profileState
+    : useProfileStore.getInitialState();
+  const { setActiveCareer } = profileState;
+  const settingsState = useSettingsStore();
+  const readAloudEnabled = hydrated
+    ? settingsState.readAloudEnabled
+    : useSettingsStore.getInitialState().readAloudEnabled;
+  const { setSettings } = settingsState;
   const unreadCount = useUnreadNotificationCount();
   const locale = useLocale();
   const t = shellCopy[locale];
@@ -80,6 +92,7 @@ export function Header() {
 
       <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
         <LanguageToggle />
+        <ThemeToggle className="hidden sm:inline-flex" />
 
         <Button
           variant={readAloudEnabled ? "primary" : "secondary"}

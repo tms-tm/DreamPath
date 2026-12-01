@@ -10,12 +10,17 @@ import { copy as shellCopy } from "@/content/i18n/sections/shell";
 import { useProfileStore } from "@/features/profile/useProfileStore";
 import { useProgressionStore } from "@/features/progression/useProgressionStore";
 import { getDictionary } from "@/lib/i18n";
+import { useHydrated } from "@/lib/useHydrated";
 import { useLocale } from "@/lib/useLocale";
 
 export function Sidebar() {
   const pathname = usePathname();
-  const currentLevel = useProgressionStore((state) => state.profile.currentLevel);
-  const { nickname, avatarChar } = useProfileStore();
+  const hydrated = useHydrated();
+  const storedLevel = useProgressionStore((state) => state.profile.currentLevel);
+  const stored = useProfileStore();
+  // Saved values exist only in the browser; render the defaults until hydration.
+  const currentLevel = hydrated ? storedLevel : 1;
+  const { nickname, avatarChar } = hydrated ? stored : useProfileStore.getInitialState();
   const locale = useLocale();
   const nav = getDictionary(locale).nav;
   const t = shellCopy[locale];

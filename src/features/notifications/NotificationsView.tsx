@@ -28,7 +28,8 @@ const BADGE_STYLE: Record<Category, string> = {
 const TAB_BASE =
   "px-4 py-1.5 rounded-full text-xs font-bold transition-colors shrink-0 cursor-pointer";
 const TAB_ON = "bg-notice-tab text-notice-tab-ink";
-const TAB_OFF = "bg-white/70 border border-notice-tab-line text-notice-tab-text hover:bg-white";
+const TAB_OFF =
+  "bg-notice-card/70 border border-notice-tab-line text-notice-tab-text hover:bg-notice-card";
 
 export function NotificationsView() {
   const locale = useLocale();
@@ -102,7 +103,7 @@ export function NotificationsView() {
       {/* Alert Notification Cards Feed */}
       <section className="space-y-4">
         {filteredItems.length === 0 && (
-          <p className="bg-white rounded-2xl p-6 border border-notice-line text-sm text-notice-body text-center">
+          <p className="bg-notice-card rounded-2xl p-6 border border-notice-line text-sm text-notice-body text-center">
             {filter === "unread" ? text.emptyUnread : text.emptyAll}
           </p>
         )}
@@ -112,7 +113,7 @@ export function NotificationsView() {
           return (
             <article
               key={item.id}
-              className="bg-white rounded-2xl p-6 border border-notice-line shadow-xs hover:border-notice-line-hover transition-all flex flex-col md:flex-row md:items-center justify-between gap-5"
+              className="bg-notice-card rounded-2xl p-6 border border-notice-line shadow-xs hover:border-notice-line-hover transition-all flex flex-col md:flex-row md:items-center justify-between gap-5"
             >
               <div className="space-y-2.5 max-w-3xl">
                 {/* Badges line */}
@@ -148,8 +149,8 @@ export function NotificationsView() {
                   onClick={() => markRead([item.id])}
                   className={
                     index === 0
-                      ? "inline-block px-5 py-2.5 bg-notice-button text-white text-xs font-bold rounded-xl hover:bg-notice-button-hover transition-all shadow-xs"
-                      : "inline-block px-4 py-2 border border-notice-button-line text-notice-button text-xs font-bold rounded-xl hover:bg-neutral-50 transition-all"
+                      ? "inline-block px-5 py-2.5 bg-notice-button text-notice-button-ink text-xs font-bold rounded-xl hover:bg-notice-button-hover transition-all shadow-xs"
+                      : "inline-block px-4 py-2 border border-notice-button-line text-notice-button text-xs font-bold rounded-xl hover:bg-notice-card-hover transition-all"
                   }
                 >
                   {kind.action}

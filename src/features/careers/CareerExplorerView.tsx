@@ -9,6 +9,7 @@ import type { CareerContent } from "@/content/schemas";
 import { useProfileStore } from "@/features/profile/useProfileStore";
 import { useProgressionStore } from "@/features/progression/useProgressionStore";
 import { getDictionary, type UiDictionary } from "@/lib/i18n";
+import { useHydrated } from "@/lib/useHydrated";
 import { useLocale } from "@/lib/useLocale";
 
 interface CareerSectionProps {
@@ -102,7 +103,12 @@ function ChipList({
   );
 }
 
+/** Shows saved browser data, so it renders after hydration to match the server. */
 export function CareerExplorerView() {
+  return useHydrated() ? <CareerExplorerViewContent /> : null;
+}
+
+function CareerExplorerViewContent() {
   const setProgressionCareer = useProgressionStore((state) => state.setActiveCareer);
   const { activeCareerId, setActiveCareer: setProfileCareer } = useProfileStore();
   const locale = useLocale();
