@@ -3,6 +3,7 @@
 import React, { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { Sidebar } from "@/components/layout/Sidebar";
+import { DreamSky } from "@/components/layout/DreamSky";
 import { Header } from "@/components/layout/Header";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { AskDreamyOverlay } from "@/components/dreamy/AskDreamyOverlay";
@@ -42,13 +43,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   // onboarding and the app never remounts the screens Next.js keeps alive.
   return (
     <div className={`min-h-screen flex bg-surface text-on-surface ${bare ? "flex-col" : ""}`}>
+      {/* The landing page and Ask Dreamy paint their own skies. */}
+      {!isLandingHome && !isAskDreamy && <DreamSky />}
       {!bare && (
         <div className="hidden md:block w-[240px] shrink-0">
           <Sidebar />
         </div>
       )}
 
-      <div className={`flex-1 flex flex-col min-w-0 ${bare ? "" : "pb-20 md:pb-8"}`}>
+      <div className={`relative z-[1] flex-1 flex flex-col min-w-0 ${bare ? "" : "pb-20 md:pb-8"}`}>
         {!bare && !isAskDreamy && <Header />}
         <main
           className={`flex-1 w-full mx-auto ${

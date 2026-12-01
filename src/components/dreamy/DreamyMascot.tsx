@@ -111,10 +111,11 @@ export function DreamyMascot({
         const l = new THREE.DirectionalLight(color, intensity);
         l.position.set(x, y, z);
         scene.add(l);
+        return l;
       };
       light(0xffffff, 1.7, -3, 5, 6); // key
-      light(0x7c5cff, 3.2, -5, 2.5, -2.5); // violet rim
-      light(0xff5cae, 2.8, 5, 1.5, -2.5); // pink rim
+      const violetRim = light(0x7c5cff, 3.2, -5, 2.5, -2.5);
+      const pinkRim = light(0xff5cae, 2.8, 5, 1.5, -2.5);
       light(0x4fd8ff, 1.2, 0.5, -4, 3); // cyan from below
 
       // ---------------------------------------------------------------- textures made in code
@@ -304,6 +305,39 @@ export function DreamyMascot({
             coreGlow.position.copy(coreNode.position).add(new THREE.Vector3(0, 0, 0.06));
             coreNode.parent.add(coreGlow);
           }
+
+          // ---------------------------------------------------------------- aura and sparkles
+          // A soft glow behind Dreamy and a ring of tiny stars that drift around it.
+          const aura = glow(0xb49cff, 3.4, 0.28);
+          aura.position.set(0.1, 1.5, -0.8);
+          rig.add(aura);
+
+          const SPARKS = 24;
+          const sparkPos = new Float32Array(SPARKS * 3);
+          const sparkCol = new Float32Array(SPARKS * 3);
+          const sparkPalette = [0xc4b5fd, 0xf9a8d4, 0xa7f3d0, 0xfde68a, 0x8fe9ff].map(
+            (c) => new THREE.Color(c)
+          );
+          const sparkSeeds = Array.from({ length: SPARKS }, (_, i) => ({
+            radius: 0.95 + ((i * 37) % 10) * 0.05,
+            angle: i * 2.39996,
+            height: 0.35 + ((i * 53) % 23) * 0.11,
+            speed: 0.18 + (i % 5) * 0.05,
+          }));
+          sparkSeeds.forEach((_, i) => sparkPalette[i % 5].toArray(sparkCol, i * 3));
+          const sparkGeo = new THREE.BufferGeometry();
+          sparkGeo.setAttribute("position", new THREE.BufferAttribute(sparkPos, 3));
+          sparkGeo.setAttribute("color", new THREE.BufferAttribute(sparkCol, 3));
+          const sparkMat = new THREE.PointsMaterial({
+            size: 0.13,
+            map: glowTex,
+            vertexColors: true,
+            transparent: true,
+            opacity: 0.9,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending,
+          });
+          scene.add(new THREE.Points(sparkGeo, sparkMat));
 
           // ---------------------------------------------------------------- face & eyes
           scene.updateMatrixWorld(true);
@@ -563,6 +597,30 @@ export function DreamyMascot({
               pivot.position.y = pivotY + Math.sin(t * 1.1) * 0.05;
               pivot.scale.setScalar(s.big * 1.3);
             }
+
+            // Gentle float, drifting sparkles and slowly shifting rim light
+            if (entranceProgress >= 1) rig.position.y = Math.sin(t * 1.6) * 0.06;
+            sparkSeeds.forEach((sd, i) => {
+              const a = sd.angle + t * sd.speed;
+              sparkPos[i * 3] = Math.cos(a) * sd.radius;
+              sparkPos[i * 3 + 1] = sd.height + Math.sin(t * 1.3 + i) * 0.08;
+              sparkPos[i * 3 + 2] = Math.sin(a) * sd.radius * 0.6;
+            });
+            sparkGeo.attributes.position.needsUpdate = true;
+            sparkMat.size = 0.12 + Math.sin(t * 3.1) * 0.035;
+            const dark = document.documentElement.dataset.theme === "dark";
+            aura.material.opacity = lerp(
+              aura.material.opacity,
+              (dark ? 0.46 : 0.26) + Math.sin(t * 1.4) * 0.06 + (activeMood === "happy" ? 0.12 : 0),
+              k
+            );
+            renderer.toneMappingExposure = lerp(
+              renderer.toneMappingExposure,
+              dark ? 1.16 : 1.06,
+              k
+            );
+            violetRim.color.setHSL(0.72 + Math.sin(t * 0.25) * 0.04, 0.9, 0.62);
+            pinkRim.color.setHSL(0.92 + Math.sin(t * 0.21 + 1) * 0.03, 0.9, 0.66);
 
             // Hover ring breathes
             if (halo) {

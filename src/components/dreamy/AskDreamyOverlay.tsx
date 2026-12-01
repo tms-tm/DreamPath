@@ -6,6 +6,8 @@ import { ChatComposer } from "@/components/dreamy/ChatComposer";
 import { ChatThread } from "@/components/dreamy/ChatThread";
 import { DreamyAvatar } from "@/components/dreamy/DreamyAvatar";
 import { DreamyMascot } from "@/components/dreamy/DreamyMascot";
+import { PopBurst } from "@/components/dreamy/PopBurst";
+import { playEffect, prefersCalm } from "@/features/settings/effects";
 import { copy as dreamyCopy } from "@/content/i18n/sections/dreamy";
 import { useDreamyChat } from "@/features/dreamy/useDreamyChat";
 import { useProfileStore } from "@/features/profile/useProfileStore";
@@ -30,9 +32,12 @@ export function AskDreamyOverlay() {
   const [isDragging, setIsDragging] = useState(false);
   const [isWaving, setIsWaving] = useState(false);
   const [isHopping, setIsHopping] = useState(false);
-  const [isPopping, setIsPopping] = useState(false);
   const [tiltDeg, setTiltDeg] = useState(0);
   const [entranceCount, setEntranceCount] = useState(1);
+  // The pop-out before the chat opens. The pop-in plays whenever the mascot mounts.
+  const [isLeaving, setIsLeaving] = useState(false);
+  const [burst, setBurst] = useState<{ id: number; x: number; y: number } | null>(null);
+  const lastWaveRef = useRef(0);
 
   // Ambient speech bubble state
   const [bubbleText, setBubbleText] = useState("");
@@ -244,12 +249,51 @@ export function AskDreamyOverlay() {
     }
   };
 
+  /** Sparkles burst from the middle of the mascot. */
+  const sparkle = useCallback(() => {
+    const box = wrapperRef.current?.getBoundingClientRect();
+    if (!box || prefersCalm()) return;
+    setBurst({ id: Date.now(), x: box.left + box.width / 2, y: box.bottom - box.height * 0.42 });
+  }, []);
+  const clearBurst = useCallback(() => setBurst(null), []);
+
+  // Pops in with sparkles and a chime when it first appears and each time the chat closes.
+  useEffect(() => {
+    if (!isReady || isOpen) return;
+    const frame = requestAnimationFrame(() => {
+      sparkle();
+      playEffect("appear");
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [isReady, isOpen, sparkle]);
+
+  /** Dreamy pops like a bubble, then the chat grows from where it was. */
   const openChat = () => {
     hush();
-    setIsPopping(true);
-    setTimeout(() => setIsPopping(false), 300);
-    setIsOpen(true);
-    chat.cheer(2000);
+    sparkle();
+    playEffect("pop");
+    if (prefersCalm()) {
+      setIsOpen(true);
+      chat.cheer(2000);
+      return;
+    }
+    setIsLeaving(true);
+    setTimeout(() => {
+      setIsLeaving(false);
+      setIsOpen(true);
+      chat.cheer(2000);
+    }, 200);
+  };
+
+  /** A hello wave when the pointer passes over, at most every few seconds. */
+  const handlePointerEnter = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse" || dragRef.current) return;
+    const now = Date.now();
+    if (now - lastWaveRef.current < 4000) return;
+    lastWaveRef.current = now;
+    setIsWaving(true);
+    chat.cheer(1400);
+    setTimeout(() => setIsWaving(false), 1400);
   };
 
   const handleCloseChat = () => {
@@ -265,11 +309,13 @@ export function AskDreamyOverlay() {
 
   return (
     <>
+      {burst && <PopBurst key={burst.id} x={burst.x} y={burst.y} onDone={clearBurst} />}
       {/* 1. FLOATING 3D DREAMY MASCOT */}
       {!isOpen && (
         <div
           ref={wrapperRef}
           onPointerDown={handlePointerDown}
+          onPointerEnter={handlePointerEnter}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
@@ -303,19 +349,24 @@ export function AskDreamyOverlay() {
           )}
 
           <div
-            className={`transition-transform duration-75 ${
-              isHopping ? "animate-dreamy-hop" : ""
-            } ${isPopping ? "animate-dreamy-pop" : ""}`}
+            key={isReady ? "shown" : "waiting"}
+            className={isLeaving ? "mascot-leave" : "mascot-enter"}
           >
-            <DreamyMascot
-              size="sm"
-              mood={mascotMood}
-              isDragging={isDragging}
-              isWaving={isWaving}
-              tiltDeg={tiltDeg}
-              triggerEntrance={entranceCount}
-              className="pointer-events-none"
-            />
+            <div
+              className={`transition-transform duration-75 ${
+                isHopping ? "animate-dreamy-hop" : ""
+              }`}
+            >
+              <DreamyMascot
+                size="sm"
+                mood={mascotMood}
+                isDragging={isDragging}
+                isWaving={isWaving}
+                tiltDeg={tiltDeg}
+                triggerEntrance={entranceCount}
+                className="pointer-events-none"
+              />
+            </div>
           </div>
         </div>
       )}
@@ -325,7 +376,7 @@ export function AskDreamyOverlay() {
         <div
           role="dialog"
           aria-label={t.askDreamy}
-          className="fixed bottom-20 md:bottom-6 right-3 sm:right-6 md:right-8 z-[55] w-[calc(100vw-1.5rem)] sm:w-[480px] md:w-[540px] h-[640px] max-h-[calc(100dvh-6rem)] bg-surface-container-low border border-hairline rounded-3xl shadow-float flex flex-col overflow-hidden animate-fade-in"
+          className="fixed bottom-20 md:bottom-6 right-3 sm:right-6 md:right-8 z-[55] w-[calc(100vw-1.5rem)] sm:w-[480px] md:w-[540px] h-[640px] max-h-[calc(100dvh-6rem)] bg-surface-container-low border border-hairline rounded-3xl shadow-float flex flex-col overflow-hidden chat-bloom"
         >
           {/* Header Bar */}
           <header className="flex items-center justify-between gap-2 px-4 py-3 bg-surface-container-lowest/90 backdrop-blur-md border-b border-hairline shrink-0">

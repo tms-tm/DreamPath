@@ -34,7 +34,7 @@ export function Sidebar() {
   ];
 
   return (
-    <aside className="fixed left-0 top-0 h-full w-[240px] bg-surface-container-low border-r border-hairline z-50 flex flex-col justify-between p-4 select-none">
+    <aside className="fixed left-0 top-0 h-full w-[240px] bg-surface-container-low/75 backdrop-blur-xl border-r border-hairline z-50 flex flex-col justify-between p-4 select-none">
       <div className="flex flex-col">
         <Link href="/" className="flex items-center gap-2 px-2 py-2 group">
           <Sparkles className="w-5 h-5 text-on-surface shrink-0" aria-hidden="true" />
