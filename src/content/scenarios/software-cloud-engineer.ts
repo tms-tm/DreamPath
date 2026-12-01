@@ -1,20 +1,20 @@
 import type { ScenarioContent } from "@/content/schemas";
 
-export const SOFTWARE_ENGINEER_SCENARIOS: ScenarioContent[] = [
+export const SOFTWARE_CLOUD_ENGINEER_SCENARIOS: ScenarioContent[] = [
   {
     id: "se-incident-1",
-    careerId: "software-engineer",
+    careerId: "software-cloud-engineer",
     startNodeId: "node-1",
     i18n: {
       en: {
         title: "Stop the Silent Login Breach",
-        categoryBadge: "Cyber Incident · Software Engineering",
+        categoryBadge: "Cyber Incident · Software & Cloud",
         description:
           "The school club portal recorded 42 failed login attempts from an unknown device. Patch the vulnerable query before student records are exposed.",
       },
       ms: {
         title: "Hentikan Pencerobohan Log Masuk",
-        categoryBadge: "Insiden Siber · Kejuruteraan Perisian",
+        categoryBadge: "Insiden Siber · Perisian & Awan",
         description:
           "Portal kelab sekolah merekodkan 42 cubaan log masuk yang gagal daripada peranti tidak dikenali. Baiki pertanyaan pangkalan data sebelum data pelajar terdedah.",
       },
@@ -214,18 +214,18 @@ return db.query(sql);`,
   },
   {
     id: "se-incident-2",
-    careerId: "software-engineer",
+    careerId: "software-cloud-engineer",
     startNodeId: "se2-n1",
     i18n: {
       en: {
         title: "Fix the Missing Accessible Checkout Button",
-        categoryBadge: "Frontend Bug · Software Engineering",
+        categoryBadge: "Frontend Bug · Software & Cloud",
         description:
           "Students using keyboard navigation cannot reach the book-fair checkout button on mobile screens.",
       },
       ms: {
         title: "Baiki Butang Bayaran Mesra Aksesibiliti",
-        categoryBadge: "Pepijat Antara Muka · Kejuruteraan Perisian",
+        categoryBadge: "Pepijat Antara Muka · Perisian & Awan",
         description:
           "Pelajar yang menggunakan papan kekunci tidak dapat mencapai butang bayaran pesta buku pada skrin mudah alih.",
       },
@@ -334,18 +334,18 @@ return db.query(sql);`,
   },
   {
     id: "se-incident-3",
-    careerId: "software-engineer",
+    careerId: "software-cloud-engineer",
     startNodeId: "se3-n1",
     i18n: {
       en: {
         title: "Speed Up the Slow School Library Search",
-        categoryBadge: "Performance · Software Engineering",
+        categoryBadge: "Performance · Software & Cloud",
         description:
           "Students wait 6 seconds for book search results because the app fetches 5,000 rows on every keystroke.",
       },
       ms: {
         title: "Lajukan Carian Perpustakaan Sekolah",
-        categoryBadge: "Prestasi · Kejuruteraan Perisian",
+        categoryBadge: "Prestasi · Perisian & Awan",
         description:
           "Pelajar menunggu 6 saat untuk keputusan carian buku kerana aplikasi memuat turun 5,000 rekod pada setiap tekanan kekunci.",
       },

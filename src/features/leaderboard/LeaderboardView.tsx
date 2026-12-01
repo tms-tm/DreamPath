@@ -92,7 +92,7 @@ export function LeaderboardView() {
       <PageHeader
         eyebrow="Virtual Salary Benchmark · Nebula Tier"
         title="Dreamers Leaderboard"
-        subtitle="Anonymized usernames and virtual monthly RM earnings across all 5 DreamPath career tracks."
+        subtitle={`Anonymized usernames and virtual monthly RM earnings across all ${CAREERS.length} DreamPath career tracks.`}
       />
 
       {/* Summary Cards */}

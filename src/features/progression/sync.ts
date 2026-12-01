@@ -1,4 +1,4 @@
-import { CAREERS } from '@/content/careers';
+import { getCareerById, resolveCareerId } from '@/content/careers';
 import { computeSimulatedSalary, type SkillProgress } from '@/features/progression/math';
 import { createSupabaseBrowserClient, isSupabaseConfigured } from '@/lib/supabase/client';
 import type { SkillId } from '@/types/career';
@@ -13,7 +13,7 @@ const DEFAULT_SKILLS: Record<SkillId, SkillProgress> = {
 };
 
 function getBaseSalary(careerId: string): number {
-  return CAREERS.find((c) => c.id === careerId)?.baseSalary ?? 5000;
+  return getCareerById(resolveCareerId(careerId))!.baseSalary;
 }
 
 export async function syncProfileToSupabase(fields: {
@@ -113,7 +113,7 @@ export async function hydrateFromSupabase(userId: string): Promise<void> {
     import('@/features/progression/useProgressionStore'),
   ]);
 
-  const nextCareerId = profileRow?.active_career_id ?? 'software-engineer';
+  const nextCareerId = resolveCareerId(profileRow?.active_career_id);
   const nextNickname = profileRow?.username ?? 'Student';
   const nextAvatar = profileRow?.avatar_char ?? (nextNickname.charAt(0).toUpperCase() || 'D');
 

@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import { TierId, SkillId, CAREER_PATHS } from '@/types/career';
+import { TierId, SkillId } from '@/types/career';
+import { CAREERS, DEFAULT_CAREER_ID, getCareerById, resolveCareerId } from '@/content/careers';
 import {
   applyActivityCompletion,
   clampCompetency,
@@ -64,7 +65,7 @@ interface ProgressionState {
 }
 
 function getBaseSalaryForCareer(careerId: string): number {
-  return CAREER_PATHS.find((c) => c.id === careerId)?.baseSalary ?? 5000;
+  return getCareerById(resolveCareerId(careerId))!.baseSalary;
 }
 
 const INITIAL_SKILLS: Record<SkillId, SkillProgress> = {
@@ -98,7 +99,7 @@ export const useProgressionStore = create<ProgressionState>()(
         joinedDate: '2026',
         currentLevel: 1,
         educationTier: 'nebula',
-        activeCareerId: 'software-engineer',
+        activeCareerId: DEFAULT_CAREER_ID,
         readAloudEnabled: true,
         soundEffectsEnabled: true,
         reduceMotion: false,
@@ -108,18 +109,12 @@ export const useProgressionStore = create<ProgressionState>()(
       },
       totalXp: 0,
       simulatedSalary: computeSimulatedSalary(
-        getBaseSalaryForCareer('software-engineer'),
+        getBaseSalaryForCareer(DEFAULT_CAREER_ID),
         0,
         INITIAL_SKILLS
       ),
       skills: INITIAL_SKILLS,
-      careerProgress: {
-        'software-engineer': 0,
-        'junior-lawyer': 0,
-        'future-doctor': 0,
-        'product-designer': 0,
-        'master-chef': 0,
-      },
+      careerProgress: Object.fromEntries(CAREERS.map((career) => [career.id, 0])),
       completedQuests: [],
       completedActivityIds: [],
 
@@ -320,6 +315,22 @@ export const useProgressionStore = create<ProgressionState>()(
     {
       name: 'dreampath-user-state',
       storage: createJSONStorage(() => localStorage),
+      merge: (persisted, current) => {
+        const merged = { ...current, ...(persisted as Partial<ProgressionState>) };
+        const activeCareerId = resolveCareerId(merged.profile.activeCareerId);
+        const skills = { ...current.skills, ...merged.skills };
+        // Salary is derived, so recompute it in case the saved career or its base pay changed.
+        return {
+          ...merged,
+          skills,
+          profile: { ...merged.profile, activeCareerId },
+          simulatedSalary: computeSimulatedSalary(
+            getBaseSalaryForCareer(activeCareerId),
+            merged.totalXp,
+            skills
+          ),
+        };
+      },
     }
   )
 );

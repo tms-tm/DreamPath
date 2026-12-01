@@ -1,3 +1,5 @@
+import type { CareerFamily } from "@/content/schemas";
+
 export interface UiDictionary {
   nav: {
     home: string;
@@ -52,6 +54,15 @@ export interface UiDictionary {
     entryLevel: string;
     midLevel: string;
     seniorLevel: string;
+    startingSalary: string;
+    marketDemand: string;
+    growthTrend: string;
+    topSkills: string;
+    degreePathway: string;
+    launchSimulation: string;
+    allTracksTitle: string;
+    allTracksSubtitle: string;
+    families: Record<CareerFamily, string>;
   };
   practice: {
     pageTitle: string;

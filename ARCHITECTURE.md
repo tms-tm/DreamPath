@@ -102,9 +102,9 @@ tests/                            # Unit & content-integrity tests (Vitest)
 Adding a new career requires **zero changes** to routes, UI components, or database migrations (assuming skills come from the shared `SkillId` set):
 
 1. **Register Career Metadata (`src/content/careers.ts`):**
-   Add a new entry to `CAREERS` with unique `id` (kebab-case), `family`, `icon`, `baseSalary`, `salaryRange` + `salarySource`, `coreSkills`, and complete `i18n.en` and `i18n.ms` metadata (including Malaysian SPM subjects & university pathways).
+   Add a new entry to `CAREERS` with unique `id` (kebab-case), `family`, `icon`, `baseSalary`, `salaryRange`, `coreSkills`, and complete `i18n.en` and `i18n.ms` metadata (market demand, growth trend, top 3 skills, SPM subjects, Pre-U and degree pathways, universities, displayed starting salary and `salarySource`).
 2. **Add Ask Dreamy Knowledge (`src/content/dreamy-kb.ts`):**
-   Add entry/mid/senior salary bands, Malaysian public/private university routes, and keyword triggers (in EN & BM) for the new `careerId`.
+   Add a `KNOWLEDGE` entry for the new `careerId`: keyword triggers (EN & BM), match reason, university keys, and degree. Salary and pathway facts are read from the catalog.
 3. **Add Career Matching Weights (`src/content/onboarding-quiz.ts`):**
    Add `subjectWeights` and `traitWeights` for the new `careerId` so it can be matched during onboarding.
 4. **Author Content Files (EN + BM):**

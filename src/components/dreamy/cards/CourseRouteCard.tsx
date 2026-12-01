@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { Check, GraduationCap } from 'lucide-react';
 import { Badge } from '@/components/ui';
-import { CAREERS, getCareerById } from '@/content/careers';
+import { DEFAULT_CAREER_ID, getCareerById } from '@/content/careers';
 import { DREAMY_KB, getDreamyCareer } from '@/content/dreamy-kb';
 import { useSettingsStore } from '@/features/settings/useSettingsStore';
 
@@ -13,19 +13,20 @@ interface CourseRouteCardProps {
 }
 
 export function CourseRouteCard({
-  careerKey = 'software-engineer',
+  careerKey = DEFAULT_CAREER_ID,
   initialUni,
 }: CourseRouteCardProps) {
   const { locale } = useSettingsStore();
 
-  const activeCareer = getCareerById(careerKey) ?? CAREERS[0];
-  const dreamyEntry = getDreamyCareer(activeCareer.id) ?? DREAMY_KB['software-engineer'];
+  const activeCareer = getCareerById(careerKey) ?? getCareerById(DEFAULT_CAREER_ID)!;
+  const dreamyEntry = getDreamyCareer(activeCareer.id) ?? DREAMY_KB[DEFAULT_CAREER_ID];
+  const info = activeCareer.i18n[locale];
 
   const routes = dreamyEntry.routes;
   const initialKey =
     initialUni && routes.some((r) => r.uniKey === initialUni)
       ? initialUni
-      : routes[0]?.uniKey ?? 'um';
+      : routes[0].uniKey;
 
   const [selectedUniKey, setSelectedUniKey] = useState(initialKey);
 
@@ -34,7 +35,10 @@ export function CourseRouteCard({
 
   const t = {
     en: {
-      title: (name: string) => `How to become a ${name}`,
+      title: (name: string) => `Pathway: ${name}`,
+      subjects: 'Key SPM subjects',
+      allDegrees: 'Degree options',
+      preUOptions: 'Pre-U options',
       public: 'Public University',
       private: 'Private University',
       spmTitle: "From SPM, you'll usually need:",
@@ -44,7 +48,10 @@ export function CourseRouteCard({
       duration: 'Duration:',
     },
     ms: {
-      title: (name: string) => `Laluan menjadi seorang ${name}`,
+      title: (name: string) => `Laluan: ${name}`,
+      subjects: 'Subjek SPM utama',
+      allDegrees: 'Pilihan ijazah',
+      preUOptions: 'Pilihan Pra-U',
       public: 'Universiti Awam',
       private: 'Universiti Swasta',
       spmTitle: 'Kelayakan lazim lepasan SPM:',
@@ -61,12 +68,38 @@ export function CourseRouteCard({
     <div className="bg-surface-container-lowest border border-hairline rounded-2xl p-5 shadow-soft space-y-4 max-w-full">
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-2 pb-2 border-b border-hairline">
-        <h3 className="text-base font-bold text-on-surface">
-          {t.title(activeCareer.i18n[locale].title)}
-        </h3>
+        <h3 className="text-base font-bold text-on-surface">{t.title(info.title)}</h3>
         <Badge variant={selectedRoute.uniType === 'public' ? 'sky' : 'sage'}>
           {selectedRoute.uniType === 'public' ? t.public : t.private}
         </Badge>
+      </div>
+
+      {/* SPM subjects, Pre-U and degree options for this career, whichever university */}
+      <div className="space-y-2">
+        <h4 className="text-xs font-bold text-on-surface-variant uppercase tracking-wider">
+          {t.subjects}
+        </h4>
+        <div className="flex flex-wrap gap-1.5">
+          {info.spmSubjects.map((subject) => (
+            <Badge key={subject} variant="neutral">
+              {subject}
+            </Badge>
+          ))}
+        </div>
+        <h4 className="text-xs font-bold text-on-surface-variant uppercase tracking-wider pt-1">
+          {t.preUOptions}
+        </h4>
+        <div className="flex flex-wrap gap-1.5">
+          {info.preUPaths.map((path) => (
+            <Badge key={path} variant="sage" className="leading-snug">
+              {path}
+            </Badge>
+          ))}
+        </div>
+        <h4 className="text-xs font-bold text-on-surface-variant uppercase tracking-wider pt-1">
+          {t.allDegrees}
+        </h4>
+        <p className="text-xs sm:text-sm text-on-surface">{info.degreePathway}</p>
       </div>
 
       {/* University Tabs */}

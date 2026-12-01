@@ -8,16 +8,17 @@ import { Button } from '@/components/ui';
 import { useProgressionStore } from '@/features/progression/useProgressionStore';
 import { useProfileStore } from '@/features/profile/useProfileStore';
 import { useSettingsStore } from '@/features/settings/useSettingsStore';
-import { CAREER_PATHS } from '@/types/career';
+import { CAREERS, getCareerById, resolveCareerId } from '@/content/careers';
+import { useHydrated } from '@/lib/useHydrated';
 import { speakText, stopSpeaking } from '@/utils/sound';
 
 export function Header() {
   const pathname = usePathname();
   const { setActiveCareer: setProgressionCareer } = useProgressionStore();
   const { nickname, avatarChar, activeCareerId, setActiveCareer } = useProfileStore();
-  const { readAloudEnabled, setSettings } = useSettingsStore();
-  const activeCareer =
-    CAREER_PATHS.find((c) => c.id === activeCareerId) || CAREER_PATHS[0];
+  const { locale: savedLocale, readAloudEnabled, setSettings } = useSettingsStore();
+  const locale = useHydrated() ? savedLocale : 'en';
+  const activeCareer = getCareerById(resolveCareerId(activeCareerId))!;
 
   const handleAudioToggle = () => {
     const nextVal = !readAloudEnabled;
@@ -38,25 +39,25 @@ export function Header() {
 
   return (
     <header className="h-16 px-6 sm:px-8 flex items-center justify-between bg-surface/90 backdrop-blur-md sticky top-0 z-40 select-none border-b border-hairline/60">
-      <div className="flex items-center gap-3.5">
+      <div className="flex items-center gap-3.5 min-w-0 flex-1">
         {isProfile ? (
           <h1 className="text-xl font-bold tracking-tight text-on-surface">Profile</h1>
         ) : (
           <>
-            <h1 className="text-lg font-bold tracking-tight text-on-surface">
+            <h1 className="hidden sm:block text-lg font-bold tracking-tight text-on-surface truncate">
               Good evening, {nickname}
             </h1>
 
-            <div className="relative">
+            <div className="relative min-w-0">
               <select
                 value={activeCareer.id}
                 onChange={(e) => handleCareerChange(e.target.value)}
                 aria-label="Active career track"
-                className="appearance-none inline-flex items-center gap-1.5 pl-3 pr-8 py-1 rounded-full border border-hairline bg-surface-container-lowest text-xs font-semibold text-on-surface hover:border-outline transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary/30"
+                className="appearance-none w-full max-w-64 truncate inline-flex items-center gap-1.5 pl-3 pr-8 py-1 rounded-full border border-hairline bg-surface-container-lowest text-xs font-semibold text-on-surface hover:border-outline transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary/30"
               >
-                {CAREER_PATHS.map((career) => (
+                {CAREERS.map((career) => (
                   <option key={career.id} value={career.id}>
-                    {career.title}
+                    {career.i18n[locale].title}
                   </option>
                 ))}
               </select>
@@ -69,7 +70,7 @@ export function Header() {
         )}
       </div>
 
-      <div className="flex items-center gap-2.5">
+      <div className="flex items-center gap-2.5 shrink-0">
         <Button
           variant={readAloudEnabled ? 'primary' : 'secondary'}
           size="sm"

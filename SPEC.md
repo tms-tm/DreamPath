@@ -9,13 +9,14 @@ Build a working, maintainable, bilingual (English & Bahasa Malaysia) career expl
 
 ### In Scope
 - **Single Tier:** Nebula only (ages 13–15, Form 1–3).
-- **Careers (Data-Driven):**
-  - **3 Core Careers** (*Software Engineer, Junior Lawyer, Future Doctor*): **3 scenarios, 3 quizzes (5 questions each), 3 study lessons** per language in Milestone 1; expanding toward **10 / 10 / 10** per language in rounds.
-  - **2 Secondary Careers** (*Product Designer, Master Chef*): **2 scenarios, 2 quizzes (5 questions each), 2 study lessons** per language.
+- **Careers (Data-Driven):** the researched **Top 10 High-Demand Malaysian Careers (2026–2027)**, listed with their figures in Section 7.1.
+  - **3 Core Tracks:** *Software Development & Cloud Computing* (**3 / 3 / 3**: scenarios, 5-question quizzes, study lessons per language), *Artificial Intelligence & Data Scientist* and *Healthcare & Nursing* (**2 / 2 / 2**); expanding toward **10 / 10 / 10** in rounds.
+  - **7 Starter Tracks:** the other careers each have at least **1 / 1 / 1** in both languages.
+  - **Content review status (December 2026):** the 10-career catalog text, Ask Dreamy routes, and the new lessons, quizzes, and scenarios are AI-drafted and **awaiting the owner and Bahasa Malaysia review** in Section 8 before content freeze.
 - **Core Loop:** Study Lesson → 5-Question Quiz → Branching Scenario Simulation → XP, Skill Competency & Virtual Salary (RM) progression → Leaderboard & Profile.
 - **Languages:** Full UI and learning content in **English (`en`)** and **Bahasa Malaysia (`ms`)**.
 - **Accounts & Safety:** Supabase Auth (email + password), pre-made demo tester accounts, registration (`nickname`, `email`, `password`, parental-consent checkbox + timestamp), cascading account deletion, anonymized leaderboard (`username` + `avatarChar` only).
-- **Ask Dreamy:** Pre-written bilingual responses + structured cards (career matches, Malaysian university/SPM routes, estimated salaries) rewritten for the 5 careers.
+- **Ask Dreamy:** Pre-written bilingual responses + structured cards (career matches, Malaysian university/SPM routes, estimated salaries) covering starting salary, market demand and growth trend, top 3 skills, and SPM → Pre-U → Degree pathways for all 10 careers.
 - **Quality & Ops:** Feature folders, one shared UI component set, design tokens only (light theme first), Zod content validation, Vitest unit tests for game math, ESLint/Prettier, GitHub Actions CI.
 
 ### Out of Scope (Removed or Deferred to `IDEAS.md`)
@@ -26,7 +27,7 @@ Build a working, maintainable, bilingual (English & Bahasa Malaysia) career expl
 ---
 
 ## 3. Personas (Malaysian Lower Secondary, Ages 13–15)
-1. **Aiman Hakim (14, Form 2, Kuala Lumpur):** Curious about Software Engineering vs. Law; learns best through short interactive scenarios and seeing how SPM subject choices connect to careers.
+1. **Aiman Hakim (14, Form 2, Kuala Lumpur):** Curious about Software & Cloud vs. Cybersecurity; learns best through short interactive scenarios and seeing how SPM subject choices connect to careers.
 2. **Nurul Izzah / Mei Ling (15, Form 3, Penang):** Choosing Form 4 Science vs. Arts stream soon; switches between English and Bahasa Malaysia and checks estimated Malaysian university routes and salaries with Ask Dreamy.
 
 ---
@@ -45,7 +46,7 @@ Build a working, maintainable, bilingual (English & Bahasa Malaysia) career expl
 | Route | Status | Current Gap / Target Work |
 |---|---|---|
 | `/` | **Partial** | KPIs, roadmap, skills hardcoded. Wire to live progression state, active career, daily quest & `en`/`ms` strings. |
-| `/paths` | **Partial** | Broken career-switch IDs, hardcoded roadmap. Drive from career catalog + active career progress + Malaysian SPM/uni summary. |
+| `/paths` | **Done** | Catalog-driven in `en`/`ms`: all 10 careers with estimated starting salary + source, demand badge, growth trend, top 3 skills, degree pathway; active career adds salary bands and SPM / Pre-U / university lists. |
 | `/modes` | **Partial** | Study/Quiz links go to `/paths` or `/simulation`. Wire cards to `/modes/study`, `/modes/quiz`, `/simulation` with real counts. |
 | `/modes/study` | **TO BUILD** | Lesson reader (`studies` data) with key terms, read-aloud toggle, and "Mark Complete" XP reward. |
 | `/modes/quiz` | **TO BUILD** | 5-question MCQ player (`quizzes` data) with instant feedback, star rating, and XP reward. |
@@ -53,7 +54,7 @@ Build a working, maintainable, bilingual (English & Bahasa Malaysia) career expl
 | `/leaderboard` | **Partial** | 15 hardcoded named rows + broken filters. Show seeded dummy Dreamers + opt-in real users (`username` + `avatarChar` only). |
 | `/profile` | **Partial** | Hardcoded tier/school/skills. Render real user level, skills, completed activities, leaderboard opt-in, **retake quiz** & **switch career** actions. |
 | `/settings` | **Partial** | Hardcodes Alex Rivera & broken toggles. Add `en`/`ms` language toggle, persistent sound/reduce-motion, and Delete Account. |
-| `/ask-dreamy` (+ overlay) | **Partial** | Covers wrong careers (`se`/`da`/`ux`). Rewrite pre-written intents & cards for all 5 careers in `en`/`ms`. |
+| `/ask-dreamy` (+ overlay) | **Done** | Answers salary, demand, skills, pathway, and match questions for all 10 careers in `en`/`ms`. Match cards rank by the 5 shared practice skills, so several careers can tie. |
 | `/resume-builder` | **Partial** | Clinical blue styling, hardcoded persona. Restyle to oat tokens & wire to store *(Cut #5 if needed)*. |
 | `/notifications` | **Partial** | Static list, dead CTAs. Wire or drop cleanly *(Cut #6 if needed)*. |
 | `/onboarding` | **TO BUILD** | Step 1 Entry: Supabase email/password login, registration (consent checkbox + timestamp), or **Demo Student** quick entry. |
@@ -65,7 +66,7 @@ Build a working, maintainable, bilingual (English & Bahasa Malaysia) career expl
 | `/api/account/delete` | **TO BUILD** | Server route verifying password + deleting `auth.users` via `SUPABASE_SERVICE_ROLE_KEY` (cascades profile & progress). |
 | `/parent`, `/achievements` | **Removed** | Delete routes and remove all parent-lock, screen-time, mock-interview, and achievement dead code. |
 
-*(0 routes are Done today per `docs/CURRENT-STATE.md`; all kept existing routes are Partial.)*
+*(`docs/CURRENT-STATE.md` records the original audit, when no route was Done.)*
 
 ---
 
@@ -88,41 +89,60 @@ Every XP gain routes through pure domain functions. Activity completions are **i
 One pure formula computes `simulatedSalary` from active career `baseSalary`, `totalXp`, and the 5 skills (`competency` clamped `0..100`). No action ever adds an ad-hoc `salaryDelta`:
 $$\text{Simulated Salary (RM)} = \text{round}\Big(\text{baseSalary} \times 0.30 + \text{totalXp} \times 1.0 + \sum_{s \in \text{Skills}} (\text{competency}_s \times 3)\Big)$$
 
-- **Worked Salary Example (Software Engineer, `baseSalary = 4500`):**
-  - At start (`totalXp = 0`, all competencies `0`): `round(4500 × 0.30 + 0 + 0) = RM 1,350 /mo`.
+- **Worked Salary Example (Software & Cloud, `baseSalary = 4200`):**
+  - At start (`totalXp = 0`, all competencies `0`): `round(4200 × 0.30 + 0 + 0) = RM 1,260 /mo`.
   - At `totalXp = 302` with `problem-solving = 15`, `javascript = 10`, others `0`:
-    - `BaseShare = 4500 × 0.30 = 1,350`
+    - `BaseShare = 4200 × 0.30 = 1,260`
     - `XpBonus = 302 × 1.0 = 302`
     - `SkillBonus = (15 + 10) × 3 = 75`
-    - `Simulated Salary = 1,350 + 302 + 75 = RM 1,727 /mo`.
+    - `Simulated Salary = 1,260 + 302 + 75 = RM 1,637 /mo`.
 
 ### 6.3 Onboarding Career Matching Rules
 - **Allowed Education Levels:** **Form 1, Form 2, Form 3 only.** *Reason:* All Nebula-tier content is written for ages 13–15 before Form 4 stream selection; excluding Form 4–5 / Pre-U prevents out-of-scope expectations.
 - **Subjects & Quiz Inputs:** Student picks 2–3 of 6 subjects (`Mathematics`, `Science`, `Computing & Tech`, `Languages`, `Art & Design`, `Business & Economics`) and answers 8 scenario-style questions covering work preferences, problem-solving style, and interests. Each chosen option adds `+2` to its primary trait and `+1` to its secondary trait across 5 traits: `AN` (Analytical), `CR` (Creative), `SO` (Social), `BU` (Builder), `EN` (Entrepreneurial).
-- **Scoring Formula (All 5 App Careers):**
+- **Scoring Formula (All 10 App Careers):**
   1. `traitDot = sum(userTraits[t] * career.traitWeights[t])`; `traitNorm = maxTraitDot > 0 ? traitDot / maxTraitDot : 0`.
   2. `subjectPts = sum(career.subjectWeights[s] ?? 0)` for selected subjects; `subjectNorm = subjectPts / (3 * selectedSubjects.length)`.
   3. `match = clamp(round(60 + 37 * (0.6 * traitNorm + 0.4 * subjectNorm)), 60, 97)`.
 - **Top 3 & Tie-Breaking:** Sort descending by `(match, traitDot, subjectPts, catalogOrder)` and take the top 3. If `top3[i].match >= top3[i-1].match`, decrement `top3[i].match` by 1 (min `60`) so `#1 > #2 > #3` are strictly ordered.
-- **Worked Matching Example:** Student picks `["Mathematics", "Computing & Tech"]` and earns `userTraits = { AN: 10, CR: 3, SO: 2, BU: 6, EN: 3 }`.
-  - *Software Engineer* (`traitWeights: { AN: 3, BU: 1 }`, `subjectWeights: { Mathematics: 2, "Computing & Tech": 3 }`): `traitDot = 10×3 + 6×1 = 36` (suppose `maxTraitDot = 36`, so `traitNorm = 1.0`), `subjectPts = 2 + 3 = 5`, `subjectNorm = 5 / (3×2) = 0.833`. `match = round(60 + 37 × (0.6×1.0 + 0.4×0.833)) = round(94.53) = 95%` (#1).
-  - *Future Doctor* (`traitWeights: { AN: 2, SO: 2 }`, `subjectWeights: { Mathematics: 1 }`): `traitDot = 24`, `traitNorm = 0.667`, `subjectPts = 1`, `subjectNorm = 0.167` → `match = round(60 + 37 × (0.40 + 0.067)) = 77%`.
+- **Calibration:** every career has a budget of **6 subject points** and **6 trait points** (see the matrix below), so none wins just by having more weights. Tests check that every career can be the `#1` match for some achievable quiz outcome.
+
+| Career | Subject weights | Trait weights |
+|---|---|---|
+| `semiconductor-engineer` | Science 3, Mathematics 2, Computing 1 | AN 3, BU 2, CR 1 |
+| `ai-data-scientist` | Mathematics 3, Computing 2, Science 1 | AN 3, CR 2, BU 1 |
+| `cybersecurity-analyst` | Computing 3, Mathematics 2, Languages 1 | AN 3, BU 2, SO 1 |
+| `software-cloud-engineer` | Computing 3, Mathematics 2, Art & Design 1 | BU 3, CR 2, AN 1 |
+| `healthcare-nursing` | Science 3, Languages 2, Mathematics 1 | SO 3, AN 2, BU 1 |
+| `islamic-fintech-specialist` | Business 3, Mathematics 2, Languages 1 | AN 3, EN 2, SO 1 |
+| `green-energy-engineer` | Science 3, Business 2, Art & Design 1 | CR 2, EN 2, BU 2 |
+| `construction-project-manager` | Art & Design 3, Mathematics 2, Science 1 | BU 3, EN 2, CR 1 |
+| `data-analytics-bi` | Mathematics 2, Business 2, Computing 2 | AN 3, SO 2, CR 1 |
+| `supply-chain-logistics` | Business 3, Languages 2, Mathematics 1 | EN 3, SO 2, BU 1 |
+
+- **Worked Matching Example:** Student picks `["Mathematics", "Computing & Tech"]` and earns `userTraits = { AN: 10, CR: 3, SO: 2, BU: 6, EN: 3 }`. The highest `traitDot` in the catalog is Semiconductor's (`10×3 + 6×2 + 3×1 = 45`), so `maxTraitDot = 45`.
+  - *Cybersecurity* (#1): `traitDot = 10×3 + 6×2 + 2×1 = 44`, `subjectNorm = (2 + 3) / 6` → `round(60 + 37 × (0.6×44/45 + 0.4×5/6)) = 94%`.
+  - *AI & Data Scientist* (#2): `traitDot = 10×3 + 3×2 + 6×1 = 42`, `subjectNorm = (3 + 2) / 6` → `93%`.
+  - *Semiconductor* (#3): `traitNorm = 1.0`, `subjectNorm = (2 + 1) / 6` → `90%`.
 - **Persistence & Retake:** Store only `education_level`, `favourite_subjects`, and `active_career_id`; **do not store** raw 8-question quiz answers or trait counts. Students can retake the quiz or switch careers anytime from `/profile`.
+- **Default & Retired Careers:** new students start on `software-cloud-engineer`. Saved ids from the first catalog are remapped on load (`software-engineer` → `software-cloud-engineer`, `future-doctor` → `healthcare-nursing`, all others → the default); `supabase/migrations/002_career_catalog_2026.sql` does the same for stored rows.
 - **6-Step Flow & Transitions:**
   1. `/onboarding` (Entry): Sign In / Create Account (`nickname`, `email`, `password`, mandatory parental-consent checkbox) or **Demo Student** quick entry (authenticates seeded demo account, pre-fills `Form 2` + `["Mathematics", "Computing & Tech"]`, and lands on `/onboarding/invite`).
   2. `/onboarding/profile` (Academic Profile): Select `Form 1`, `Form 2`, or `Form 3` (`Nebula` only) and `2–3` favourite subjects.
   3. `/onboarding/invite` (Quiz Invitation): CSS planet intro + profile recap; **Start Personality Quiz** → `/onboarding/quiz`, **Skip to Dashboard** → `/onboarding/confirm` (unselected state) or `/`; dev-only "Jump to Step 3" shortcut renders strictly when `NEXT_PUBLIC_DEV_SHORTCUTS === 'true'`.
   4. `/onboarding/quiz` (Personality Quiz): 8 bilingual questions (4 options each) with progress bar, keyboard arrow navigation, Back/Next, and brief matching transition → `/onboarding/results`.
-  5. `/onboarding/results` (Career Matching): Top 3 career cards (`#1 Best Match`, `#2`, `#3`) with `%` match, `"Estimated (MY)"` salary range, top skills, bilingual template match reason, **Choose This Career** → `/onboarding/confirm`, or **Retake the quiz** → `/onboarding/quiz`.
+  5. `/onboarding/results` (Career Matching): Top 3 career cards (`#1 Best Match`, `#2`, `#3`) with `%` match, `"Estimated (MY)"` salary range + `salarySource`, top 3 skills, bilingual template match reason, **Choose This Career** → `/onboarding/confirm`, or **Retake the quiz** → `/onboarding/quiz`.
   6. `/onboarding/confirm` (Confirmation): "Are you sure?" summary card; confirming commits `education_level`, `favourite_subjects`, and `active_career_id` and opens `/`. Retaking from `/profile` enters `/onboarding/quiz` directly using saved `education_level` and `favourite_subjects`.
 
 ---
 
 ## 7. Data Schemas (Validated by Zod)
-All content lives in typed data modules (`src/content/`), never hardcoded in page TSX. Every salary figure displays an `"Estimated (MY)"` badge and cites a `salarySource` (e.g., JobStreet MY / DOSM / Glassdoor MY).
+All content lives in typed data modules (`src/content/`), never hardcoded in page TSX. Every salary figure displays an `"Estimated (MY)"` badge and cites a `salarySource` (the team's dataset: Edstellar / JobStreet MY / BNM / MOH / PIKOM 2025–2026).
 
 - **`Career`** (`src/content/careers.ts`):
-  `id`, `family` (`technology|law|healthcare|design|culinary`), `icon`, `baseSalary` (RM/mo), `salaryRange: { entry: [min, max], mid: [min, max], senior: [min, max] }`, `salarySource`, `coreSkills: SkillId[]`, `i18n: Record<'en'|'ms', { title, subtitle, description, spmSubjects, preUPaths, uniExamples }>`.
+  `id`, `family` (`technology|engineering|healthcare|finance|sustainability|construction|business`), `icon`, `baseSalary` (RM/mo), `salaryRange: { entry: [min, max], mid: [min, max], senior: [min, max] }`, `coreSkills: SkillId[]`, `i18n: Record<'en'|'ms', { title, subtitle, description, marketDemand, growthTrend, topSkills (exactly 3), spmSubjects, preUPaths, degreePathway, uniExamples, salaryRange, salarySource }>`. `i18n.*.salaryRange` is the displayed starting-salary text (with any notes) and must match `salaryRange.entry`.
+- **`DreamyCareerEntry`** (`src/content/dreamy-kb.ts`, built from the catalog):
+  `careerId`, `salaryRange`, `estimatedBadge: "Estimated (MY)"`, `keywords` (EN/BM question triggers), `i18n: Record<'en'|'ms', { title, subtitle, summary, matchReason, salarySource }>`, `routes` (university routes with SPM requirements, Pre-U, and degree in both languages).
 - **`Scenario`** (`src/content/scenarios/<careerId>.ts`):
   `id`, `careerId`, `startNodeId`, `i18n: Record<'en'|'ms', { title, categoryBadge, description }>`, `nodes: ScenarioNode[]`.
   Each `ScenarioNode` has `nodeId`, `type: 'decision'|'mentor'|'terminal'`, `i18n: Record<'en'|'ms', { prompt, npcName?, npcRole?, npcDialogue? }>`, `choices?: { choiceId, nextNodeId, isCorrect, skillImpacts: { skillId, xp, competencyDelta }[], i18n: Record<'en'|'ms', { label, explanation }> }[]`, `terminalOutcome?: { stars: 1|2|3, xpReward, i18n: Record<'en'|'ms', { title, summary }> }`.
@@ -133,14 +153,33 @@ All content lives in typed data modules (`src/content/`), never hardcoded in pag
   `id`, `careerId`, `readMinutes`, `xpReward: 30`, `skillId`, `i18n: Record<'en'|'ms', { title, sections: { heading, body: string[], keyTerms?: { term, definition }[] }[] }>`.
 - **`OnboardingQuiz` & Scoring Matrix** (`src/content/onboarding-quiz.ts`):
   - `questions` (length `8`): `id`, `i18n: Record<'en'|'ms', { prompt }>`, `options` (length `4`: `id`, `icon`, `primaryTrait: TraitId`, `secondaryTrait: TraitId`, `i18n: Record<'en'|'ms', { label }>`).
-  - `careerWeights` (keyed by all 5 `careerId`s): `subjectWeights: Partial<Record<SubjectId, 1|2|3>>`, `traitWeights: Partial<Record<TraitId, 1|2|3>>`.
+  - `careerWeights` (keyed by all 10 `careerId`s): `subjectWeights: Partial<Record<SubjectId, 1|2|3>>`, `traitWeights: Partial<Record<TraitId, 1|2|3>>`.
   - `matchReasonTemplates`: `Record<'en'|'ms', { twoSubjects: string, oneSubject: string, traitOnly: string, traitPhrases: Record<TraitId, string>, subjectLabels: Record<SubjectId, string> }>` (template-filled; no LLM).
+
+### 7.1 Career Dataset (2026–2027, RM per month, estimated)
+Source: Edstellar / JobStreet MY / BNM / MOH / PIKOM 2025–2026. The dataset cites these together, so every career shows the same combined source.
+
+**Fields not in the researched dataset (written during implementation; verify against official sources before content freeze):** SPM subjects for careers other than Semiconductor and AI & Data, Pre-U paths for careers other than Semiconductor, all university lists and university routes, and career descriptions.
+
+| `careerId` | Career | `baseSalary` | Entry | Mid | Senior |
+|---|---|---|---|---|---|
+| `semiconductor-engineer` | Semiconductor & Electrical Engineering | 4500 | 3500–5500 | 6500–9500 | 10500–16000 |
+| `ai-data-scientist` | Artificial Intelligence & Data Scientist | 4800 | 4000–6000 | 7000–11000 | 12000–18000 |
+| `cybersecurity-analyst` | Cybersecurity | 3800 | 3000–4000 | 6000–9000 | 10000–15000 |
+| `software-cloud-engineer` | Software Development & Cloud Computing | 4200 | 3500–5000 | 6500–10000 | 11000–16000 |
+| `healthcare-nursing` | Healthcare & Nursing | 2800 | 2000–3500 | 4000–6000 | 6500–9500 |
+| `islamic-fintech-specialist` | Financial Services & Islamic Fintech | 4000 | 3200–5000 | 6500–9500 | 10000–15000 |
+| `green-energy-engineer` | Green Technology & Renewable Energy | 3800 | 3000–4500 | 6500–10000 | 11000–16000 |
+| `construction-project-manager` | Construction & Project Management | 3600 | 2900–4200 | 6000–9000 | 9500–14500 |
+| `data-analytics-bi` | Data Analytics & Business Intelligence | 3500 | 2500–4500 | 5500–8500 | 9000–13500 |
+| `supply-chain-logistics` | Supply Chain & Logistics Management | 3300 | 2500–4000 | 5200–8000 | 8500–13000 |
 
 ---
 
 ## 8. EN / BM i18n Rules
 - Supported locales: `'en'` (English) and `'ms'` (Bahasa Malaysia), persisted per user and switchable in Settings/Header.
 - All UI copy lives in `src/content/i18n/en.ts` and `src/content/i18n/ms.ts` with typed keys checked by TypeScript (`en` and `ms` must have identical key shapes).
+- The salary badge reads `"Estimated (MY)"` (the shared UI dictionary renders it as `"Anggaran (MY)"` in `ms`; Ask Dreamy keeps the English label in both).
 - All `Career`, `Scenario`, `Quiz`, and `StudyLesson` objects embed both `en` and `ms` fields; automated tests verify zero missing `ms` translations for shipped items.
 - Content workflow: AI-drafted in strict Zod schema → automated schema/i18n check → human owner + fluent Bahasa Malaysia spot-check before content freeze (1 week before deadline). Unreviewed content never ships.
 
@@ -165,6 +204,6 @@ All content lives in typed data modules (`src/content/`), never hardcoded in pag
 ## 11. Definition of Done
 1. Clean repo (`docs/CURRENT-STATE.md` issues resolved: no `/parent`, `/achievements`, unused scripts, or Next.js security error).
 2. Supabase Auth + RLS + seeded dummy data + password-confirmed cascading account deletion working end-to-end.
-3. Core loop (Study → 5-Q Quiz → Multi-node Scenario → XP/Salary/Level → Profile/Leaderboard) works identically for all 5 data-driven careers (`3` core at `>=3/3/3`, aiming `10/10/10`; `2` secondary at `2/2/2`) in `en` and `ms`.
+3. Core loop (Study → 5-Q Quiz → Multi-node Scenario → XP/Salary/Level → Profile/Leaderboard) works identically for all 10 data-driven careers (`3` core tracks at `>=2/2/2`, aiming `10/10/10`; `7` starter tracks at `>=1/1/1`) in `en` and `ms`.
 4. All game-math, scenario-graph integrity, and Zod/i18n content validation tests pass in Vitest; `tsc --noEmit`, ESLint, Prettier, and `next build` pass in GitHub Actions CI.
 5. Tested with dummy demo accounts and completed real-student user testing round after owner content review & freeze.

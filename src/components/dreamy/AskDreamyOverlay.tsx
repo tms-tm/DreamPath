@@ -2,11 +2,18 @@
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { DreamyMascot } from '@/components/dreamy/DreamyMascot';
+import { PromptChips } from '@/components/dreamy/PromptChips';
 import { CareerMatchesCard } from '@/components/dreamy/cards/CareerMatchesCard';
 import { CourseRouteCard } from '@/components/dreamy/cards/CourseRouteCard';
 import { SalaryCard } from '@/components/dreamy/cards/SalaryCard';
-import { CAREERS, getCareerById } from '@/content/careers';
+import { DEFAULT_CAREER_ID } from '@/content/careers';
 import { detectIntent } from '@/features/dreamy/intentMatcher';
+import {
+  buildDreamyPrompt,
+  buildDreamyReply,
+  dreamyThinkingLabel,
+  type DreamyPromptKind,
+} from '@/features/dreamy/replies';
 import { useProfileStore } from '@/features/profile/useProfileStore';
 import { useSettingsStore } from '@/features/settings/useSettingsStore';
 
@@ -38,7 +45,7 @@ export function AskDreamyOverlay() {
   const [mascotMood, setMascotMood] = useState<
     'idle' | 'listening' | 'happy' | 'thinking' | 'surprised'
   >('idle');
-  const [currentCareer, setCurrentCareer] = useState<string>(activeCareerId || 'software-engineer');
+  const [currentCareer, setCurrentCareer] = useState<string>(activeCareerId || DEFAULT_CAREER_ID);
 
   // Interactive Mascot State
   const [isReady, setIsReady] = useState(false);
@@ -84,19 +91,8 @@ export function AskDreamyOverlay() {
         'I can map your route from SPM.',
         'You can drag me anywhere.',
       ],
-      chipMatches: 'Career matches',
-      chipRoute: 'Course pathway',
-      chipSalary: 'Starting salary',
       placeholder: 'Ask Dreamy a question...',
       status: 'Career counsellor • online',
-      matchesText: 'Here are the top careers that best match the skills you demonstrated in Practice Modes!',
-      routeText: (name: string) =>
-        `There's more than one way to become a ${name}. Pick a university below to see the usual route after SPM.`,
-      salaryText: (name: string) =>
-        `Here's what a ${name} usually earns in their first job, and how pay grows with experience.`,
-      greetText: `Hello ${nickname}! What would you like to explore today? You can ask about career matches, courses after SPM, or starting salaries.`,
-      helpText:
-        'I can help map your path after SPM, show starting salaries, or match careers to your skills. Try asking about Software Engineering, Junior Lawyer, Future Doctor, Product Designer, or Master Chef!',
       disclaimer: 'Dreamy can make mistakes. Double-check with your teacher or counsellor.',
       newChat: 'New Chat',
       close: 'Close Dreamy',
@@ -110,19 +106,8 @@ export function AskDreamyOverlay() {
         'Saya boleh petakan laluan SPM.',
         'Anda boleh seret saya ke mana-mana.',
       ],
-      chipMatches: 'Padanan kerjaya',
-      chipRoute: 'Laluan kursus',
-      chipSalary: 'Gaji permulaan',
       placeholder: 'Tanya Dreamy sebarang soalan...',
       status: 'Kaunselor kerjaya • dalam talian',
-      matchesText: 'Berikut ialah kerjaya terbaik yang sepadan dengan kemahiran yang anda tunjukkan dalam Mod Latihan!',
-      routeText: (name: string) =>
-        `Terdapat pelbagai laluan untuk menjadi seorang ${name}. Pilih universiti di bawah untuk melihat laluan lazim selepas SPM.`,
-      salaryText: (name: string) =>
-        `Berikut ialah anggaran pendapatan seorang ${name} pada pekerjaan pertama mereka dan perkembangannya.`,
-      greetText: `Hai ${nickname}! Apa yang anda ingin terokai hari ini? Anda boleh tanya tentang padanan kerjaya, kursus selepas SPM, atau gaji permulaan.`,
-      helpText:
-        'Saya boleh bantu petakan laluan selepas SPM, tunjukkan gaji permulaan, atau padankan kerjaya. Cuba tanya tentang Jurutera Perisian, Peguam Muda, Doktor Masa Depan, Pereka Produk, atau Cef Utama!',
       disclaimer: 'Dreamy boleh melakukan kesilapan. Sahkan maklumat dengan guru atau kaunselor anda.',
       newChat: 'Perbualan Baharu',
       close: 'Tutup Dreamy',
@@ -354,17 +339,7 @@ export function AskDreamyOverlay() {
 
     setIsThinking(true);
     setMascotMood('thinking');
-    if (intent.type === 'matches') {
-      setThinkingLabel(locale === 'ms' ? 'menyemak kemahiran anda...' : 'checking your Practice skills...');
-    } else if (intent.type === 'route') {
-      setThinkingLabel(locale === 'ms' ? 'mencari laluan dari SPM...' : 'looking up routes from SPM...');
-    } else if (intent.type === 'salary') {
-      setThinkingLabel(locale === 'ms' ? 'membandingkan gaji dalam RM...' : 'comparing pay in RM...');
-    } else if (intent.type === 'greet') {
-      setThinkingLabel(locale === 'ms' ? 'menyapa anda...' : 'saying hello...');
-    } else {
-      setThinkingLabel(locale === 'ms' ? 'membaca soalan anda...' : 'reading your question...');
-    }
+    setThinkingLabel(dreamyThinkingLabel(intent.type, locale));
 
     setTimeout(() => {
       setIsThinking(false);
@@ -372,61 +347,8 @@ export function AskDreamyOverlay() {
       setTimeout(() => setMascotMood('idle'), 2000);
 
       const botMsgId = `dreamy-${Date.now()}`;
-      const career = getCareerById(intent.careerId || currentCareer) ?? CAREERS[0];
-      const careerTitle = career.i18n[locale].title;
-
-      if (intent.type === 'matches') {
-        setMessages((prev) => [
-          ...prev,
-          {
-            id: botMsgId,
-            sender: 'dreamy',
-            text: t.matchesText,
-            cardType: 'matches',
-          },
-        ]);
-      } else if (intent.type === 'route') {
-        setMessages((prev) => [
-          ...prev,
-          {
-            id: botMsgId,
-            sender: 'dreamy',
-            text: t.routeText(careerTitle),
-            cardType: 'route',
-            careerKey: intent.careerId || currentCareer,
-            uniKey: intent.uniKey || 'um',
-          },
-        ]);
-      } else if (intent.type === 'salary') {
-        setMessages((prev) => [
-          ...prev,
-          {
-            id: botMsgId,
-            sender: 'dreamy',
-            text: t.salaryText(careerTitle),
-            cardType: 'salary',
-            careerKey: intent.careerId || currentCareer,
-          },
-        ]);
-      } else if (intent.type === 'greet') {
-        setMessages((prev) => [
-          ...prev,
-          {
-            id: botMsgId,
-            sender: 'dreamy',
-            text: t.greetText,
-          },
-        ]);
-      } else {
-        setMessages((prev) => [
-          ...prev,
-          {
-            id: botMsgId,
-            sender: 'dreamy',
-            text: t.helpText,
-          },
-        ]);
-      }
+      const reply = buildDreamyReply(intent, locale, nickname);
+      setMessages((prev) => [...prev, { id: botMsgId, sender: 'dreamy', ...reply }]);
     }, 600);
   };
 
@@ -442,29 +364,14 @@ export function AskDreamyOverlay() {
     setTimeout(() => setMascotMood('idle'), 1800);
   };
 
-  const handleSelectRouteFromMatches = (careerId: string) => {
+  const askAbout = (kind: DreamyPromptKind, careerId: string) => {
     setCurrentCareer(careerId);
-    const career = getCareerById(careerId) ?? CAREERS[0];
-    const name = career.i18n[locale].title;
-    const prompt =
-      locale === 'ms'
-        ? `Bagaimanakah laluan menjadi seorang ${name} selepas SPM?`
-        : `How do I become a ${name} after SPM?`;
-    handleSendMessage(prompt);
+    handleSendMessage(buildDreamyPrompt(kind, careerId, locale));
   };
 
-  const handleCompareCareer = (careerId: string) => {
-    setCurrentCareer(careerId);
-    const career = getCareerById(careerId) ?? CAREERS[0];
-    const name = career.i18n[locale].title;
-    const prompt =
-      locale === 'ms'
-        ? `Berapakah anggaran gaji permulaan seorang ${name}?`
-        : `What's the starting salary for a ${name}?`;
-    handleSendMessage(prompt);
-  };
-
-  const currentCareerObj = getCareerById(currentCareer) ?? CAREERS[0];
+  const askAboutCurrent = (kind: DreamyPromptKind) => askAbout(kind, currentCareer);
+  const showRoute = (careerId: string) => askAbout('route', careerId);
+  const compareSalary = (careerId: string) => askAbout('salary', careerId);
 
   return (
     <>
@@ -587,7 +494,7 @@ export function AskDreamyOverlay() {
                   </div>
 
                   {(msg.text || (msg.id === 'msg-0' ? t.initialGreeting : '')) && (
-                    <div className="text-on-surface text-sm leading-relaxed pl-6">
+                    <div className="text-on-surface text-sm leading-relaxed pl-6 whitespace-pre-line">
                       {msg.text || t.initialGreeting}
                     </div>
                   )}
@@ -595,7 +502,7 @@ export function AskDreamyOverlay() {
                   {/* Cards */}
                   {msg.cardType === 'matches' && (
                     <div className="pt-1">
-                      <CareerMatchesCard onSelectRoute={handleSelectRouteFromMatches} />
+                      <CareerMatchesCard onSelectRoute={showRoute} />
                     </div>
                   )}
 
@@ -612,7 +519,7 @@ export function AskDreamyOverlay() {
                     <div className="pt-1">
                       <SalaryCard
                         careerKey={msg.careerKey || currentCareer}
-                        onCompareCareer={handleCompareCareer}
+                        onCompareCareer={compareSalary}
                       />
                     </div>
                   )}
@@ -626,7 +533,9 @@ export function AskDreamyOverlay() {
                 <span className="material-symbols-outlined text-[16px] animate-spin">
                   progress_activity
                 </span>
-                <span>Dreamy is {thinkingLabel}</span>
+                <span>
+                  {locale === 'ms' ? 'Dreamy sedang' : 'Dreamy is'} {thinkingLabel}
+                </span>
               </div>
             )}
 
@@ -637,45 +546,11 @@ export function AskDreamyOverlay() {
           <div className="p-3 bg-surface-container-lowest/80 backdrop-blur-md border-t border-hairline shrink-0">
             {/* Quick-reply Suggestion Chips */}
             <div className="flex items-center gap-1.5 overflow-x-auto pb-2 scrollbar-none">
-              <button
-                type="button"
-                onClick={() =>
-                  handleSendMessage(
-                    locale === 'ms'
-                      ? 'Kerjaya manakah yang sepadan dengan kemahiran saya?'
-                      : 'Which careers match my skills?'
-                  )
-                }
-                className="whitespace-nowrap px-3 py-1.5 bg-surface-container-lowest border border-hairline text-on-surface text-xs font-semibold rounded-full hover:bg-primary-container hover:text-on-primary-fixed transition shadow-soft cursor-pointer shrink-0 min-h-[36px]"
-              >
-                {t.chipMatches}
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  handleSendMessage(
-                    locale === 'ms'
-                      ? `Bagaimanakah laluan menjadi ${currentCareerObj.i18n.ms.title} selepas SPM?`
-                      : `How do I become a ${currentCareerObj.i18n.en.title} after SPM?`
-                  )
-                }
-                className="whitespace-nowrap px-3 py-1.5 bg-surface-container-lowest border border-hairline text-on-surface text-xs font-semibold rounded-full hover:bg-primary-container hover:text-on-primary-fixed transition shadow-soft cursor-pointer shrink-0 min-h-[36px]"
-              >
-                {t.chipRoute}
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  handleSendMessage(
-                    locale === 'ms'
-                      ? `Berapakah anggaran gaji permulaan untuk ${currentCareerObj.i18n.ms.title}?`
-                      : `What is the starting salary for a ${currentCareerObj.i18n.en.title}?`
-                  )
-                }
-                className="whitespace-nowrap px-3 py-1.5 bg-surface-container-lowest border border-hairline text-on-surface text-xs font-semibold rounded-full hover:bg-primary-container hover:text-on-primary-fixed transition shadow-soft cursor-pointer shrink-0 min-h-[36px]"
-              >
-                {t.chipSalary}
-              </button>
+              <PromptChips
+                locale={locale}
+                onSelect={askAboutCurrent}
+                chipClassName="px-3 min-h-[36px]"
+              />
             </div>
 
             {/* Input Bar */}

@@ -3,7 +3,7 @@
 import React from 'react';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { Badge } from '@/components/ui';
-import { CAREERS, getCareerById } from '@/content/careers';
+import { CAREERS } from '@/content/careers';
 import { DREAMY_KB } from '@/content/dreamy-kb';
 import { useProfileStore } from '@/features/profile/useProfileStore';
 import { useProgressionStore } from '@/features/progression/useProgressionStore';
@@ -34,7 +34,7 @@ export function CareerMatchesCard({ onSelectRoute }: CareerMatchesCardProps) {
     return {
       career,
       score,
-      matchedSkillsCount: Math.max(1, Math.min(career.coreSkills.length, activeSkillsCount || 2)),
+      matchedSkillsCount: activeSkillsCount,
       totalSkillsCount: career.coreSkills.length,
     };
   });
@@ -48,12 +48,14 @@ export function CareerMatchesCard({ onSelectRoute }: CareerMatchesCardProps) {
       badge: 'Based on your Practice skills',
       skillsLabel: (matched: number, total: number) => `${matched} of ${total} skills developed`,
       seeRoute: 'See pathway',
+      activeTrack: 'Active Track',
     },
     ms: {
       header: '3 padanan kerjaya terbaik anda',
       badge: 'Berdasarkan kemahiran Latihan anda',
       skillsLabel: (matched: number, total: number) => `${matched} daripada ${total} kemahiran dipelajari`,
       seeRoute: 'Lihat laluan',
+      activeTrack: 'Laluan Aktif',
     },
   }[locale];
 
@@ -98,7 +100,7 @@ export function CareerMatchesCard({ onSelectRoute }: CareerMatchesCardProps) {
                   <div className="flex items-center gap-2 flex-wrap">
                     <h4 className="text-sm sm:text-base font-bold text-on-surface">{title}</h4>
                     {career.id === activeCareerId && (
-                      <Badge variant="sage">Active Track</Badge>
+                      <Badge variant="sage">{t.activeTrack}</Badge>
                     )}
                   </div>
                   <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
@@ -111,7 +113,7 @@ export function CareerMatchesCard({ onSelectRoute }: CareerMatchesCardProps) {
               <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center shrink-0 gap-2">
                 <div className="flex items-center gap-1.5">
                   <div className="flex items-center gap-1">
-                    {Array.from({ length: 5 }).map((_, dotIdx) => (
+                    {Array.from({ length: totalSkillsCount }).map((_, dotIdx) => (
                       <span
                         key={dotIdx}
                         className={`w-2 h-2 rounded-full ${

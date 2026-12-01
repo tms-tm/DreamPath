@@ -1,9 +1,9 @@
 import type { StudyLessonContent } from "@/content/schemas";
 
-export const SOFTWARE_ENGINEER_STUDIES: StudyLessonContent[] = [
+export const SOFTWARE_CLOUD_ENGINEER_STUDIES: StudyLessonContent[] = [
   {
     id: "study-se-1",
-    careerId: "software-engineer",
+    careerId: "software-cloud-engineer",
     readMinutes: 4,
     xpReward: 30,
     skillId: "html-css",
@@ -60,7 +60,7 @@ export const SOFTWARE_ENGINEER_STUDIES: StudyLessonContent[] = [
   },
   {
     id: "study-se-2",
-    careerId: "software-engineer",
+    careerId: "software-cloud-engineer",
     readMinutes: 4,
     xpReward: 30,
     skillId: "problem-solving",
@@ -101,7 +101,7 @@ export const SOFTWARE_ENGINEER_STUDIES: StudyLessonContent[] = [
   },
   {
     id: "study-se-3",
-    careerId: "software-engineer",
+    careerId: "software-cloud-engineer",
     readMinutes: 5,
     xpReward: 30,
     skillId: "accessibility",

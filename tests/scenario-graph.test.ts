@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { SCENARIOS } from "@/content/scenarios";
-import { QUIZZES } from "@/content/quizzes";
-import { STUDY_LESSONS } from "@/content/studies";
+import { CAREERS } from "@/content/careers";
+import { SCENARIOS, getScenarioById, getScenariosByCareer } from "@/content/scenarios";
+import { QUIZZES, getQuizzesByCareer } from "@/content/quizzes";
+import { STUDY_LESSONS, getStudiesByCareer } from "@/content/studies";
 import { QuizSchema, ScenarioSchema, StudyLessonSchema } from "@/content/schemas";
 import {
   applyScenarioChoice,
@@ -51,7 +52,7 @@ describe("scenario graph & practice registries", () => {
   });
 
   it("traverses scenario choices and sums unique choice XP + terminal XP", () => {
-    const scenario = SCENARIOS[0];
+    const scenario = getScenarioById("se-incident-1")!;
     let session = createInitialScenarioSession(scenario);
 
     session = applyScenarioChoice(session, scenario, "choice-param");
@@ -80,5 +81,37 @@ describe("scenario graph & practice registries", () => {
     expect(score.correctCount).toBe(5);
     expect(score.xpAwarded).toBe(60);
     expect(score.stars).toBe(3);
+  });
+
+  const CORE_TRACKS = ["software-cloud-engineer", "ai-data-scientist", "healthcare-nursing"];
+
+  it.each(CAREERS.map((c) => c.id))("gives %s its lessons, quizzes, and scenarios", (careerId) => {
+    const minimum = CORE_TRACKS.includes(careerId) ? 2 : 1;
+
+    expect(getStudiesByCareer(careerId).length).toBeGreaterThanOrEqual(minimum);
+    expect(getQuizzesByCareer(careerId).length).toBeGreaterThanOrEqual(minimum);
+    expect(getScenariosByCareer(careerId).length).toBeGreaterThanOrEqual(minimum);
+  });
+
+  it("has no practice content for unlisted careers and no reused activity ids", () => {
+    const content = [...STUDY_LESSONS, ...QUIZZES, ...SCENARIOS];
+    const careerIds = new Set(CAREERS.map((c) => c.id));
+
+    expect(content.filter((item) => !careerIds.has(item.careerId)).map((i) => i.id)).toEqual([]);
+    // XP is awarded once per activity id, so a duplicate would silently award nothing.
+    expect(new Set(content.map((item) => item.id)).size).toBe(content.length);
+  });
+
+  it("offers four options per quiz question with the same labels in en and ms", () => {
+    for (const quiz of QUIZZES) {
+      for (const question of quiz.questions) {
+        for (const locale of ["en", "ms"] as const) {
+          expect(
+            question.i18n[locale].options.map((o) => o.label),
+            `${quiz.id} ${question.id} ${locale}`
+          ).toEqual(["A", "B", "C", "D"]);
+        }
+      }
+    }
   });
 });

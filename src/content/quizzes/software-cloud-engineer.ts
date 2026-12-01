@@ -1,9 +1,9 @@
 import type { QuizContent } from "@/content/schemas";
 
-export const SOFTWARE_ENGINEER_QUIZZES: QuizContent[] = [
+export const SOFTWARE_CLOUD_ENGINEER_QUIZZES: QuizContent[] = [
   {
     id: "quiz-se-1",
-    careerId: "software-engineer",
+    careerId: "software-cloud-engineer",
     i18n: {
       en: {
         title: "Web Fundamentals & Digital Safety",
@@ -144,7 +144,7 @@ export const SOFTWARE_ENGINEER_QUIZZES: QuizContent[] = [
   },
   {
     id: "quiz-se-2",
-    careerId: "software-engineer",
+    careerId: "software-cloud-engineer",
     i18n: {
       en: {
         title: "Algorithms, Functions & Debugging",
@@ -285,7 +285,7 @@ export const SOFTWARE_ENGINEER_QUIZZES: QuizContent[] = [
   },
   {
     id: "quiz-se-3",
-    careerId: "software-engineer",
+    careerId: "software-cloud-engineer",
     i18n: {
       en: {
         title: "Security, APIs & Client-Server Boundaries",

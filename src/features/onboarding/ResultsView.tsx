@@ -57,21 +57,20 @@ export function ResultsView() {
 
                 <span className="text-xs font-bold text-secondary flex items-center gap-1.5">
                   <Wallet className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>
-                    Estimated (MY): RM {item.career.salaryRange.entry[0].toLocaleString()} – RM{' '}
-                    {item.career.salaryRange.entry[1].toLocaleString()} /mo
-                  </span>
+                  <span>Estimated (MY): {item.career.i18n.en.salaryRange}</span>
                 </span>
               </div>
 
               <div className="space-y-1">
                 <h2 className="text-xl font-bold text-on-surface">{item.career.i18n.en.title}</h2>
                 <p className="text-sm text-on-surface-variant">{item.reasons.en}</p>
-                <p className="text-[11px] text-outline">Source: {item.career.salarySource}</p>
+                <p className="text-[11px] text-outline">
+                  Source: {item.career.i18n.en.salarySource}
+                </p>
               </div>
 
               <div className="flex flex-wrap gap-1.5">
-                {item.career.coreSkills.slice(0, 3).map((skill) => (
+                {item.career.i18n.en.topSkills.map((skill) => (
                   <Badge key={skill} variant="neutral">
                     {skill}
                   </Badge>

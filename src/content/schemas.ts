@@ -14,19 +14,28 @@ export type ContentSkillId = z.infer<typeof SkillIdSchema>;
 
 export const CareerFamilySchema = z.enum([
   "technology",
-  "law",
+  "engineering",
   "healthcare",
-  "design",
-  "culinary",
+  "finance",
+  "sustainability",
+  "construction",
+  "business",
 ]);
+export type CareerFamily = z.infer<typeof CareerFamilySchema>;
 
 export const CareerI18nSchema = z.object({
   title: z.string().min(1),
   subtitle: z.string().min(1),
   description: z.string().min(1),
+  marketDemand: z.string().min(1),
+  growthTrend: z.string().min(1),
+  topSkills: z.array(z.string().min(1)).length(3),
   spmSubjects: z.array(z.string().min(1)).min(1),
   preUPaths: z.array(z.string().min(1)).min(1),
+  degreePathway: z.string().min(1),
   uniExamples: z.array(z.string().min(1)).min(1),
+  salaryRange: z.string().min(1),
+  salarySource: z.string().min(1),
 });
 
 const SalaryBandSchema = z.tuple([z.number().positive(), z.number().positive()]);
@@ -41,7 +50,6 @@ export const CareerSchema = z.object({
     mid: SalaryBandSchema,
     senior: SalaryBandSchema,
   }),
-  salarySource: z.string().min(1),
   coreSkills: z.array(SkillIdSchema).min(1),
   i18n: z.object({
     en: CareerI18nSchema,
@@ -293,6 +301,14 @@ export const DreamyUniversityRouteSchema = z.object({
   }),
 });
 
+const DreamyCareerI18nSchema = z.object({
+  title: z.string().min(1),
+  subtitle: z.string().min(1),
+  summary: z.string().min(1),
+  matchReason: z.string().min(1),
+  salarySource: z.string().min(1),
+});
+
 export const DreamyCareerEntrySchema = z.object({
   careerId: z.string().min(1),
   salaryRange: z.object({
@@ -300,21 +316,12 @@ export const DreamyCareerEntrySchema = z.object({
     mid: SalaryBandSchema,
     senior: SalaryBandSchema,
   }),
-  salarySource: z.string().min(1),
   estimatedBadge: z.literal("Estimated (MY)"),
+  /** Lower-case regex sources that identify this career in an English or BM question. */
+  keywords: z.array(z.string().min(1)).min(1),
   i18n: z.object({
-    en: z.object({
-      title: z.string().min(1),
-      subtitle: z.string().min(1),
-      summary: z.string().min(1),
-      matchReason: z.string().min(1),
-    }),
-    ms: z.object({
-      title: z.string().min(1),
-      subtitle: z.string().min(1),
-      summary: z.string().min(1),
-      matchReason: z.string().min(1),
-    }),
+    en: DreamyCareerI18nSchema,
+    ms: DreamyCareerI18nSchema,
   }),
   routes: z.array(DreamyUniversityRouteSchema).min(1),
 });

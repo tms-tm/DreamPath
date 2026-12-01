@@ -3,7 +3,7 @@
 import React from 'react';
 import { Wallet } from 'lucide-react';
 import { Badge, Button } from '@/components/ui';
-import { CAREERS, getCareerById } from '@/content/careers';
+import { CAREERS, DEFAULT_CAREER_ID, getCareerById } from '@/content/careers';
 import { DREAMY_KB, getDreamyCareer } from '@/content/dreamy-kb';
 import { useSettingsStore } from '@/features/settings/useSettingsStore';
 
@@ -13,27 +13,30 @@ interface SalaryCardProps {
 }
 
 export function SalaryCard({
-  careerKey = 'software-engineer',
+  careerKey = DEFAULT_CAREER_ID,
   onCompareCareer,
 }: SalaryCardProps) {
   const { locale } = useSettingsStore();
 
-  const activeCareer = getCareerById(careerKey) ?? CAREERS[0];
-  const dreamyEntry = getDreamyCareer(activeCareer.id) ?? DREAMY_KB['software-engineer'];
+  const activeCareer = getCareerById(careerKey) ?? getCareerById(DEFAULT_CAREER_ID)!;
+  const dreamyEntry = getDreamyCareer(activeCareer.id) ?? DREAMY_KB[DEFAULT_CAREER_ID];
+  const info = activeCareer.i18n[locale];
 
   const s = dreamyEntry.salaryRange;
-  const MAX_SCALE = 22000;
+  // Bars are drawn against the highest senior salary in the catalog.
+  const maxScale = Math.max(...CAREERS.map((c) => c.salaryRange.senior[1]));
 
   const rm = ([a, b]: [number, number]) =>
     `RM ${a.toLocaleString('en-MY')} – RM ${b.toLocaleString('en-MY')}`;
-  const rmShort = ([a, b]: [number, number]) =>
-    `RM ${Math.round(a / 1000)}k – ${Math.round(b / 1000)}k`;
+  const thousands = (n: number) => (n / 1000).toLocaleString('en-MY', { maximumFractionDigits: 1 });
+  const rmShort = ([a, b]: [number, number]) => `RM ${thousands(a)}k – ${thousands(b)}k`;
 
   const t = {
     en: {
       title: (name: string) => `Starting salary: ${name}`,
       badge: 'Fresh graduate',
       perMonth: 'per month, estimated base pay',
+      demand: 'Job market',
       entry: 'Entry Level',
       entryYears: '0–2 years',
       mid: 'Mid Level',
@@ -47,6 +50,7 @@ export function SalaryCard({
       title: (name: string) => `Gaji permulaan: ${name}`,
       badge: 'Graduan baharu',
       perMonth: 'sebulan, anggaran gaji asas',
+      demand: 'Pasaran kerja',
       entry: 'Peringkat Permulaan',
       entryYears: '0–2 tahun',
       mid: 'Peringkat Pertengahan',
@@ -63,21 +67,21 @@ export function SalaryCard({
       label: t.entry,
       years: t.entryYears,
       range: s.entry,
-      widthPct: Math.min(100, Math.round((s.entry[1] / MAX_SCALE) * 100)),
+      widthPct: Math.round((s.entry[1] / maxScale) * 100),
       colorClass: 'bg-primary-container',
     },
     {
       label: t.mid,
       years: t.midYears,
       range: s.mid,
-      widthPct: Math.min(100, Math.round((s.mid[1] / MAX_SCALE) * 100)),
+      widthPct: Math.round((s.mid[1] / maxScale) * 100),
       colorClass: 'bg-primary',
     },
     {
       label: t.senior,
       years: t.seniorYears,
       range: s.senior,
-      widthPct: Math.min(100, Math.round((s.senior[1] / MAX_SCALE) * 100)),
+      widthPct: Math.round((s.senior[1] / maxScale) * 100),
       colorClass: 'bg-secondary',
     },
   ];
@@ -90,9 +94,7 @@ export function SalaryCard({
       <div className="flex items-center justify-between flex-wrap gap-2 pb-2 border-b border-hairline">
         <div className="flex items-center gap-2">
           <Wallet className="w-4 h-4 text-secondary" aria-hidden="true" />
-          <h3 className="text-base font-bold text-on-surface">
-            {t.title(activeCareer.i18n[locale].title)}
-          </h3>
+          <h3 className="text-base font-bold text-on-surface">{t.title(info.title)}</h3>
         </div>
         <div className="flex items-center gap-1.5 flex-wrap">
           <Badge variant="sage">{dreamyEntry.estimatedBadge}</Badge>
@@ -106,6 +108,16 @@ export function SalaryCard({
           {rm(s.entry)}
         </div>
         <p className="text-xs text-on-surface-variant mt-1">{t.perMonth}</p>
+        <p className="text-xs text-on-surface mt-2">{info.salaryRange}</p>
+      </div>
+
+      {/* Market demand and growth */}
+      <div className="space-y-1.5 text-xs bg-surface-container-low p-3 rounded-xl border border-hairline">
+        <div className="flex items-center gap-2 flex-wrap">
+          <span className="font-bold text-on-surface">{t.demand}</span>
+          <Badge variant="sunshine">{info.marketDemand}</Badge>
+        </div>
+        <p className="text-on-surface-variant leading-relaxed">{info.growthTrend}</p>
       </div>
 
       {/* 3 Salary Progression Tiers */}
@@ -134,7 +146,7 @@ export function SalaryCard({
       {/* Source Citation */}
       <div className="pt-2 text-[11px] text-outline flex items-center justify-between flex-wrap gap-2 border-t border-hairline">
         <span>
-          {t.sourcePrefix} {dreamyEntry.salarySource}
+          {t.sourcePrefix} {dreamyEntry.i18n[locale].salarySource}
         </span>
       </div>
 

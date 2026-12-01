@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   DAILY_QUEST_XP,
   STUDY_LESSON_XP,
@@ -11,6 +11,8 @@ import {
   type ProgressionMathState,
 } from '@/features/progression/math';
 import { useProgressionStore } from '@/features/progression/useProgressionStore';
+import { resolveCareerId } from '@/content/careers';
+import { useProfileStore } from '@/features/profile/useProfileStore';
 
 describe('progression math', () => {
   describe('computeLevel', () => {
@@ -177,7 +179,7 @@ describe('progression math', () => {
     beforeEach(() => {
       useProgressionStore.setState({
         totalXp: 0,
-        simulatedSalary: 1860,
+        simulatedSalary: 1260,
         completedQuests: [],
         completedActivityIds: [],
         skills: {
@@ -190,20 +192,29 @@ describe('progression math', () => {
         profile: {
           ...useProgressionStore.getState().profile,
           currentLevel: 1,
-          activeCareerId: 'software-engineer',
+          activeCareerId: 'software-cloud-engineer',
           missionsCompleted: 0,
         },
       });
     });
 
-    it('recalculates salary on career switch using unified math formula', () => {
-      useProgressionStore.getState().setActiveCareer('master-chef');
-      // master-chef baseSalary = 4500 -> round(4500 * 0.30) = 1350
-      expect(useProgressionStore.getState().simulatedSalary).toBe(1350);
+    it('starts new students on the Software & Cloud track', () => {
+      expect(useProgressionStore.getInitialState().profile.activeCareerId).toBe(
+        'software-cloud-engineer'
+      );
+      // round(4200 * 0.30) = 1260
+      expect(useProgressionStore.getInitialState().simulatedSalary).toBe(1260);
+      expect(useProfileStore.getInitialState().activeCareerId).toBe('software-cloud-engineer');
+    });
 
-      useProgressionStore.getState().setActiveCareer('future-doctor');
-      // future-doctor baseSalary = 7500 -> round(7500 * 0.30) = 2250
-      expect(useProgressionStore.getState().simulatedSalary).toBe(2250);
+    it('recalculates salary on career switch using unified math formula', () => {
+      useProgressionStore.getState().setActiveCareer('healthcare-nursing');
+      // healthcare-nursing baseSalary = 2800 -> round(2800 * 0.30) = 840
+      expect(useProgressionStore.getState().simulatedSalary).toBe(840);
+
+      useProgressionStore.getState().setActiveCareer('ai-data-scientist');
+      // ai-data-scientist baseSalary = 4800 -> round(4800 * 0.30) = 1440
+      expect(useProgressionStore.getState().simulatedSalary).toBe(1440);
     });
 
     it('ignores ad-hoc salaryDelta in applyReward and uses math formula', () => {
@@ -215,8 +226,8 @@ describe('progression math', () => {
 
       const state = useProgressionStore.getState();
       expect(state.totalXp).toBe(120);
-      // software-engineer baseSalary = 6200 -> round(6200 * 0.30 + 120) = 1980
-      expect(state.simulatedSalary).toBe(1980);
+      // software-cloud-engineer baseSalary = 4200 -> round(4200 * 0.30 + 120) = 1380
+      expect(state.simulatedSalary).toBe(1380);
       expect(state.profile.missionsCompleted).toBe(1);
     });
 
@@ -226,7 +237,7 @@ describe('progression math', () => {
 
       expect(useProgressionStore.getState().totalXp).toBe(80);
       expect(useProgressionStore.getState().completedActivityIds).toEqual(['quest-1']);
-      expect(useProgressionStore.getState().simulatedSalary).toBe(1860 + 80);
+      expect(useProgressionStore.getState().simulatedSalary).toBe(1260 + 80);
 
       const first = useProgressionStore.getState().completeActivity({
         activityId: 'study-1',
@@ -242,7 +253,63 @@ describe('progression math', () => {
       expect(first.awardedXp).toBe(30);
       expect(replay.awardedXp).toBe(0);
       expect(useProgressionStore.getState().totalXp).toBe(110);
-      expect(useProgressionStore.getState().simulatedSalary).toBe(1860 + 110 + 30);
+      expect(useProgressionStore.getState().simulatedSalary).toBe(1260 + 110 + 30);
     });
   });
 });
+
+describe('retired career ids', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.resetModules();
+  });
+
+  it('maps a retired id to its closest current career, otherwise the default', () => {
+    expect(resolveCareerId('healthcare-nursing')).toBe('healthcare-nursing');
+    expect(resolveCareerId('software-engineer')).toBe('software-cloud-engineer');
+    expect(resolveCareerId('future-doctor')).toBe('healthcare-nursing');
+    expect(resolveCareerId('master-chef')).toBe('software-cloud-engineer');
+    expect(resolveCareerId(undefined)).toBe('software-cloud-engineer');
+    expect(resolveCareerId('toString')).toBe('software-cloud-engineer');
+  });
+
+  it('moves saved browser state off a retired career without losing progress', async () => {
+    const saved = new Map<string, string>([
+      [
+        'dreampath-profile',
+        JSON.stringify({ state: { nickname: 'Aiman', activeCareerId: 'future-doctor' }, version: 0 }),
+      ],
+      [
+        'dreampath-user-state',
+        JSON.stringify({
+          state: {
+            totalXp: 100,
+            simulatedSalary: 2350,
+            skills: { communication: { xp: 10, competency: 10 } },
+            profile: { activeCareerId: 'future-doctor', currentLevel: 1 },
+          },
+          version: 0,
+        }),
+      ],
+    ]);
+    vi.stubGlobal('localStorage', {
+      getItem: (key: string) => saved.get(key) ?? null,
+      setItem: (key: string, value: string) => saved.set(key, value),
+      removeItem: (key: string) => saved.delete(key),
+    });
+    vi.resetModules();
+
+    const { useProfileStore: profileStore } = await import('@/features/profile/useProfileStore');
+    const { useProgressionStore: progressionStore } = await import(
+      '@/features/progression/useProgressionStore'
+    );
+
+    expect(profileStore.getState().activeCareerId).toBe('healthcare-nursing');
+    expect(profileStore.getState().nickname).toBe('Aiman');
+    expect(progressionStore.getState().profile.activeCareerId).toBe('healthcare-nursing');
+    expect(progressionStore.getState().totalXp).toBe(100);
+    // round(2800 * 0.30 + 100 + 10 * 3) = 970
+    expect(progressionStore.getState().simulatedSalary).toBe(970);
+  });
+});
+

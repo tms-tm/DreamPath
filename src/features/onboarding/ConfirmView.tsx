@@ -55,8 +55,10 @@ export function ConfirmView() {
             </h2>
             <p className="text-sm text-on-surface-variant">{chosenCareer.i18n.en.description}</p>
             <p className="text-xs font-semibold text-secondary">
-              Estimated (MY): RM {chosenCareer.salaryRange.entry[0].toLocaleString()} – RM{' '}
-              {chosenCareer.salaryRange.entry[1].toLocaleString()} /mo
+              Estimated (MY): {chosenCareer.i18n.en.salaryRange}
+            </p>
+            <p className="text-[11px] text-outline">
+              Source: {chosenCareer.i18n.en.salarySource}
             </p>
           </div>
         </div>

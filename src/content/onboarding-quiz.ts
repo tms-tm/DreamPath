@@ -404,12 +404,14 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
       ],
     },
   ],
+  // Every career gets the same weight budget (6 subject points, 6 trait points),
+  // so no career outranks another just by having more or larger weights.
   careerWeights: {
-    "software-engineer": {
+    "semiconductor-engineer": {
       subjectWeights: {
+        Science: 3,
         Mathematics: 2,
-        "Computing & Tech": 3,
-        Science: 1,
+        "Computing & Tech": 1,
       },
       traitWeights: {
         AN: 3,
@@ -417,50 +419,111 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
         CR: 1,
       },
     },
-    "junior-lawyer": {
+    "ai-data-scientist": {
       subjectWeights: {
-        Languages: 3,
-        "Business & Economics": 2,
-        Mathematics: 1,
+        Mathematics: 3,
+        "Computing & Tech": 2,
+        Science: 1,
       },
       traitWeights: {
         AN: 3,
-        SO: 2,
-        EN: 1,
+        CR: 2,
+        BU: 1,
       },
     },
-    "future-doctor": {
+    "cybersecurity-analyst": {
+      subjectWeights: {
+        "Computing & Tech": 3,
+        Mathematics: 2,
+        Languages: 1,
+      },
+      traitWeights: {
+        AN: 3,
+        BU: 2,
+        SO: 1,
+      },
+    },
+    "software-cloud-engineer": {
+      subjectWeights: {
+        "Computing & Tech": 3,
+        Mathematics: 2,
+        "Art & Design": 1,
+      },
+      traitWeights: {
+        BU: 3,
+        CR: 2,
+        AN: 1,
+      },
+    },
+    "healthcare-nursing": {
       subjectWeights: {
         Science: 3,
+        Languages: 2,
         Mathematics: 1,
-        Languages: 1,
       },
       traitWeights: {
         SO: 3,
         AN: 2,
-      },
-    },
-    "product-designer": {
-      subjectWeights: {
-        "Art & Design": 3,
-        "Computing & Tech": 2,
-        Languages: 1,
-      },
-      traitWeights: {
-        CR: 3,
-        SO: 2,
         BU: 1,
       },
     },
-    "master-chef": {
+    "islamic-fintech-specialist": {
       subjectWeights: {
-        "Art & Design": 2,
+        "Business & Economics": 3,
+        Mathematics: 2,
+        Languages: 1,
+      },
+      traitWeights: {
+        AN: 3,
+        EN: 2,
+        SO: 1,
+      },
+    },
+    "green-energy-engineer": {
+      subjectWeights: {
+        Science: 3,
         "Business & Economics": 2,
+        "Art & Design": 1,
+      },
+      traitWeights: {
+        CR: 2,
+        EN: 2,
+        BU: 2,
+      },
+    },
+    "construction-project-manager": {
+      subjectWeights: {
+        "Art & Design": 3,
+        Mathematics: 2,
         Science: 1,
       },
       traitWeights: {
-        CR: 3,
+        BU: 3,
         EN: 2,
+        CR: 1,
+      },
+    },
+    "data-analytics-bi": {
+      subjectWeights: {
+        Mathematics: 2,
+        "Business & Economics": 2,
+        "Computing & Tech": 2,
+      },
+      traitWeights: {
+        AN: 3,
+        SO: 2,
+        CR: 1,
+      },
+    },
+    "supply-chain-logistics": {
+      subjectWeights: {
+        "Business & Economics": 3,
+        Languages: 2,
+        Mathematics: 1,
+      },
+      traitWeights: {
+        EN: 3,
+        SO: 2,
         BU: 1,
       },
     },

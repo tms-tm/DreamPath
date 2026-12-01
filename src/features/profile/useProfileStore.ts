@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
+import { DEFAULT_CAREER_ID, resolveCareerId } from '@/content/careers';
 import { syncProfileToSupabase } from '@/features/progression/sync';
 
 export type EducationLevel = 'Form 1' | 'Form 2' | 'Form 3';
@@ -37,7 +38,7 @@ export const useProfileStore = create<MinimalProfileState>()(
       avatarChar: 'D',
       educationLevel: 'Form 2',
       favouriteSubjects: ['Mathematics', 'Computing & Tech'],
-      activeCareerId: 'software-engineer',
+      activeCareerId: DEFAULT_CAREER_ID,
       leaderboardOptIn: false,
 
       setActiveCareer: (careerId) => {
@@ -80,6 +81,10 @@ export const useProfileStore = create<MinimalProfileState>()(
     {
       name: 'dreampath-profile',
       storage: createJSONStorage(() => localStorage),
+      merge: (persisted, current) => {
+        const merged = { ...current, ...(persisted as Partial<MinimalProfileState>) };
+        return { ...merged, activeCareerId: resolveCareerId(merged.activeCareerId) };
+      },
     }
   )
 );

@@ -1,4 +1,6 @@
+import { DEFAULT_CAREER_ID, getCareerById } from '@/content/careers';
 import { createSupabaseBrowserClient, isSupabaseConfigured } from '@/lib/supabase/client';
+import { computeSimulatedSalary } from '@/features/progression/math';
 import { hydrateFromSupabase } from '@/features/progression/sync';
 
 export interface AuthActionResult {
@@ -55,7 +57,7 @@ export async function signUpStudent(params: {
         avatar_char: avatarChar,
         education_level: 'Form 2',
         favourite_subjects: ['Mathematics', 'Computing & Tech'],
-        active_career_id: 'software-engineer',
+        active_career_id: DEFAULT_CAREER_ID,
         consent_accepted_at: params.consentAcceptedAt,
         leaderboard_opt_in: false,
         locale: 'en',
@@ -68,7 +70,11 @@ export async function signUpStudent(params: {
       {
         id: userId,
         total_xp: 0,
-        simulated_salary: 1860,
+        simulated_salary: computeSimulatedSalary(
+          getCareerById(DEFAULT_CAREER_ID)!.baseSalary,
+          0,
+          {}
+        ),
         current_level: 1,
         streak_days: 0,
         missions_completed: 0,

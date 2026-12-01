@@ -14,22 +14,60 @@ import {
 } from "@/content/schemas";
 
 describe("content schemas & bilingual parity", () => {
-  it("validates all 5 careers in src/content/careers.ts with Zod", () => {
-    expect(CAREERS).toHaveLength(5);
-    const ids = CAREERS.map((c) => c.id);
-    expect(ids).toEqual([
-      "software-engineer",
-      "junior-lawyer",
-      "future-doctor",
-      "product-designer",
-      "master-chef",
-    ]);
+  // Literal figures from the team's researched 2026-2027 Malaysian career dataset.
+  const RESEARCHED = [
+    ["semiconductor-engineer", 4500, [3500, 5500], [6500, 9500], [10500, 16000]],
+    ["ai-data-scientist", 4800, [4000, 6000], [7000, 11000], [12000, 18000]],
+    ["cybersecurity-analyst", 3800, [3000, 4000], [6000, 9000], [10000, 15000]],
+    ["software-cloud-engineer", 4200, [3500, 5000], [6500, 10000], [11000, 16000]],
+    ["healthcare-nursing", 2800, [2000, 3500], [4000, 6000], [6500, 9500]],
+    ["islamic-fintech-specialist", 4000, [3200, 5000], [6500, 9500], [10000, 15000]],
+    ["green-energy-engineer", 3800, [3000, 4500], [6500, 10000], [11000, 16000]],
+    ["construction-project-manager", 3600, [2900, 4200], [6000, 9000], [9500, 14500]],
+    ["data-analytics-bi", 3500, [2500, 4500], [5500, 8500], [9000, 13500]],
+    ["supply-chain-logistics", 3300, [2500, 4000], [5200, 8000], [8500, 13000]],
+  ] as const;
 
+  it("lists the 10 researched careers with their researched salary figures", () => {
+    expect(
+      CAREERS.map((c) => [
+        c.id,
+        c.baseSalary,
+        c.salaryRange.entry,
+        c.salaryRange.mid,
+        c.salaryRange.senior,
+      ])
+    ).toEqual(RESEARCHED);
+  });
+
+  it("validates every career with Zod, with 3 top skills and a cited salary per locale", () => {
     for (const career of CAREERS) {
       const parsed = CareerSchema.safeParse(career);
       expect(parsed.success, `Career ${career.id} failed schema validation`).toBe(true);
+
+      for (const locale of ["en", "ms"] as const) {
+        const text = career.i18n[locale];
+        expect(text.topSkills, `${career.id} ${locale}`).toHaveLength(3);
+        expect(text.salarySource, `${career.id} ${locale}`).toContain("2025–2026");
+        // The displayed salary text must agree with the numeric entry band.
+        for (const amount of career.salaryRange.entry) {
+          expect(text.salaryRange, `${career.id} ${locale}`).toContain(
+            `RM ${amount.toLocaleString("en-MY")}`
+          );
+        }
+      }
     }
   });
+
+  it.each(["marketDemand", "growthTrend", "topSkills", "degreePathway", "salarySource"])(
+    "rejects a career whose ms block is missing %s",
+    (field) => {
+      const ms: Record<string, unknown> = { ...CAREERS[0].i18n.ms };
+      delete ms[field];
+      const broken = { ...CAREERS[0], i18n: { en: CAREERS[0].i18n.en, ms } };
+      expect(CareerSchema.safeParse(broken).success).toBe(false);
+    }
+  );
 
   it("ensures en and ms UI dictionaries share identical key shapes", () => {
     const extractShape = (obj: Record<string, unknown>, prefix = ""): string[] =>
@@ -86,7 +124,7 @@ describe("content schemas & bilingual parity", () => {
 
     const fourQuestions = {
       id: "quiz-invalid",
-      careerId: "software-engineer",
+      careerId: "software-cloud-engineer",
       i18n: {
         en: { title: "Title", description: "Desc" },
         ms: { title: "Tajuk", description: "Huraian" },
@@ -114,7 +152,7 @@ describe("content schemas & bilingual parity", () => {
   it("validates StudyLessonSchema and ScenarioSchema enforce en and ms blocks", () => {
     const validStudy = {
       id: "study-test-1",
-      careerId: "software-engineer",
+      careerId: "software-cloud-engineer",
       readMinutes: 4,
       xpReward: 30 as const,
       skillId: "html-css" as const,
@@ -133,7 +171,7 @@ describe("content schemas & bilingual parity", () => {
 
     const missingMsScenario = {
       id: "scen-1",
-      careerId: "software-engineer",
+      careerId: "software-cloud-engineer",
       startNodeId: "n1",
       i18n: {
         en: { title: "T", categoryBadge: "B", description: "D" },
@@ -143,7 +181,7 @@ describe("content schemas & bilingual parity", () => {
     expect(ScenarioSchema.safeParse(missingMsScenario).success).toBe(false);
   });
 
-  it("validates 8x4 onboarding quiz, bilingual parity, and 100% 5-career matrix coverage", () => {
+  it("validates 8x4 onboarding quiz, bilingual parity, and 100% career matrix coverage", () => {
     const parsed = OnboardingQuizSchema.safeParse(ONBOARDING_QUIZ);
     expect(parsed.success).toBe(true);
     expect(ONBOARDING_QUIZ.questions).toHaveLength(8);
@@ -151,28 +189,24 @@ describe("content schemas & bilingual parity", () => {
       expect(q.options).toHaveLength(4);
     }
 
-    for (const career of CAREERS) {
-      expect(ONBOARDING_QUIZ.careerWeights[career.id]).toBeDefined();
-    }
+    expect(Object.keys(ONBOARDING_QUIZ.careerWeights).sort()).toEqual(
+      CAREERS.map((c) => c.id).sort()
+    );
   });
 
-  it("validates DREAMY_KB covers all 5 careers with Estimated (MY) salary & bilingual routes", () => {
+  it("validates DREAMY_KB covers every career with Estimated (MY) salary & bilingual routes", () => {
     const parsed = DreamyKBSchema.safeParse(DREAMY_KB);
     expect(parsed.success, `Dreamy KB failed schema validation: ${JSON.stringify(parsed.error)}`).toBe(true);
 
-    const requiredIds = [
-      "software-engineer",
-      "junior-lawyer",
-      "future-doctor",
-      "product-designer",
-      "master-chef",
-    ];
+    expect(Object.keys(DREAMY_KB)).toEqual(CAREERS.map((c) => c.id));
 
-    for (const id of requiredIds) {
+    for (const { id, salaryRange } of CAREERS) {
       const entry = DREAMY_KB[id];
       expect(entry, `Missing dreamy-kb entry for ${id}`).toBeDefined();
       expect(entry.estimatedBadge).toBe("Estimated (MY)");
-      expect(entry.salarySource).toBeTruthy();
+      expect(entry.salaryRange).toEqual(salaryRange);
+      expect(entry.i18n.en.salarySource).toBeTruthy();
+      expect(entry.i18n.ms.salarySource).toBeTruthy();
       expect(entry.i18n.en.title).toBeTruthy();
       expect(entry.i18n.ms.title).toBeTruthy();
       expect(entry.routes.length).toBeGreaterThanOrEqual(1);
