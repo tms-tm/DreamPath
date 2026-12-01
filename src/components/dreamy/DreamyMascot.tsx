@@ -294,7 +294,7 @@ export function DreamyMascot({
           if (pivot) {
             pivot.position.set(0.66, 2.9, 0);
             pivot.rotation.set(0.42, 0, -0.3);
-            const planetGlow = glow(0xf9a8d4, 1.5, 0.35);
+            const planetGlow = glow(0xf9a8d4, 0.85, 0.3);
             pivot.add(planetGlow);
           }
 
@@ -308,9 +308,6 @@ export function DreamyMascot({
 
           // ---------------------------------------------------------------- aura and sparkles
           // A soft glow behind Dreamy and a ring of tiny stars that drift around it.
-          const aura = glow(0xb49cff, 3.4, 0.28);
-          aura.position.set(0.1, 1.5, -0.8);
-          rig.add(aura);
 
           const SPARKS = 24;
           const sparkPos = new Float32Array(SPARKS * 3);
@@ -319,9 +316,9 @@ export function DreamyMascot({
             (c) => new THREE.Color(c)
           );
           const sparkSeeds = Array.from({ length: SPARKS }, (_, i) => ({
-            radius: 0.95 + ((i * 37) % 10) * 0.05,
+            radius: 0.62 + ((i * 37) % 10) * 0.04,
             angle: i * 2.39996,
-            height: 0.35 + ((i * 53) % 23) * 0.11,
+            height: 0.55 + ((i * 53) % 23) * 0.09,
             speed: 0.18 + (i % 5) * 0.05,
           }));
           sparkSeeds.forEach((_, i) => sparkPalette[i % 5].toArray(sparkCol, i * 3));
@@ -499,7 +496,7 @@ export function DreamyMascot({
                 1 + c2 * Math.pow(entranceProgress - 1, 3) + c1 * Math.pow(entranceProgress - 1, 2);
               const spinY = (1 - Math.min(1, Math.max(0, entranceProgress))) * Math.PI * 2;
               rig.rotation.y = spinY;
-              rig.scale.setScalar(Math.max(0.1, Math.min(1.2, p)));
+              rig.scale.setScalar(Math.max(0.1, Math.min(1.08, p)));
             } else {
               rig.scale.set(1, 1, 1);
             }
@@ -609,11 +606,9 @@ export function DreamyMascot({
             sparkGeo.attributes.position.needsUpdate = true;
             sparkMat.size = 0.12 + Math.sin(t * 3.1) * 0.035;
             const dark = document.documentElement.dataset.theme === "dark";
-            aura.material.opacity = lerp(
-              aura.material.opacity,
-              (dark ? 0.46 : 0.26) + Math.sin(t * 1.4) * 0.06 + (activeMood === "happy" ? 0.12 : 0),
-              k
-            );
+            if (containerRef.current) {
+              containerRef.current.dataset.mood = activeMood;
+            }
             renderer.toneMappingExposure = lerp(
               renderer.toneMappingExposure,
               dark ? 1.16 : 1.06,
@@ -671,10 +666,12 @@ export function DreamyMascot({
       className={`relative select-none flex flex-col items-center ${className}`}
       onClick={onTap}
     >
+      {/* Soft light behind Dreamy, drawn by the page so it has no edges. */}
+      <span className="mascot-aura" aria-hidden="true" />
       {!hasWebGlError ? (
         <canvas
           ref={canvasRef}
-          className={`${canvasDims} object-contain drop-shadow-lg pointer-events-none select-none`}
+          className={`${canvasDims} relative object-contain pointer-events-none select-none`}
         />
       ) : (
         <img

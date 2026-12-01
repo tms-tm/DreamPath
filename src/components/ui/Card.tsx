@@ -7,8 +7,8 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const variantClasses: Record<NonNullable<CardProps["variant"]>, string> = {
-  default: "bg-surface-container-lowest border border-hairline shadow-soft",
-  elevated: "bg-surface-container-lowest border border-hairline shadow-card",
+  default: "bg-surface-container-lowest/90 border border-hairline shadow-soft",
+  elevated: "bg-surface-container-lowest/90 border border-hairline shadow-card",
   muted: "bg-surface-container-low border border-hairline",
 };
 

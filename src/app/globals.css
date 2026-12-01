@@ -396,16 +396,16 @@ html[data-reduce-motion="true"] *::after {
   }
 }
 .animate-fade-in {
-  animation: riseIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation: riseIn 0.45s cubic-bezier(0.34, 1.36, 0.64, 1) backwards;
 }
 .animate-rise {
   animation: riseIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 .animate-pop {
-  animation: popIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation: popIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
 }
 .animate-grow {
-  animation: growBar 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation: growBar 1s cubic-bezier(0.34, 1.2, 0.64, 1) backwards;
 }
 .animate-spin-in {
   animation: spinIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) backwards;
@@ -492,32 +492,32 @@ html[data-reduce-motion="true"] *::after {
 .dream-aurora {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(90px);
   will-change: transform;
-  opacity: 0.9;
+  opacity: 0.95;
+  background: radial-gradient(closest-side, var(--glow) 0%, transparent 100%);
 }
 .dream-aurora-a {
-  width: 46vw;
-  height: 46vw;
+  width: 70vw;
+  height: 70vw;
   left: -10vw;
   top: -14vw;
-  background: var(--primary-container);
+  --glow: var(--primary-container);
   animation: auroraA 26s ease-in-out infinite;
 }
 .dream-aurora-b {
-  width: 40vw;
-  height: 40vw;
+  width: 62vw;
+  height: 62vw;
   right: -12vw;
   top: 18vh;
-  background: var(--tertiary-container);
+  --glow: var(--tertiary-container);
   animation: auroraB 32s ease-in-out infinite;
 }
 .dream-aurora-c {
-  width: 38vw;
-  height: 38vw;
+  width: 60vw;
+  height: 60vw;
   left: 28vw;
   bottom: -18vw;
-  background: var(--secondary-container);
+  --glow: var(--secondary-container);
   animation: auroraA 38s ease-in-out infinite reverse;
 }
 @keyframes auroraA {
@@ -575,10 +575,232 @@ html[data-reduce-motion="true"] *::after {
   }
 }
 
+/* Buttons squish when pressed and spring back */
+.btn-spring {
+  transition:
+    scale 0.35s cubic-bezier(0.34, 1.8, 0.64, 1),
+    background-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.25s ease,
+    opacity 0.2s ease;
+}
+.btn-spring:active {
+  scale: 0.94;
+  transition-duration: 0.08s;
+}
+
+/* Dreamy's halo: a page-drawn glow that breathes and brightens when Dreamy is happy */
+.mascot-aura {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 150%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 9999px;
+  background:
+    radial-gradient(
+      closest-side,
+      color-mix(in oklab, var(--primary) 34%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      closest-side at 62% 40%,
+      color-mix(in oklab, var(--tertiary) 26%, transparent),
+      transparent 75%
+    );
+  opacity: 0.55;
+  pointer-events: none;
+  animation: auraBreathe 4.5s ease-in-out infinite;
+  transition: opacity 0.5s ease;
+}
+[data-mood="happy"] > .mascot-aura,
+[data-mood="surprised"] > .mascot-aura {
+  opacity: 0.95;
+}
+@keyframes auraBreathe {
+  50% {
+    scale: 1.12;
+  }
+}
+
+/* Dashboard */
+.dash-hero {
+  background:
+    radial-gradient(120% 140% at 0% 0%, var(--primary-container) 0%, transparent 55%),
+    radial-gradient(90% 120% at 100% 100%, var(--tertiary-container) 0%, transparent 60%),
+    color-mix(in oklab, var(--surface-container-lowest) 82%, transparent);
+}
+.dash-hero::after {
+  content: "";
+  position: absolute;
+  right: -60px;
+  top: -80px;
+  width: 280px;
+  height: 280px;
+  border-radius: 9999px;
+  border: 2px dashed color-mix(in oklab, var(--primary) 28%, transparent);
+  animation: orbitSpin 60s linear infinite;
+  pointer-events: none;
+}
+@keyframes orbitSpin {
+  to {
+    rotate: 360deg;
+  }
+}
+.dash-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.25rem;
+  border-radius: 1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--on-primary);
+  background: linear-gradient(
+    120deg,
+    var(--primary),
+    color-mix(in oklab, var(--primary) 70%, var(--tertiary))
+  );
+  box-shadow: 0 10px 24px -10px color-mix(in oklab, var(--primary) 70%, transparent);
+  transition:
+    scale 0.35s cubic-bezier(0.34, 1.8, 0.64, 1),
+    box-shadow 0.25s ease;
+}
+.dash-cta:hover {
+  box-shadow: 0 14px 30px -10px color-mix(in oklab, var(--primary) 80%, transparent);
+}
+.dash-cta:active {
+  scale: 0.95;
+}
+.dash-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1rem;
+  border-radius: 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--on-surface);
+  background: color-mix(in oklab, var(--surface-container-lowest) 70%, transparent);
+  border: 1px solid var(--hairline);
+  transition: background-color 0.2s ease;
+}
+.dash-ghost:hover {
+  background: var(--surface-container-lowest);
+}
+.dash-stat {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem 1rem;
+  border-radius: 1.25rem;
+  background: color-mix(in oklab, var(--surface-container-lowest) 75%, transparent);
+  border: 1px solid color-mix(in oklab, var(--hairline) 80%, transparent);
+}
+.dash-stat-icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.level-ring {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(closest-side, var(--surface-container-lowest) 76%, transparent 78%),
+    conic-gradient(var(--primary) var(--ring), var(--surface-container-high) 0);
+  animation: ringIn 1.1s cubic-bezier(0.34, 1.3, 0.64, 1) backwards;
+}
+@property --ring {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@keyframes ringIn {
+  from {
+    --ring: 0%;
+  }
+}
+.dash-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--primary);
+  border-radius: 0.5rem;
+}
+.dash-link:hover {
+  text-decoration: underline;
+}
+.dash-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1rem;
+  border-radius: 1.25rem;
+  background: var(--surface-container-low);
+  border: 1px solid var(--hairline);
+  transition:
+    translate 0.35s cubic-bezier(0.34, 1.6, 0.64, 1),
+    border-color 0.2s ease,
+    box-shadow 0.25s ease;
+}
+.dash-tile:hover {
+  translate: 0 -3px;
+  border-color: color-mix(in oklab, var(--primary) 45%, var(--hairline));
+  box-shadow: var(--shadow-card);
+}
+.dash-path {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.dash-path::before {
+  content: "";
+  position: absolute;
+  left: 0.85rem;
+  top: 1.75rem;
+  bottom: 1.25rem;
+  border-left: 2px dashed var(--hairline);
+}
+.dash-path li {
+  position: relative;
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+.dash-path-dot {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.quest-ready {
+  animation: questGlow 2.4s ease-in-out infinite;
+}
+@keyframes questGlow {
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in oklab, var(--primary) 22%, transparent);
+  }
+}
+
 /* Theme switch crossfade */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 0.35s;
+  animation-duration: 0.3s;
 }
 
 /* Landing page headline and dream sky */

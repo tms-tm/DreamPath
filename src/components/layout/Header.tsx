@@ -56,7 +56,7 @@ export function Header() {
   const isProfile = pathname === "/profile";
 
   return (
-    <header className="h-16 px-3 sm:px-8 flex items-center justify-between gap-2 bg-surface/90 backdrop-blur-md sticky top-0 z-40 select-none border-b border-hairline/60">
+    <header className="h-16 px-3 sm:px-8 flex items-center justify-between gap-2 bg-surface/85 sticky top-0 z-40 select-none border-b border-hairline/60">
       <div className="flex items-center gap-3.5 min-w-0 flex-1">
         {isProfile ? (
           <p className="text-xl font-bold tracking-tight text-on-surface truncate">

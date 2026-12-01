@@ -48,9 +48,6 @@ export function AskDreamyOverlay() {
 
   // Drag physics refs
   const wrapperRef = useRef<HTMLDivElement>(null);
-  const posRef = useRef({ x: 0, y: 0 });
-  const tiltRef = useRef(0);
-  const tiltTargetRef = useRef(0);
   const dragRef = useRef<{
     id: number;
     startX: number;
@@ -116,36 +113,130 @@ export function AskDreamyOverlay() {
     };
   }, [isOpen, say, t, nickname]);
 
-  const place = useCallback((x: number, y: number) => {
-    if (typeof window === "undefined") return;
+  // ------------------------------------------------------------------ Position, with spring physics
+  // Dreamy follows the finger while dragged, can be thrown, and springs back inside the screen
+  // with a little bounce. One animation loop runs only while it is moving.
+  const motionRef = useRef({ x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, dragging: false });
+  const loopRef = useRef<number | null>(null);
+  const lastFrameRef = useRef(0);
+  const shownTiltRef = useRef(0);
+
+  const bounds = useCallback(() => {
     const w = wrapperRef.current?.offsetWidth || 140;
     const h = wrapperRef.current?.offsetHeight || 180;
     const isPhone = window.innerWidth < 768;
     const m = isPhone ? { l: 12, r: 16, t: 48, b: 84 } : { l: 24, r: 36, t: 36, b: 24 };
+    return {
+      minX: m.l,
+      maxX: Math.max(m.l, window.innerWidth - w - m.r),
+      minY: m.t,
+      maxY: Math.max(m.t, window.innerHeight - h - m.b),
+    };
+  }, []);
 
-    const clampedX = Math.max(m.l, Math.min(window.innerWidth - w - m.r, x));
-    const clampedY = Math.max(m.t, Math.min(window.innerHeight - h - m.b, y));
-    posRef.current = { x: clampedX, y: clampedY };
-
-    if (wrapperRef.current) {
-      wrapperRef.current.style.transform = `translate3d(${clampedX.toFixed(1)}px, ${clampedY.toFixed(1)}px, 0)`;
-    }
+  const paint = useCallback(() => {
+    const el = wrapperRef.current;
+    const { x, y } = motionRef.current;
+    if (el) el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
   }, []);
 
   const savePosition = useCallback(() => {
-    if (typeof window === "undefined") return;
     try {
+      const { tx, ty } = motionRef.current;
       localStorage.setItem(
         STORAGE_KEY,
-        JSON.stringify({
-          rx: window.innerWidth - posRef.current.x,
-          by: window.innerHeight - posRef.current.y,
-        })
+        JSON.stringify({ rx: window.innerWidth - tx, by: window.innerHeight - ty })
       );
     } catch {
       // Ignore storage errors
     }
   }, []);
+
+  // Each frame calls the latest step through a ref, so the loop can schedule itself.
+  const stepRef = useRef<(now: number) => void>(() => undefined);
+  const frame = useCallback((now: number) => stepRef.current(now), []);
+
+  const step = useCallback(
+    (now: number) => {
+      const m = motionRef.current;
+      const dt = Math.min(0.032, (now - (lastFrameRef.current || now)) / 1000) || 1 / 60;
+      lastFrameRef.current = now;
+
+      if (m.dragging) {
+        // Close follow with a hint of lag, so it feels held rather than glued.
+        const k = 1 - Math.exp(-dt * 40);
+        const nx = m.x + (m.tx - m.x) * k;
+        const ny = m.y + (m.ty - m.y) * k;
+        m.vx = (nx - m.x) / dt;
+        m.vy = (ny - m.y) / dt;
+        m.x = nx;
+        m.y = ny;
+      } else {
+        // Bouncy spring towards the resting spot.
+        const STIFF = 210;
+        const DAMP = 15;
+        m.vx += ((m.tx - m.x) * STIFF - m.vx * DAMP) * dt;
+        m.vy += ((m.ty - m.y) * STIFF - m.vy * DAMP) * dt;
+        m.x += m.vx * dt;
+        m.y += m.vy * dt;
+      }
+      paint();
+
+      // Leans into the movement.
+      const tilt = Math.max(-24, Math.min(24, m.vx * 0.03));
+      if (Math.abs(tilt - shownTiltRef.current) > 0.4) {
+        shownTiltRef.current = tilt;
+        setTiltDeg(tilt);
+      }
+
+      const settled =
+        !m.dragging &&
+        Math.abs(m.tx - m.x) < 0.3 &&
+        Math.abs(m.ty - m.y) < 0.3 &&
+        Math.hypot(m.vx, m.vy) < 6;
+      if (settled) {
+        m.x = m.tx;
+        m.y = m.ty;
+        m.vx = m.vy = 0;
+        paint();
+        shownTiltRef.current = 0;
+        setTiltDeg(0);
+        loopRef.current = null;
+        lastFrameRef.current = 0;
+        return;
+      }
+      loopRef.current = requestAnimationFrame(frame);
+    },
+    [paint, frame]
+  );
+
+  useEffect(() => {
+    stepRef.current = step;
+  }, [step]);
+
+  const kick = useCallback(() => {
+    if (loopRef.current === null) loopRef.current = requestAnimationFrame(frame);
+  }, [frame]);
+
+  /** Moves straight to a spot (first load, window resize). */
+  const place = useCallback(
+    (x: number, y: number) => {
+      const b = bounds();
+      const m = motionRef.current;
+      m.x = m.tx = Math.max(b.minX, Math.min(b.maxX, x));
+      m.y = m.ty = Math.max(b.minY, Math.min(b.maxY, y));
+      m.vx = m.vy = 0;
+      paint();
+    },
+    [bounds, paint]
+  );
+
+  useEffect(
+    () => () => {
+      if (loopRef.current !== null) cancelAnimationFrame(loopRef.current);
+    },
+    []
+  );
 
   useEffect(() => {
     const isPhone = window.innerWidth < 768;
@@ -167,7 +258,8 @@ export function AskDreamyOverlay() {
     const readyFrame = requestAnimationFrame(() => setIsReady(true));
 
     const handleResize = () => {
-      place(posRef.current.x, posRef.current.y);
+      const { tx, ty } = motionRef.current;
+      place(tx, ty);
     };
     window.addEventListener("resize", handleResize);
     return () => {
@@ -175,18 +267,6 @@ export function AskDreamyOverlay() {
       window.removeEventListener("resize", handleResize);
     };
   }, [place]);
-
-  useEffect(() => {
-    let animId: number;
-    const tick = () => {
-      tiltRef.current += (tiltTargetRef.current - tiltRef.current) * 0.16;
-      tiltTargetRef.current *= 0.86;
-      setTiltDeg(tiltRef.current);
-      animId = requestAnimationFrame(tick);
-    };
-    animId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(animId);
-  }, []);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
@@ -199,8 +279,8 @@ export function AskDreamyOverlay() {
       id: e.pointerId,
       startX: e.clientX,
       startY: e.clientY,
-      ox: posRef.current.x,
-      oy: posRef.current.y,
+      ox: motionRef.current.x,
+      oy: motionRef.current.y,
       lastX: e.clientX,
       hasDragged: false,
     };
@@ -216,14 +296,20 @@ export function AskDreamyOverlay() {
 
     if (!drag.hasDragged) {
       drag.hasDragged = true;
+      motionRef.current.dragging = true;
       setIsDragging(true);
       hush();
       setMascotMood("surprised");
     }
 
-    tiltTargetRef.current = Math.max(-22, Math.min(22, (e.clientX - drag.lastX) * 1.6));
+    // Past the edge it follows with resistance, like stretching a bubble.
+    const b = bounds();
+    const rubber = (v: number, lo: number, hi: number) =>
+      v < lo ? lo - (lo - v) * 0.35 : v > hi ? hi + (v - hi) * 0.35 : v;
     drag.lastX = e.clientX;
-    place(drag.ox + dx, drag.oy + dy);
+    motionRef.current.tx = rubber(drag.ox + dx, b.minX, b.maxX);
+    motionRef.current.ty = rubber(drag.oy + dy, b.minY, b.maxY);
+    kick();
   };
 
   const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -236,10 +322,16 @@ export function AskDreamyOverlay() {
     }
     const hasDragged = drag.hasDragged;
     dragRef.current = null;
-    tiltTargetRef.current = 0;
     setIsDragging(false);
 
     if (hasDragged) {
+      // Thrown a little in the direction it was moving, then springs to rest inside the screen.
+      const m = motionRef.current;
+      const b = bounds();
+      m.dragging = false;
+      m.tx = Math.max(b.minX, Math.min(b.maxX, m.x + m.vx * 0.12));
+      m.ty = Math.max(b.minY, Math.min(b.maxY, m.y + m.vy * 0.12));
+      kick();
       savePosition();
       setIsHopping(true);
       setTimeout(() => setIsHopping(false), 520);
@@ -313,7 +405,13 @@ export function AskDreamyOverlay() {
       {/* 1. FLOATING 3D DREAMY MASCOT */}
       {!isOpen && (
         <div
-          ref={wrapperRef}
+          ref={(el) => {
+            wrapperRef.current = el;
+            if (el) {
+              const { x, y } = motionRef.current;
+              el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+            }
+          }}
           onPointerDown={handlePointerDown}
           onPointerEnter={handlePointerEnter}
           onPointerMove={handlePointerMove}
@@ -342,7 +440,7 @@ export function AskDreamyOverlay() {
           )}
 
           {!showAmbientBubble && !isDragging && (
-            <div className="mb-1 px-3.5 py-1.5 bg-surface-container-lowest/95 text-on-surface text-xs font-bold rounded-full shadow-soft border border-hairline hidden sm:flex items-center gap-1.5 pointer-events-none">
+            <div className="absolute bottom-full mb-1 left-1/2 -translate-x-1/2 whitespace-nowrap animate-pop px-3.5 py-1.5 bg-surface-container-lowest/95 text-on-surface text-xs font-bold rounded-full shadow-soft border border-hairline hidden sm:flex items-center gap-1.5 pointer-events-none">
               <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
               <span>{t.askDreamy}</span>
             </div>
