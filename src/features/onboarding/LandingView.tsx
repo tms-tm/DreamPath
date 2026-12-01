@@ -17,6 +17,7 @@ import { CAREERS } from "@/content/careers";
 import { copy as landingCopy } from "@/content/i18n/sections/landing";
 import { copy as onboardingCopy } from "@/content/i18n/sections/onboarding";
 import { copy as sharedCopy } from "@/content/i18n/sections/shared";
+import { LandingBackdrop } from "@/features/onboarding/LandingBackdrop";
 import { useDemoEntry } from "@/features/onboarding/useDemoEntry";
 import { useSettingsStore } from "@/features/settings/useSettingsStore";
 import { useLocale } from "@/lib/useLocale";
@@ -92,7 +93,8 @@ export function LandingView() {
 
       {/* Hero Banner */}
       <section className="relative overflow-hidden pt-12 pb-16 sm:pt-16 sm:pb-20 border-b border-hairline/60">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-6">
+        <LandingBackdrop />
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-6">
           <div className="inline-flex items-center gap-2">
             <Badge variant="sky">
               <Sparkles className="w-3.5 h-3.5 mr-1" aria-hidden="true" />

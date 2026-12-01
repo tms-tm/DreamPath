@@ -362,3 +362,38 @@ html[data-reduce-motion="true"] *::after {
   --color-backdrop-5: #9db4d6;
   --color-backdrop-6: #f472b6;
 }
+
+/* Landing page dream sky (stopped by Settings → Reduce motion and the device preference) */
+@keyframes dreamDrift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(28px, 18px) scale(1.08);
+  }
+}
+.animate-drift {
+  animation: dreamDrift 18s ease-in-out infinite;
+}
+@keyframes dreamTwinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+.animate-twinkle {
+  animation: dreamTwinkle 4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-drift,
+  .animate-twinkle,
+  .animate-float {
+    animation: none;
+  }
+}
