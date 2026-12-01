@@ -10,6 +10,17 @@ import { AskDreamyOverlay } from '@/components/dreamy/AskDreamyOverlay';
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isAskDreamy = pathname === '/ask-dreamy';
+  const isOnboarding = pathname?.startsWith('/onboarding');
+
+  if (isOnboarding) {
+    return (
+      <div className="min-h-screen flex flex-col bg-surface text-on-surface">
+        <main className="flex-1 w-full mx-auto">
+          {children}
+        </main>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen flex bg-surface text-on-surface">

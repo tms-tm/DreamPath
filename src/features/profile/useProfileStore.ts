@@ -12,10 +12,12 @@ export interface MinimalProfileState {
   favouriteSubjects: string[];
   activeCareerId: string;
   leaderboardOptIn: boolean;
+  isOnboarded: boolean;
 
   setActiveCareer: (careerId: string) => void;
   setAcademicProfile: (educationLevel: EducationLevel, favouriteSubjects: string[]) => void;
   setLeaderboardOptIn: (optIn: boolean) => void;
+  setIsOnboarded: (onboarded: boolean) => void;
   updateProfile: (
     updated: Partial<
       Pick<
@@ -26,6 +28,7 @@ export interface MinimalProfileState {
         | 'favouriteSubjects'
         | 'activeCareerId'
         | 'leaderboardOptIn'
+        | 'isOnboarded'
       >
     >
   ) => void;
@@ -40,6 +43,7 @@ export const useProfileStore = create<MinimalProfileState>()(
       favouriteSubjects: ['Mathematics', 'Computing & Tech'],
       activeCareerId: DEFAULT_CAREER_ID,
       leaderboardOptIn: false,
+      isOnboarded: false,
 
       setActiveCareer: (careerId) => {
         set({ activeCareerId: careerId });
@@ -57,6 +61,10 @@ export const useProfileStore = create<MinimalProfileState>()(
       setLeaderboardOptIn: (optIn) => {
         set({ leaderboardOptIn: optIn });
         void syncProfileToSupabase({ leaderboard_opt_in: optIn });
+      },
+
+      setIsOnboarded: (onboarded) => {
+        set({ isOnboarded: onboarded });
       },
 
       updateProfile: (updated) => {

@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { AlertTriangle, Trash2 } from 'lucide-react';
 import { Button, Modal } from '@/components/ui';
 import { signOutStudent } from '@/features/auth/authActions';
+import { useProfileStore } from '@/features/profile/useProfileStore';
 
 export interface DeleteAccountModalProps {
   open: boolean;
@@ -24,6 +25,7 @@ export function DeleteAccountModal({
 
   const clearLocalAndRedirect = async () => {
     await signOutStudent();
+    useProfileStore.getState().setIsOnboarded(false);
     if (typeof window !== 'undefined') {
       window.localStorage.removeItem('dreampath-user-state');
       window.localStorage.removeItem('dreampath-profile');

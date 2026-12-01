@@ -92,14 +92,15 @@ export function EntryView() {
     setSubmitting(false);
 
     loadDemoStudent();
+    updateProfile({
+      nickname: 'Demo Student',
+      avatarChar: 'D',
+      educationLevel: 'Form 2',
+      favouriteSubjects: ['Mathematics', 'Computing & Tech'],
+      leaderboardOptIn: false,
+      isOnboarded: true,
+    });
     if (!result.usedSupabase) {
-      updateProfile({
-        nickname: 'Demo Student',
-        avatarChar: 'D',
-        educationLevel: 'Form 2',
-        favouriteSubjects: ['Mathematics', 'Computing & Tech'],
-        leaderboardOptIn: false,
-      });
       updateProgressionProfile({
         name: 'Demo Student',
         handle: '@demostudent',

@@ -42,6 +42,7 @@ export default function SettingsPage() {
 
   const handleSignOut = async () => {
     await signOutStudent();
+    useProfileStore.getState().setIsOnboarded(false);
     router.push('/onboarding');
   };
 

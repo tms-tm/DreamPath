@@ -15,12 +15,14 @@ export function ConfirmView() {
   const { educationLevel, favouriteSubjects, selectedCareerId, resetQuizAnswers } =
     useOnboardingDraft();
   const { setActiveCareer: setProgressionCareer } = useProgressionStore();
-  const { activeCareerId, setActiveCareer, setAcademicProfile } = useProfileStore();
+  const { activeCareerId, setActiveCareer, setAcademicProfile, setIsOnboarded } =
+    useProfileStore();
 
   const chosenCareer =
     getCareerById(selectedCareerId ?? activeCareerId) ?? CAREERS[0];
 
   const handleLaunchDashboard = () => {
+    setIsOnboarded(true);
     setAcademicProfile(educationLevel, favouriteSubjects);
     setActiveCareer(chosenCareer.id);
     setProgressionCareer(chosenCareer.id);
