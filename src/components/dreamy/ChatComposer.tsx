@@ -41,7 +41,8 @@ export function ChatComposer({ chat, inputRef }: ChatComposerProps) {
           onChange={(e) => chat.setInputText(e.target.value)}
           placeholder={t.placeholder}
           aria-label={t.inputLabel}
-          className="w-full min-w-0 px-3 py-2 text-sm text-on-surface placeholder:text-outline bg-transparent outline-none"
+          // The box around this field shows focus, so the field draws no second outline.
+          className="w-full min-w-0 px-3 py-2 text-sm text-on-surface placeholder:text-outline bg-transparent outline-none focus-visible:outline-none!"
         />
         <button
           type="submit"

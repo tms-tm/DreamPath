@@ -12,7 +12,7 @@ const OPTIONS: { locale: Locale; short: string; name: string }[] = [
   { locale: "ms", short: "BM", name: "Bahasa Malaysia" },
 ];
 
-export function LanguageToggle() {
+export function LanguageToggle({ fullNames = false }: { fullNames?: boolean }) {
   const locale = useLocale();
   const setLocale = useSettingsStore((state) => state.setLocale);
 
@@ -22,7 +22,11 @@ export function LanguageToggle() {
   };
 
   return (
-    <div className="flex items-center gap-1" role="group" aria-label="Language / Bahasa">
+    <div
+      className={`flex flex-wrap items-center ${fullNames ? "gap-2" : "gap-1"}`}
+      role="group"
+      aria-label="Language / Bahasa"
+    >
       {OPTIONS.map((option) => (
         <Button
           key={option.locale}
@@ -32,7 +36,7 @@ export function LanguageToggle() {
           aria-label={option.name}
           onClick={() => choose(option.locale)}
         >
-          {option.short}
+          {fullNames ? option.name : option.short}
         </Button>
       ))}
     </div>

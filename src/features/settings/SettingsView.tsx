@@ -49,24 +49,24 @@ export function SettingsView() {
         <h2 className="text-base font-bold text-on-surface">{t.accessibilityTitle}</h2>
 
         <div className="divide-y divide-hairline">
-          <SettingRow Icon={Globe} label={t.language} hint={t.languageHint}>
-            <LanguageToggle />
+          <SettingRow Icon={Globe} tone="secondary" label={t.language} hint={t.languageHint}>
+            <LanguageToggle fullNames />
           </SettingRow>
-          <SettingRow Icon={Volume2} label={t.readAloud} hint={t.readAloudHint}>
+          <SettingRow Icon={Volume2} tone="primary" label={t.readAloud} hint={t.readAloudHint}>
             <Switch
               label={t.readAloud}
               checked={readAloudEnabled}
               onChange={(checked) => setSettings({ readAloudEnabled: checked })}
             />
           </SettingRow>
-          <SettingRow Icon={Music} label={t.soundEffects} hint={t.soundEffectsHint}>
+          <SettingRow Icon={Music} tone="tertiary" label={t.soundEffects} hint={t.soundEffectsHint}>
             <Switch
               label={t.soundEffects}
               checked={soundEffectsEnabled}
               onChange={(checked) => setSettings({ soundEffectsEnabled: checked })}
             />
           </SettingRow>
-          <SettingRow Icon={Wind} label={t.reduceMotion} hint={t.reduceMotionHint}>
+          <SettingRow Icon={Wind} tone="secondary" label={t.reduceMotion} hint={t.reduceMotionHint}>
             <Switch
               label={t.reduceMotion}
               checked={reduceMotion}

@@ -3,17 +3,26 @@ import type { LucideIcon } from "lucide-react";
 
 interface SettingRowProps {
   Icon: LucideIcon;
+  tone: keyof typeof TONES;
   label: string;
   hint: string;
   children: React.ReactNode;
 }
 
+const TONES = {
+  primary: "bg-primary-container text-on-primary-fixed",
+  secondary: "bg-secondary-container text-on-secondary-fixed",
+  tertiary: "bg-tertiary-container text-on-surface",
+};
+
 /** One line of the settings list: icon, name, explanation and a control. */
-export function SettingRow({ Icon, label, hint, children }: SettingRowProps) {
+export function SettingRow({ Icon, tone, label, hint, children }: SettingRowProps) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 py-3.5">
       <div className="flex items-center gap-3.5 min-w-0 flex-1 basis-48">
-        <div className="w-9 h-9 rounded-lg bg-primary-container text-on-primary-fixed flex items-center justify-center shrink-0">
+        <div
+          className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${TONES[tone]}`}
+        >
           <Icon className="w-5 h-5" aria-hidden="true" />
         </div>
         <div className="min-w-0">
