@@ -7,8 +7,10 @@ export interface ResumeFields {
   school: string;
   email: string;
   phone: string;
+  location: string;
   summary: string;
   education: string;
+  gradYear: string;
   achievements: string;
   activities: string;
   languages: string;
@@ -36,9 +38,11 @@ export const RESUME_PERSONAS: Record<PersonaId, Record<Locale, ResumeFields>> = 
       school: "SMK Contoh DreamPath (sample school)",
       email: "demo.student@dreampath.example",
       phone: "000-000 0000",
+      location: "Kuala Lumpur, Malaysia",
       summary:
         "Curious student who enjoys solving problems and building small projects. Learning how technology can help people in my community.",
       education: "Form 2, lower secondary (2026)",
+      gradYear: "2029",
       achievements: "Built a simple quiz web page for a class project\nClass prefect, 2026",
       activities: "Computer Club member\nBadminton",
       languages: "Bahasa Malaysia\nEnglish",
@@ -49,9 +53,11 @@ export const RESUME_PERSONAS: Record<PersonaId, Record<Locale, ResumeFields>> = 
       school: "SMK Contoh DreamPath (sekolah contoh)",
       email: "demo.student@dreampath.example",
       phone: "000-000 0000",
+      location: "Kuala Lumpur, Malaysia",
       summary:
         "Pelajar yang suka menyelesaikan masalah dan membina projek kecil. Sedang belajar bagaimana teknologi boleh membantu komuniti saya.",
       education: "Tingkatan 2, menengah rendah (2026)",
+      gradYear: "2029",
       achievements: "Membina laman web kuiz ringkas untuk projek kelas\nPengawas kelas, 2026",
       activities: "Ahli Kelab Komputer\nBadminton",
       languages: "Bahasa Malaysia\nBahasa Inggeris",
@@ -64,9 +70,11 @@ export const RESUME_PERSONAS: Record<PersonaId, Record<Locale, ResumeFields>> = 
       school: "SMK Contoh DreamPath (sample school)",
       email: "tester.form1@dreampath.example",
       phone: "000-000 0001",
+      location: "Kuala Lumpur, Malaysia",
       summary:
         "Caring student who likes Science and helping others. Keen to learn how nurses look after patients.",
       education: "Form 1, lower secondary (2026)",
+      gradYear: "2030",
       achievements: "Completed a basic first aid awareness talk\nScience fair participant",
       activities: "Red Crescent Society\nChoir",
       languages: "Bahasa Malaysia\nEnglish\nMandarin",
@@ -77,9 +85,11 @@ export const RESUME_PERSONAS: Record<PersonaId, Record<Locale, ResumeFields>> = 
       school: "SMK Contoh DreamPath (sekolah contoh)",
       email: "tester.form1@dreampath.example",
       phone: "000-000 0001",
+      location: "Kuala Lumpur, Malaysia",
       summary:
         "Pelajar prihatin yang suka Sains dan membantu orang lain. Ingin belajar cara jururawat menjaga pesakit.",
       education: "Tingkatan 1, menengah rendah (2026)",
+      gradYear: "2030",
       achievements: "Menghadiri ceramah asas pertolongan cemas\nPeserta pesta sains",
       activities: "Persatuan Bulan Sabit Merah\nKoir",
       languages: "Bahasa Malaysia\nBahasa Inggeris\nBahasa Mandarin",
@@ -92,9 +102,11 @@ export const RESUME_PERSONAS: Record<PersonaId, Record<Locale, ResumeFields>> = 
       school: "SMK Contoh DreamPath (sample school)",
       email: "tester.form2@dreampath.example",
       phone: "000-000 0002",
+      location: "Kuala Lumpur, Malaysia",
       summary:
         "Enjoys Mathematics and computing, and likes finding out why something does not work.",
       education: "Form 2, lower secondary (2026)",
+      gradYear: "2029",
       achievements: "Made a small game in a coding workshop\nMathematics quiz team member",
       activities: "Robotics Club\nFutsal",
       languages: "Bahasa Malaysia\nEnglish",
@@ -105,9 +117,11 @@ export const RESUME_PERSONAS: Record<PersonaId, Record<Locale, ResumeFields>> = 
       school: "SMK Contoh DreamPath (sekolah contoh)",
       email: "tester.form2@dreampath.example",
       phone: "000-000 0002",
+      location: "Kuala Lumpur, Malaysia",
       summary:
         "Gemar Matematik dan pengkomputeran, serta suka mencari punca sesuatu tidak berfungsi.",
       education: "Tingkatan 2, menengah rendah (2026)",
+      gradYear: "2029",
       achievements:
         "Menghasilkan permainan kecil dalam bengkel pengaturcaraan\nAhli pasukan kuiz Matematik",
       activities: "Kelab Robotik\nFutsal",
@@ -121,9 +135,11 @@ export const RESUME_PERSONAS: Record<PersonaId, Record<Locale, ResumeFields>> = 
       school: "SMK Contoh DreamPath (sample school)",
       email: "tester.form3@dreampath.example",
       phone: "000-000 0003",
+      location: "Kuala Lumpur, Malaysia",
       summary:
         "Organised student who enjoys charts, art and business ideas. Preparing to choose a Form 4 stream.",
       education: "Form 3, lower secondary (2026)",
+      gradYear: "2028",
       achievements: "Treasurer for a class fundraising stall\nDesigned posters for school events",
       activities: "Entrepreneur Club\nNetball",
       languages: "Bahasa Malaysia\nEnglish\nTamil",
@@ -134,9 +150,11 @@ export const RESUME_PERSONAS: Record<PersonaId, Record<Locale, ResumeFields>> = 
       school: "SMK Contoh DreamPath (sekolah contoh)",
       email: "tester.form3@dreampath.example",
       phone: "000-000 0003",
+      location: "Kuala Lumpur, Malaysia",
       summary:
         "Pelajar teratur yang suka carta, seni dan idea perniagaan. Sedang bersiap memilih aliran Tingkatan 4.",
       education: "Tingkatan 3, menengah rendah (2026)",
+      gradYear: "2028",
       achievements: "Bendahari gerai kutipan dana kelas\nMereka poster untuk acara sekolah",
       activities: "Kelab Usahawan\nBola jaring",
       languages: "Bahasa Malaysia\nBahasa Inggeris\nBahasa Tamil",

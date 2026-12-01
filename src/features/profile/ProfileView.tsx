@@ -48,7 +48,7 @@ export function ProfileView() {
   const levelPct = Math.round((xpIntoLevel / XP_PER_LEVEL) * 100);
 
   return (
-    <div className="max-w-6xl mx-auto w-full sm:py-6 sm:px-6 pb-24 flex flex-col gap-7 animate-fade-in">
+    <div className="max-w-6xl mx-auto w-full py-6 px-4 sm:px-6 pb-24 flex flex-col gap-7 animate-fade-in">
       <PageHeader
         eyebrow={`${shellCopy[locale].tier} (${shared.formLevels[educationLevel]}) · ${shared.level} ${profile.currentLevel}`}
         title={nickname}

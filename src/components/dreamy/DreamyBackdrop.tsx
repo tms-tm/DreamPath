@@ -22,8 +22,6 @@ export function DreamyBackdrop() {
     resize();
     window.addEventListener("resize", resize);
 
-    const starColour = getComputedStyle(canvas).getPropertyValue("--outline").trim();
-
     // Subtle twinkling stars
     const stars: Array<{ x: number; y: number; r: number; phase: number; speed: number }> = [];
     for (let i = 0; i < 40; i++) {
@@ -43,7 +41,7 @@ export function DreamyBackdrop() {
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
       // Draw subtle twinkling pastel sparkles
-      ctx.fillStyle = starColour;
+      ctx.fillStyle = getComputedStyle(canvas).getPropertyValue("--color-backdrop-1");
       stars.forEach((s) => {
         const opacity = 0.12 + 0.3 * Math.pow(0.5 + 0.5 * Math.sin(s.phase + clock * s.speed), 2);
         ctx.globalAlpha = opacity;
@@ -64,7 +62,7 @@ export function DreamyBackdrop() {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden z-0 select-none">
       {/* Top Ambient Pastel Glow */}
-      <div className="absolute top-0 left-0 right-0 h-96 bg-gradient-to-b from-primary-container/40 via-primary-container/10 to-transparent" />
+      <div className="absolute top-0 left-0 right-0 h-96 bg-gradient-to-b from-backdrop-2/40 via-backdrop-2/12 to-transparent" />
 
       {/* Particle Canvas */}
       <canvas
@@ -85,20 +83,21 @@ export function DreamyBackdrop() {
           {/* Back hill */}
           <path
             d="M-80 260 Q 220 80, 560 210 T 1180 180 Q 1340 140, 1520 260 Z"
-            className="fill-primary-container/50"
+            fill="var(--color-backdrop-3)"
           />
           {/* Left main taller hill */}
-          <path d="M-40 260 Q 140 30, 420 260 Z" className="fill-primary-container/70" />
+          <path d="M-40 260 Q 140 30, 420 260 Z" fill="var(--color-backdrop-4)" />
           {/* Secondary foreground rolling curve */}
           <path
             d="M360 260 Q 720 170, 1080 240 Q 1280 190, 1500 260 Z"
-            className="fill-primary-container/40"
+            fill="var(--color-backdrop-3)"
+            opacity="0.85"
           />
 
           {/* Winding dotted path to summit flag on left hill (summit around x=140, y=98) */}
           <path
             d="M 40 260 C 70 210, 80 190, 110 170 C 135 155, 115 130, 140 98"
-            className="stroke-inverse-primary"
+            stroke="var(--color-backdrop-5)"
             strokeWidth="2.5"
             strokeDasharray="4 6"
             fill="none"
@@ -110,11 +109,11 @@ export function DreamyBackdrop() {
             y1="98"
             x2="140"
             y2="76"
-            className="stroke-inverse-primary"
+            stroke="var(--color-backdrop-5)"
             strokeWidth="2"
             strokeLinecap="round"
           />
-          <path d="M 140 76 L 154 82 L 140 88 Z" className="fill-tertiary-fixed-dim" />
+          <path d="M 140 76 L 154 82 L 140 88 Z" fill="var(--color-backdrop-6)" />
         </svg>
       </div>
     </div>

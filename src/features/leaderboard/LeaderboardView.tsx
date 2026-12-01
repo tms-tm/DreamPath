@@ -1,18 +1,18 @@
 "use client";
 
 import React, { useState } from "react";
-import { ChevronDown, Info, Trophy, Wallet } from "lucide-react";
+import { Trophy, Wallet } from "lucide-react";
 import { Badge, Button, Card, PageHeader } from "@/components/ui";
-import { CAREERS } from "@/content/careers";
+import { CAREERS, getCareerById } from "@/content/careers";
 import { copy as leaderboardCopy } from "@/content/i18n/sections/leaderboard";
 import { copy as sharedCopy } from "@/content/i18n/sections/shared";
 import { LEADERBOARD_ENTRIES } from "@/data/leaderboard";
-import { LeaderboardTable } from "@/features/leaderboard/LeaderboardTable";
 import { rankEntries } from "@/features/leaderboard/ranking";
 import { useRemoteLeaderboard } from "@/features/leaderboard/useRemoteLeaderboard";
 import { useProfileStore } from "@/features/profile/useProfileStore";
 import { useProgressionStore } from "@/features/progression/useProgressionStore";
 import { getDictionary } from "@/lib/i18n";
+import { useHydrated } from "@/lib/useHydrated";
 import { useLocale } from "@/lib/useLocale";
 
 export function LeaderboardView() {
@@ -20,6 +20,7 @@ export function LeaderboardView() {
   const { nickname, avatarChar, activeCareerId, leaderboardOptIn } = useProfileStore();
   const [selectedCareerId, setSelectedCareerId] = useState("all");
   const remoteEntries = useRemoteLeaderboard(leaderboardOptIn);
+  const hydrated = useHydrated();
   const locale = useLocale();
   const t = leaderboardCopy[locale];
   const shared = sharedCopy[locale];
@@ -38,108 +39,134 @@ export function LeaderboardView() {
     optedIn: leaderboardOptIn,
     careerId: selectedCareerId,
   });
-
-  const isSample = remoteEntries === null;
   const userRank = rankedEntries.findIndex((e) => e.isCurrentUser) + 1;
-  const isPrivate = !isSample && !leaderboardOptIn;
-  const rankLabel = userRank > 0 ? `#${userRank}` : isPrivate ? t.privateRank : t.notInList;
-  const hasOtherPlayers = rankedEntries.some((entry) => !entry.isCurrentUser);
+  const rankLabel = userRank > 0 ? `#${userRank}` : t.privateRank;
+
+  // Saved progress only exists in the browser.
+  if (!hydrated) return null;
 
   return (
-    <div className="flex flex-col w-full min-w-0 gap-7 animate-fade-in max-w-7xl mx-auto pb-12">
+    <div className="flex flex-col w-full gap-7 animate-fade-in max-w-7xl mx-auto pb-12">
       <PageHeader
         eyebrow={t.eyebrow}
         title={dict.pageTitle}
         subtitle={t.subtitle(CAREERS.length)}
       />
 
-      <div className="flex items-start gap-2.5 p-4 rounded-2xl bg-sunshine-container text-on-sunshine-container text-xs font-semibold">
-        <Info className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
-        <div className="space-y-1">
-          <p>{isSample ? t.sampleNote : t.liveNote}</p>
-          {!leaderboardOptIn && <p>{isSample ? t.privateNote : dict.optInHint}</p>}
-        </div>
-      </div>
-
       {/* Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <Card className="p-5 flex items-center justify-between gap-3">
+        <Card className="p-5 flex items-center justify-between">
           <div>
             <span className="text-[11px] font-bold text-on-surface-variant uppercase tracking-wide">
               {t.yourRank}
             </span>
             <p className="text-2xl font-bold text-on-surface mt-0.5">{rankLabel}</p>
           </div>
-          <div className="w-11 h-11 rounded-xl bg-primary-container text-on-primary-fixed flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-xl bg-primary-container text-on-primary-fixed flex items-center justify-center">
             <Trophy className="w-5 h-5" aria-hidden="true" />
           </div>
         </Card>
 
-        <Card className="p-5 flex items-center justify-between gap-3">
-          <div className="space-y-1">
+        <Card className="p-5 flex items-center justify-between">
+          <div>
             <span className="text-[11px] font-bold text-on-surface-variant uppercase tracking-wide">
               {t.virtualSalary}
             </span>
-            <p className="text-2xl font-bold text-secondary">
-              RM {simulatedSalary.toLocaleString("en-MY")}{" "}
+            <p className="text-2xl font-bold text-secondary mt-0.5">
+              RM {simulatedSalary.toLocaleString()}{" "}
               <span className="text-xs font-normal text-on-surface-variant">{shared.perMonth}</span>
             </p>
-            <Badge variant="sage">{shared.estimatedMy}</Badge>
           </div>
-          <div className="w-11 h-11 rounded-xl bg-secondary-container text-on-secondary-fixed flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-xl bg-secondary-container text-on-secondary-fixed flex items-center justify-center">
             <Wallet className="w-5 h-5" aria-hidden="true" />
           </div>
         </Card>
 
-        <Card className="p-5">
-          <span className="text-[11px] font-bold text-on-surface-variant uppercase tracking-wide">
-            {t.totalXp}
-          </span>
-          <p className="text-2xl font-bold text-on-surface mt-0.5">
-            {totalXp.toLocaleString("en-MY")} XP
-          </p>
+        <Card className="p-5 flex items-center justify-between">
+          <div>
+            <span className="text-[11px] font-bold text-on-surface-variant uppercase tracking-wide">
+              {t.totalXp}
+            </span>
+            <p className="text-2xl font-bold text-on-surface mt-0.5">
+              {totalXp.toLocaleString()} XP
+            </p>
+          </div>
+          <Badge variant="sunshine">{shared.estimatedMy}</Badge>
         </Card>
       </div>
 
-      {/* Career Filter */}
-      <div className="flex flex-col gap-1.5 sm:max-w-md">
-        <label htmlFor="leaderboard-career" className="text-xs font-bold text-on-surface">
-          {t.filterLabel}
-        </label>
-        <div className="relative">
-          <select
-            id="leaderboard-career"
-            value={selectedCareerId}
-            onChange={(e) => setSelectedCareerId(e.target.value)}
-            className="appearance-none w-full truncate min-h-[44px] pl-4 pr-10 py-2 rounded-xl border border-hairline bg-surface-container-lowest text-sm font-semibold text-on-surface hover:border-outline cursor-pointer"
+      {/* Career Filter Pills */}
+      <div className="flex flex-wrap gap-2">
+        <Button
+          size="sm"
+          variant={selectedCareerId === "all" ? "primary" : "secondary"}
+          onClick={() => setSelectedCareerId("all")}
+        >
+          {dict.allCareers}
+        </Button>
+        {CAREERS.map((career) => (
+          <Button
+            key={career.id}
+            size="sm"
+            variant={selectedCareerId === career.id ? "primary" : "secondary"}
+            onClick={() => setSelectedCareerId(career.id)}
           >
-            <option value="all">{dict.allCareers}</option>
-            {CAREERS.map((career) => (
-              <option key={career.id} value={career.id}>
-                {career.i18n[locale].title}
-              </option>
-            ))}
-          </select>
-          <ChevronDown
-            className="w-4 h-4 text-on-surface-variant absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"
-            aria-hidden="true"
-          />
-        </div>
+            {career.i18n[locale].title}
+          </Button>
+        ))}
       </div>
 
-      {selectedCareerId !== "all" && !hasOtherPlayers && (
-        <Card className="flex flex-col items-center text-center gap-3">
-          <h2 className="text-base font-bold text-on-surface">{t.emptyTitle}</h2>
-          <p className="text-xs text-on-surface-variant">{t.emptyHint}</p>
-          <Button size="sm" variant="secondary" onClick={() => setSelectedCareerId("all")}>
-            {t.showAll}
-          </Button>
-        </Card>
-      )}
-
-      {rankedEntries.length > 0 && (
-        <LeaderboardTable entries={rankedEntries} locale={locale} isSample={isSample} />
-      )}
+      {/* Leaderboard Table */}
+      <Card padding="none" className="overflow-hidden">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="border-b border-hairline bg-surface-container-low text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">
+                <th className="py-3.5 px-5">{dict.rankHeader}</th>
+                <th className="py-3.5 px-5">{dict.playerHeader}</th>
+                <th className="py-3.5 px-5">{dict.careerHeader}</th>
+                <th className="py-3.5 px-5 text-right">{dict.xpHeader}</th>
+                <th className="py-3.5 px-5 text-right">{dict.salaryHeader}</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-hairline text-sm">
+              {rankedEntries.map((entry, idx) => {
+                const career = getCareerById(entry.activeCareerId);
+                return (
+                  <tr
+                    key={`${entry.username}-${idx}`}
+                    className={
+                      entry.isCurrentUser
+                        ? "bg-primary-container/35 font-semibold"
+                        : "hover:bg-surface-container-low/60 transition-colors"
+                    }
+                  >
+                    <td className="py-3.5 px-5 font-bold text-on-surface">#{idx + 1}</td>
+                    <td className="py-3.5 px-5">
+                      <div className="flex items-center gap-3">
+                        <div className="w-8 h-8 rounded-full bg-primary-fixed text-on-primary-fixed font-bold text-xs flex items-center justify-center shrink-0">
+                          {entry.avatarChar}
+                        </div>
+                        <span className="text-on-surface">{entry.username}</span>
+                        {entry.isCurrentUser && <Badge variant="sky">{dict.youBadge}</Badge>}
+                      </div>
+                    </td>
+                    <td className="py-3.5 px-5 text-on-surface-variant">
+                      {career?.i18n[locale].title ?? entry.activeCareerId}
+                    </td>
+                    <td className="py-3.5 px-5 text-right font-bold text-on-surface">
+                      {entry.totalXp.toLocaleString()} XP
+                    </td>
+                    <td className="py-3.5 px-5 text-right font-bold text-secondary">
+                      RM {entry.simulatedSalary.toLocaleString()} {shared.perMonth}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </Card>
     </div>
   );
 }

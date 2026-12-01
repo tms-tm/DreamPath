@@ -53,7 +53,7 @@ export function Modal({ open, onClose, title, description, children, className }
 
   return (
     <div
-      className="fixed inset-0 z-[60]flex items-center justify-center bg-on-surface/40 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-on-surface/40 p-4 backdrop-blur-xs"
       onClick={onClose}
       role="presentation"
     >

@@ -213,7 +213,7 @@ Source: Edstellar / JobStreet MY / BNM / MOH / PIKOM 2025–2026. The dataset ci
 
 ## 10. UI Rules
 
-- **Single Design System (`DESIGN.md`):** Light theme first (`#fbf9f2` warm oat canvas, `#ffffff` cards, `#e8e5dc` hairlines, `#cfe2fa` sky primary, `#d3e8da` sage secondary, `#1b1c18` ink). **Strictly no clinical blue** (`#2563EB`, `#F1F5F9`) and no leftover dark-mode pages.
+- **Single Design System (`DESIGN.md`):** Light theme first (`#fbf9f2` warm oat canvas, `#ffffff` cards, `#e8e5dc` hairlines, `#cfe2fa` sky primary, `#d3e8da` sage secondary, `#1b1c18` ink). **No clinical blue** (`#2563EB`, `#F1F5F9`) and no leftover dark-mode pages, except that the owner keeps the original designs of `/resume-builder` and `/notifications`, including their blue and slate colours.
 - **Tokens Only & One Component Set:** All shared controls live in `src/components/ui/` using CSS/Tailwind theme tokens — no inline ad-hoc hex colors in pages.
 - **Layout & Typography:** `Plus Jakarta Sans` (`font-sans`), progressive rounding (`rounded-xl`–`rounded-3xl`), fixed 5-item sidebar (`Home`, `Explore Careers`, `Practice`, `Leaderboard`, `Profile` + bottom `Settings`), floating Ask Dreamy mascot/drawer.
 

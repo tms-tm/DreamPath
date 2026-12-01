@@ -13,6 +13,8 @@ interface NotificationsCopy {
   all: string;
   unread: string;
   newBadge: string;
+  readBadge: string;
+  categories: Record<"learn" | "scenario" | "progress", string>;
   markAllRead: string;
   emptyAll: string;
   emptyUnread: string;
@@ -24,11 +26,17 @@ interface NotificationsCopy {
 
 export const copy: Record<Locale, NotificationsCopy> = {
   en: {
-    title: "Notifications",
+    title: "Notification Center",
     subtitle: "Alerts based on your own progress in DreamPath.",
-    all: "All",
+    all: "All Alerts",
     unread: "Unread",
     newBadge: "New",
+    readBadge: "Read",
+    categories: {
+      learn: "Lessons & Quizzes",
+      scenario: "Simulations",
+      progress: "Progress",
+    },
     markAllRead: "Mark all as read",
     emptyAll: "No notifications right now. Come back after your next activity.",
     emptyUnread: "You have read everything.",
@@ -77,6 +85,12 @@ export const copy: Record<Locale, NotificationsCopy> = {
     all: "Semua",
     unread: "Belum dibaca",
     newBadge: "Baharu",
+    readBadge: "Sudah dibaca",
+    categories: {
+      learn: "Pelajaran & Kuiz",
+      scenario: "Simulasi",
+      progress: "Kemajuan",
+    },
     markAllRead: "Tanda semua sudah dibaca",
     emptyAll: "Tiada pemberitahuan buat masa ini. Datang semula selepas aktiviti seterusnya.",
     emptyUnread: "Anda sudah membaca semuanya.",

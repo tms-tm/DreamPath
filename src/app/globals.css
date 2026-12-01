@@ -197,6 +197,54 @@ textarea:focus-visible {
   background: var(--outline-variant);
 }
 
+/* Custom styling for sleek range sliders matching Stitch */
+input[type="range"].custom-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  height: 20px;
+}
+input[type="range"].custom-slider:focus {
+  outline: none;
+}
+input[type="range"].custom-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--track-bg, var(--surface-container-high));
+}
+input[type="range"].custom-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 18px;
+  width: 18px;
+  border-radius: 50%;
+  background: var(--surface-container-lowest);
+  border: 2.5px solid var(--primary);
+  box-shadow: var(--shadow-soft);
+  margin-top: -6px;
+  transition:
+    transform 0.1s ease,
+    box-shadow 0.1s ease;
+}
+input[type="range"].custom-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  box-shadow: var(--shadow-card);
+}
+input[type="range"].custom-slider::-moz-range-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--track-bg, var(--surface-container-high));
+}
+input[type="range"].custom-slider::-moz-range-thumb {
+  height: 18px;
+  width: 18px;
+  border-radius: 50%;
+  background: var(--surface-container-lowest);
+  border: 2.5px solid var(--primary);
+  box-shadow: var(--shadow-soft);
+}
+
 /* Subtle orbit float animation */
 @keyframes subtleFloat {
   0%,
@@ -261,6 +309,10 @@ textarea:focus-visible {
     inset: 0 0 auto 0;
     border: 0;
     padding: 0;
+    box-shadow: none;
+    max-width: none;
+    zoom: 1 !important;
+    print-color-adjust: exact;
   }
 }
 
@@ -271,4 +323,35 @@ html[data-reduce-motion="true"] *::after {
   animation: none !important;
   transition: none !important;
   scroll-behavior: auto !important;
+}
+
+/* Colours of the Notification Center and the Ask Dreamy backdrop */
+@theme {
+  --color-notice-ink: #16212d;
+  --color-notice-muted: #6c7787;
+  --color-notice-action: #5b6776;
+  --color-notice-body: #5b6776;
+  --color-notice-time: #7d8898;
+  --color-notice-line: #e4dfd5;
+  --color-notice-line-hover: #d1c9bc;
+  --color-notice-tab: #c5dcfa;
+  --color-notice-tab-ink: #1e3a8a;
+  --color-notice-tab-line: #e3dfc8;
+  --color-notice-tab-text: #475569;
+  --color-notice-dot: #3b82f6;
+  --color-notice-blue: #2563eb;
+  --color-notice-blue-bg: #dcebfe;
+  --color-notice-amber: #b45309;
+  --color-notice-amber-bg: #fef3c7;
+  --color-notice-green: #15803d;
+  --color-notice-green-bg: #dcfce7;
+  --color-notice-button: #1b2531;
+  --color-notice-button-hover: #2b384a;
+  --color-notice-button-line: #cbd5e1;
+  --color-backdrop-1: #94a3b8;
+  --color-backdrop-2: #cfe2fa;
+  --color-backdrop-3: #e6eef7;
+  --color-backdrop-4: #dce7f3;
+  --color-backdrop-5: #9db4d6;
+  --color-backdrop-6: #f472b6;
 }
