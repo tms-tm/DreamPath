@@ -1,7 +1,7 @@
 import { DEFAULT_CAREER_ID, getCareerById } from "@/content/careers";
 import { createSupabaseBrowserClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import { computeSimulatedSalary } from "@/features/progression/math";
-import { hydrateFromSupabase } from "@/features/progression/sync";
+import { hydrateFromSupabase, keepChosenLanguage } from "@/features/progression/sync";
 import type { Locale } from "@/content/schemas";
 
 /** Why a sign-in or sign-up failed. Screens turn these into text in the student's language. */
@@ -152,6 +152,7 @@ export async function signInStudent(params: {
     return { ok: true, usedSupabase: false };
   }
 
+  keepChosenLanguage();
   try {
     const { data, error } = await supabase.auth.signInWithPassword({
       email: params.email.trim(),
@@ -190,6 +191,7 @@ export async function signInDemoStudent(): Promise<AuthActionResult> {
     return { ok: true, usedSupabase: false };
   }
 
+  keepChosenLanguage();
   try {
     const { data, error } = await supabase.auth.signInWithPassword({
       email: DEMO_EMAIL,

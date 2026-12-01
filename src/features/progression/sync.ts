@@ -90,6 +90,16 @@ export async function syncProgressToSupabase(payload: {
   }
 }
 
+let deviceLanguageWins = false;
+
+/**
+ * Call before signing in from a screen with a language switch: whichever load runs first then keeps
+ * the language the student is reading, and saves it to the account.
+ */
+export function keepChosenLanguage(): void {
+  deviceLanguageWins = true;
+}
+
 /** Accounts already loaded, or loading, since the page opened. */
 const loads = new Map<string, Promise<boolean>>();
 
@@ -239,7 +249,7 @@ async function loadAccount(userId: string, keepLocale: boolean): Promise<boolean
   }));
   setDataOwner(userId);
 
-  if (keepLocale) {
+  if (keepLocale || deviceLanguageWins) {
     // The student has just chosen a language on screen; keep it and save it to the account.
     void syncProfileToSupabase({ locale: useSettingsStore.getState().locale });
   } else if (profileRow.locale === "en" || profileRow.locale === "ms") {

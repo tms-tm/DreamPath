@@ -1,14 +1,15 @@
 "use client";
 
 import React, { useLayoutEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight, ShieldCheck, Sparkles, UserCheck } from "lucide-react";
 import { Button, Card } from "@/components/ui";
 import { copy, type OnboardingErrorCode } from "@/content/i18n/sections/onboarding";
-import { signInDemoStudent, signInStudent, signUpStudent } from "@/features/auth/authActions";
+import { signInStudent, signUpStudent } from "@/features/auth/authActions";
 import { resolveAcademicProfile } from "@/features/onboarding/draftLogic";
 import { OnboardingShell } from "@/features/onboarding/OnboardingShell";
 import { resetStudentStores } from "@/features/onboarding/resetStudentStores";
+import { useDemoEntry } from "@/features/onboarding/useDemoEntry";
 import { useOnboardingDraft } from "@/features/onboarding/useOnboardingDraft";
 import { useProfileStore } from "@/features/profile/useProfileStore";
 import { hydrateFromSupabase, resetAccountLoads } from "@/features/progression/sync";
@@ -21,11 +22,16 @@ export function EntryView() {
   const locale = useLocale();
   const t = copy[locale].entry;
   const errors = copy[locale].errors;
-  const { setAuthDraft, setAcademicProfile, loadDemoStudent, resetDraft } = useOnboardingDraft();
+  const { setAuthDraft, setAcademicProfile, resetDraft } = useOnboardingDraft();
   const { updateProfile: updateProgressionProfile } = useProgressionStore();
   const { updateProfile } = useProfileStore();
 
-  const [tab, setTab] = useState<"signin" | "register">("register");
+  const demo = useDemoEntry();
+  const { setError: setDemoError } = demo;
+  // "Sign In" on the landing page arrives with ?mode=signin; a tab the student picks wins.
+  const requestedTab = useSearchParams().get("mode") === "signin" ? "signin" : "register";
+  const [chosenTab, setTab] = useState<"signin" | "register" | null>(null);
+  const tab = chosenTab ?? requestedTab;
   const [nickname, setNickname] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -37,7 +43,8 @@ export function EntryView() {
   // next person on a shared device never finds an earlier student's details or password.
   useLayoutEffect(
     () => () => {
-      setTab("register");
+      setTab(null);
+      setDemoError(null);
       setNickname("");
       setEmail("");
       setPassword("");
@@ -45,7 +52,7 @@ export function EntryView() {
       setSubmitting(false);
       setError(null);
     },
-    []
+    [setDemoError]
   );
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -135,36 +142,6 @@ export function EntryView() {
       updateProgressionProfile({ name, avatarChar });
     }
     router.push("/onboarding/profile");
-  };
-
-  const handleDemoStudent = async () => {
-    setSubmitting(true);
-    setError(null);
-    const result = await signInDemoStudent();
-    setSubmitting(false);
-
-    if (!result.ok) {
-      setError(result.errorCode ?? "unknown");
-      return;
-    }
-
-    loadDemoStudent();
-    updateProfile({
-      nickname: "Demo Student",
-      avatarChar: "D",
-      educationLevel: "Form 2",
-      favouriteSubjects: ["Mathematics", "Computing & Tech"],
-      leaderboardOptIn: false,
-      isOnboarded: true,
-    });
-    if (!result.usedSupabase) {
-      updateProgressionProfile({
-        name: "Demo Student",
-        handle: "@demostudent",
-        avatarChar: "D",
-      });
-    }
-    router.push("/onboarding/invite");
   };
 
   return (
@@ -264,17 +241,17 @@ export function EntryView() {
             </label>
           )}
 
-          {error && (
+          {(error ?? demo.error) && (
             <p
               role="alert"
               className="text-xs font-semibold text-error bg-error-container px-3 py-2 rounded-lg"
             >
-              {errors[error]}
+              {errors[(error ?? demo.error)!]}
             </p>
           )}
 
           <div className="flex flex-col sm:flex-row gap-3 pt-2">
-            <Button type="submit" disabled={submitting} className="flex-1">
+            <Button type="submit" disabled={submitting || demo.submitting} className="flex-1">
               <span>{submitting ? t.pleaseWait : tab === "register" ? t.continue : t.signIn}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Button>
@@ -282,8 +259,8 @@ export function EntryView() {
             <Button
               type="button"
               variant="secondary"
-              disabled={submitting}
-              onClick={handleDemoStudent}
+              disabled={submitting || demo.submitting}
+              onClick={demo.startDemo}
               className="flex-1"
             >
               <UserCheck className="w-4 h-4" aria-hidden="true" />

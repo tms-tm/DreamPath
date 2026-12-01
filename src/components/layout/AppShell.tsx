@@ -6,6 +6,7 @@ import { Sidebar } from "@/components/layout/Sidebar";
 import { Header } from "@/components/layout/Header";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { AskDreamyOverlay } from "@/components/dreamy/AskDreamyOverlay";
+import { useIsFirstVisit } from "@/features/auth/useIsFirstVisit";
 import { useSettingsStore } from "@/features/settings/useSettingsStore";
 import { useLocale } from "@/lib/useLocale";
 
@@ -14,6 +15,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const isAskDreamy = pathname === "/ask-dreamy";
   const isOnboarding = pathname?.startsWith("/onboarding");
   const locale = useLocale();
+  // The landing page has its own top bar, so the home address drops the app frame for it.
+  const isLandingHome = useIsFirstVisit() !== false && pathname === "/";
   const reduceMotion = useSettingsStore((state) => state.reduceMotion);
 
   useEffect(() => {
@@ -21,7 +24,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     document.documentElement.dataset.reduceMotion = String(reduceMotion);
   }, [locale, reduceMotion]);
 
-  if (isOnboarding) {
+  if (isOnboarding || isLandingHome) {
     return (
       <div className="min-h-screen flex flex-col bg-surface text-on-surface">
         <main className="flex-1 w-full mx-auto">{children}</main>

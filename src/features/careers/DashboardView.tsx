@@ -1,8 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import {
   ArrowRight,
   Award,
@@ -21,8 +19,9 @@ import { Badge, Button, Card, ProgressBar, type BadgeProps } from "@/components/
 import { CAREERS, getCareerById } from "@/content/careers";
 import { copy } from "@/content/i18n/sections/dashboard";
 import { copy as sharedCopy } from "@/content/i18n/sections/shared";
+import { useIsFirstVisit } from "@/features/auth/useIsFirstVisit";
 import { useSession } from "@/features/auth/useSession";
-import { useProfileStore } from "@/features/profile/useProfileStore";
+import { LandingView } from "@/features/onboarding/LandingView";
 import {
   ACTIVITY_KINDS,
   activityHref,
@@ -36,7 +35,6 @@ import { useProgressionStore } from "@/features/progression/useProgressionStore"
 import { useScreenLocale } from "@/features/progression/useScreenLocale";
 import { useSettingsStore } from "@/features/settings/useSettingsStore";
 import { getDictionary } from "@/lib/i18n";
-import { useHydrated } from "@/lib/useHydrated";
 import { useLocale } from "@/lib/useLocale";
 import { playSound } from "@/utils/sound";
 
@@ -61,25 +59,17 @@ export function DashboardLoading() {
   );
 }
 
-/** The home screen: first-time visitors go to onboarding, everyone else sees the dashboard. */
+/** The home screen: first-time visitors see the landing page, everyone else the dashboard. */
 export function HomeView() {
-  const router = useRouter();
-  const { isOnboarded } = useProfileStore();
-  const { isAuthenticated, isLoading } = useSession();
-  const hydrated = useHydrated();
+  const isFirstVisit = useIsFirstVisit();
 
-  useEffect(() => {
-    if (!hydrated || isLoading) return;
+  if (isFirstVisit === null) return <DashboardLoading />;
+  return isFirstVisit ? <LandingView /> : <SyncedDashboard />;
+}
 
-    if (!isOnboarded && !isAuthenticated) {
-      router.replace("/onboarding");
-    }
-  }, [hydrated, isLoading, isOnboarded, isAuthenticated, router]);
-
-  if (!hydrated || isLoading || (!isOnboarded && !isAuthenticated)) {
-    return <DashboardLoading />;
-  }
-
+function SyncedDashboard() {
+  // Loads the signed-in account's saved progress.
+  useSession();
   return <DashboardView />;
 }
 
