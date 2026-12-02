@@ -9,13 +9,40 @@ import { DreamyAvatar } from "@/components/dreamy/DreamyAvatar";
 import { DreamyBackdrop } from "@/components/dreamy/DreamyBackdrop";
 import { DreamyMascot } from "@/components/dreamy/DreamyMascot";
 import { copy as dreamyCopy } from "@/content/i18n/sections/dreamy";
+import { copy as settingsCopy } from "@/content/i18n/sections/settings";
 import { useDreamyChat } from "@/features/dreamy/useDreamyChat";
+import { useSettingsStore } from "@/features/settings/useSettingsStore";
+import { useHydrated } from "@/lib/useHydrated";
 import { useLocale } from "@/lib/useLocale";
 
 const ICON_BUTTON =
   "w-10 h-10 rounded-full bg-surface-container-lowest border border-hairline flex items-center justify-center text-on-surface hover:bg-surface-container transition shadow-soft cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none";
 
+/** Closed while Dreamy is hidden in Settings. */
 export function AskDreamyView() {
+  const hydrated = useHydrated();
+  const hidden = useSettingsStore((state) => state.hideDreamy);
+  const locale = useLocale();
+  if (!hydrated) return null;
+  if (hidden) {
+    const t = settingsCopy[locale];
+    return (
+      <div className="max-w-md mx-auto py-16 text-center space-y-3">
+        <p className="text-base font-bold text-on-surface">{t.dreamyHiddenTitle}</p>
+        <p className="text-sm text-on-surface-variant">{t.dreamyHiddenHint}</p>
+        <Link
+          href="/settings"
+          className="inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:underline"
+        >
+          {t.openSettings}
+        </Link>
+      </div>
+    );
+  }
+  return <AskDreamyChat />;
+}
+
+function AskDreamyChat() {
   const t = dreamyCopy[useLocale()];
   const chat = useDreamyChat();
 
