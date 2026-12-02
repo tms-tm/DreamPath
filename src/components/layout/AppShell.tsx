@@ -10,6 +10,7 @@ import { AskDreamyOverlay } from "@/components/dreamy/AskDreamyOverlay";
 import { useIsFirstVisit } from "@/features/auth/useIsFirstVisit";
 import { applyTheme } from "@/features/settings/theme";
 import { useSettingsStore } from "@/features/settings/useSettingsStore";
+import { useHydrated } from "@/lib/useHydrated";
 import { useLocale } from "@/lib/useLocale";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -21,6 +22,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const isLandingHome = useIsFirstVisit() !== false && pathname === "/";
   const reduceMotion = useSettingsStore((state) => state.reduceMotion);
   const theme = useSettingsStore((state) => state.theme);
+  // Saved in the browser, so only trusted after hydration; Dreamy stays away until then.
+  const hideDreamy = useSettingsStore((state) => state.hideDreamy);
+  const dreamyAllowed = useHydrated() && !hideDreamy;
 
   // Keeps the page in step with the saved theme, and with the device when "match device" is on.
   useEffect(() => {
@@ -62,7 +66,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </main>
       </div>
 
-      {!bare && !isAskDreamy && <AskDreamyOverlay />}
+      {!bare && !isAskDreamy && dreamyAllowed && <AskDreamyOverlay />}
       {!bare && <MobileNav />}
     </div>
   );

@@ -10,12 +10,18 @@ export interface SettingsState {
   soundEffectsEnabled: boolean;
   reduceMotion: boolean;
   theme: ThemeChoice;
+  hideDreamy: boolean;
   setLocale: (locale: Locale) => void;
   setSettings: (
     settings: Partial<
       Pick<
         SettingsState,
-        "locale" | "readAloudEnabled" | "soundEffectsEnabled" | "reduceMotion" | "theme"
+        | "locale"
+        | "readAloudEnabled"
+        | "soundEffectsEnabled"
+        | "reduceMotion"
+        | "theme"
+        | "hideDreamy"
       >
     >
   ) => void;
@@ -29,6 +35,7 @@ export const useSettingsStore = create<SettingsState>()(
       soundEffectsEnabled: true,
       reduceMotion: false,
       theme: "light",
+      hideDreamy: false,
       setLocale: (locale) => set({ locale }),
       setSettings: (settings) => set((state) => ({ ...state, ...settings })),
     }),

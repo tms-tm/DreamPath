@@ -15,6 +15,11 @@ interface SettingsCopy {
   soundEffectsHint: string;
   reduceMotion: string;
   reduceMotionHint: string;
+  hideDreamy: string;
+  hideDreamyHint: string;
+  dreamyHiddenTitle: string;
+  dreamyHiddenHint: string;
+  openSettings: string;
   theme: string;
   themeHint: string;
   themes: Record<"light" | "dark" | "system", string>;
@@ -69,6 +74,11 @@ export const copy: Record<Locale, SettingsCopy> = {
     soundEffectsHint: "Sounds when you finish activities and reach milestones",
     reduceMotion: "Reduce motion",
     reduceMotionHint: "Fewer animations and moving effects",
+    hideDreamy: "Hide Dreamy",
+    hideDreamyHint: "Hides the AI chatbot and the mascot",
+    dreamyHiddenTitle: "Dreamy is hidden",
+    dreamyHiddenHint: "Turn off Hide Dreamy in Settings to chat with Dreamy again.",
+    openSettings: "Open Settings",
     theme: "Theme",
     themeHint: "Light, or a soft pastel purple for the evening",
     themes: { light: "Light", dark: "Dark", system: "Match device" },
@@ -124,6 +134,11 @@ export const copy: Record<Locale, SettingsCopy> = {
     soundEffectsHint: "Bunyi apabila anda menamatkan aktiviti dan mencapai sasaran",
     reduceMotion: "Kurangkan animasi",
     reduceMotionHint: "Kurangkan animasi dan kesan bergerak",
+    hideDreamy: "Sembunyikan Dreamy",
+    hideDreamyHint: "Menyembunyikan chatbot AI dan maskot",
+    dreamyHiddenTitle: "Dreamy disembunyikan",
+    dreamyHiddenHint: "Matikan Sembunyikan Dreamy di Tetapan untuk berbual dengan Dreamy semula.",
+    openSettings: "Buka Tetapan",
     theme: "Tema",
     themeHint: "Tema cerah, atau ungu pastel yang lembut untuk waktu malam",
     themes: { light: "Cerah", dark: "Gelap", system: "Ikut peranti" },

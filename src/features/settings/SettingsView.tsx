@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Compass, Globe, Music, Palette, Volume2, Wind } from "lucide-react";
+import { Bot, Compass, Globe, Music, Palette, Volume2, Wind } from "lucide-react";
 import { LanguageToggle } from "@/components/layout/LanguageToggle";
 import { Badge, Button, Card, PageHeader } from "@/components/ui";
 import { copy as settingsCopy } from "@/content/i18n/sections/settings";
@@ -26,7 +26,7 @@ function SettingsViewContent() {
   const shared = sharedCopy[locale];
   const currentLevel = useProgressionStore((state) => state.profile.currentLevel);
   const educationLevel = useProfileStore((state) => state.educationLevel);
-  const { readAloudEnabled, soundEffectsEnabled, reduceMotion, theme, setSettings } =
+  const { readAloudEnabled, soundEffectsEnabled, reduceMotion, theme, hideDreamy, setSettings } =
     useSettingsStore();
 
   return (
@@ -94,6 +94,13 @@ function SettingsViewContent() {
               label={t.reduceMotion}
               checked={reduceMotion}
               onChange={(checked) => setSettings({ reduceMotion: checked })}
+            />
+          </SettingRow>
+          <SettingRow Icon={Bot} tone="primary" label={t.hideDreamy} hint={t.hideDreamyHint}>
+            <Switch
+              label={t.hideDreamy}
+              checked={hideDreamy}
+              onChange={(checked) => setSettings({ hideDreamy: checked })}
             />
           </SettingRow>
         </div>
