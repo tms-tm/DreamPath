@@ -8,7 +8,7 @@ WIA2010 Human-Computer Interaction, group O2G2: Yik Sheng (leader), Nabila, Azza
 
 ## Changes made after usability testing
 
-We tested the app with 22 participants (SUS mean 70.5, 92% task success) and changed only what the results pointed to:
+We tested the app with 22 participants (SUS mean 69.3, 93% of 218 task attempts succeeded) and changed only what the results pointed to:
 
 - **Clearer practice labels.** "Study" became "Lessons" and "Read a lesson", the quiz button reads "Take the quiz", and "Simulation" became "Workplace scenarios" (tasks T04, T07, T08).
 - **Read Aloud fixed and enlarged.** It picks the most natural voice on the device and says so when there is none (T08).
